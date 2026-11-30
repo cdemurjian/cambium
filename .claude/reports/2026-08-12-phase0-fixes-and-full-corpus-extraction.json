@@ -1,0 +1,286 @@
+{
+  "report_meta": {
+    "schema_version": "handoff/v1",
+    "tool": "handoff",
+    "date": "2026-08-12",
+    "slug": "phase0-fixes-and-full-corpus-extraction",
+    "title": "Phase 0 pipeline fixes, full 23-study corpus extraction, and slide-ready evidence",
+    "gist": "Closed Phase 0 (9 fixes, 4 of them bugs found during the work), extracted the full 23-study corpus on Opus 5 with 0 unlinked and 0 dangling references, ran a 13-pair controlled model comparison, and wrote the corpus review index plus slide bullets",
+    "generated_at": "2026-08-12T09:26:26-04:00",
+    "report_path": ".claude/reports/2026-08-12-phase0-fixes-and-full-corpus-extraction.json",
+    "indexed_in": "CLAUDE.md"
+  },
+  "annotation_file": {
+    "schema_version": "handoff/v1",
+    "session_id": "a0389bdb-beb2-4f18-a406-c841ae2486a6",
+    "annotations": [
+      {
+        "annotation_id": "ANN-1",
+        "annotation_type": "session_narrative",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-12T09:26:26-04:00",
+        "blocks": {
+          "summary": "Executed all of Phase 0 from MVP_TALK_ROADMAP_260806.md, then ran the entire runnable corpus through the pipeline in six review-gated batches plus a controlled 3-model comparison. 23 studies extracted, 168,772 observations, zero referential-integrity defects. Produced the corpus review index and slide bullets the talk needs.",
+          "details": "PHASE 0 (branch fix/skeleton-hardening, merged to main, pushed):\n1. Landed the skeleton-hardening stash (6d8e0d2) — recovered via `git stash branch`, not popped, so the only copy survived until committed. Verified red-then-green: with skeleton.py reverted, 7 of the 10 stashed tests fail with the production TypeError; 3 are controls that correctly pass unfixed.\n2. Fixed the ROOT CAUSE the stash missed (55677b6): load_stage2 wrote five fields unwrapped at :321-327 then re-wrapped them in the generic pass-through loop at :344-364. _field_value() rescued materialSourceId only; build_biological_materials reads latitude/longitude raw, so those still received {'value': 45.52} in a numeric field.\n3. Recovered the wasted guerra-2019 run — skeleton rc=0, materialSourceId now str, zero wrapped-dict leaks. The 331s paid claude -p call is no longer thrown away.\n4. --until flag (197a320) — the actual Phase 1 blocker. Non-TTY callers previously had only --yolo, which skips BOTH checkpoints.\n5. NER term harvest (c02ed88) — dedupe + a 2000/label cap. knoch 241,754 -> 2,007; le_floch 112,425 -> 2,201.\n6. Four resume-path defects (39a5bf4) incl. --only harness silently defaulting to the PAID backend.\n7. REVIEW block marks capped enumerations (fd8c7a0).\n\nFOUR BUGS FOUND DURING THE WORK, NOT ON THE PLAN:\n- skeleton.py never called load_dotenv, so the LLM residual OV aligner was silently dead on EVERY run ever (764c664). Caught only because the guerra recovery printed the skip message.\n- str(None) was harvested as the literal NER term \"None\", one per row; le_floch carried 9,999 of them.\n- .txt deposits were downloaded by P2 acquisition but never readable by artifact.py — TABLE_EXTENSIONS lacked .txt (052a87a).\n- cli.py never forwarded a model to the harness stage (5a27c4a), so the harness model could not be varied without editing config.py.\n\nCORPUS: six batches with a review gate between each, then a 3-model matrix, then Opus upgrades. 23 studies. Final: 7,855 biological materials, 11,703 observation units, 13,559 samples, 494 observed variables, 168,772 observations, 0 unlinked, 0 dangling. 14 data-yielding, 9 honest-zero.\n\nTAXONOMY: backfill from study_metadata (50b09db) took coverage to 86%; the remaining 14% are deliberate refusals (hybrid, multi-species).\n\nDOCS: CORPUS_REVIEW_INDEX_260812.md and SLIDE_BULLETS_260812.md (13e8b04).",
+          "agent_guidance": "Read harness/analysis/CORPUS_REVIEW_INDEX_260812.md for where every study's output lives, and SLIDE_BULLETS_260812.md for the verified examples. main is pushed and green (581 passed, 1 pre-existing unrelated failure). Remaining work is Phase 2: the samplesheet exporter (slide 20) and curator handoff artifact (slide 19), neither of which exists.",
+          "caveats": "The corpus lives in gitignored outputs/ — it is on disk but not in version control. Losing that directory means ~3 hours of harness runs, though the harness is subscription-covered rather than metered."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-1.1",
+            "evidence_type": "commit",
+            "ref": "6d8e0d2..13e8b04"
+          },
+          {
+            "evidence_id": "EV-1.2",
+            "evidence_type": "file",
+            "ref": "harness/analysis/CORPUS_REVIEW_INDEX_260812.md"
+          },
+          {
+            "evidence_id": "EV-1.3",
+            "evidence_type": "command",
+            "ref": "uv run pytest tests/ -q",
+            "excerpt": "1 failed, 581 passed"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-2",
+        "annotation_type": "user_correction",
+        "interpretation_source": "user_stated",
+        "created_by": {
+          "actor_type": "user"
+        },
+        "created_at": "2026-08-12T09:26:26-04:00",
+        "blocks": {
+          "summary": "User challenged a padded time estimate, which exposed that the justification behind it was ~80% wrong.",
+          "details": "I proposed fixing .txt table reading and estimated '30-45 minutes', justifying it with '5 of 24 studies, 10 files' affected. User asked: 'will this actually take 30-45 minutes? probably not right?'\n\nBoth halves were wrong. The code took minutes, not half an hour. More seriously, the blast radius came from running `find` over FILENAMES without reading the files. Reading them: jordan-2017's three .txt files are Arabidopsis GO data from the goatools package (in a Eucalyptus study); guerra-2019's are mouse and human cytoband references (in a Populus study); geraldes-2014's is a 138MB Illumina export already excluded by MAX_SUMMARIZE_BYTES; suarez's is prose. Real impact: ONE study (resende-2017), two files.",
+          "agent_guidance": "Read the bytes before quantifying a defect's scope. This session produced five claims from metadata that reading the actual data contradicted — the .txt blast radius, the truncation caps being dishonest, Sonnet 5 regressing taxonomy, 'Opus is decisively better', and the nagle duplicate OVs. Every one was caught by looking at the file. State scope only after inspecting content.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-2.1",
+            "evidence_type": "commit",
+            "ref": "052a87a"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-3",
+        "annotation_type": "decision",
+        "interpretation_source": "user_stated",
+        "created_by": {
+          "actor_type": "user"
+        },
+        "created_at": "2026-08-12T09:26:26-04:00",
+        "blocks": {
+          "summary": "Corpus runs on Opus 5 for the 14 data-yielding studies, Sonnet 5 for the 9 honest-zeros.",
+          "details": "User chose 'B and C' — finish batch 6 on Opus 5 AND upgrade the data-yielding studies to Opus 5, leaving the honest-zeros on Sonnet 5 since every model produced identical structure there (1 BM / 2-3 OU / 0 observations).\n\nThe 9 upgrades were run as forks: each existing Sonnet-5 run dir was hard-linked, its harness output deleted, and only --from harness re-run. Upstream (ingest/artifact/study/obsunits) is byte-identical, so each pair is a controlled model comparison and OpenAI was not re-billed.",
+          "agent_guidance": "The mixed-model corpus is deliberate and documented in CORPUS_REVIEW_INDEX_260812.md. If a future run needs uniformity, the 9 honest-zeros are the ones to re-run — they are cheap and produce little.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-3.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/CORPUS_REVIEW_INDEX_260812.md"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-4",
+        "annotation_type": "warning",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-12T09:26:26-04:00",
+        "blocks": {
+          "summary": "The 168,772 observation total must not be presented as 'rows that exist in the literature' — 8 studies hit the 10,000-row enumeration cap.",
+          "details": "The file-enrichment too-large escape clause (harness/skills/file_enrichment.md:330-346) caps enumeration at 10,000 rows per object family and records the real total in linkage_notes. Studies at or near the cap: jordan-2017 (9,860), geraldes-2011 (9,980), geraldes-2013 (9,936), geraldes-2014 (9,982), geraldes-2015 (9,966), mostert-o-neill-2020 (9,803), resende-2017 (12,552), suarez-gonzalez-2016 (14,298).\n\nsuarez's note is explicit: the PLINK matrix is 118 individuals x 185,945 markers = 21,941,510 genotype calls; 85 markers were sampled at even intervals across all 19 chromosomes.\n\nSumming these into a headline conflates 'rows emitted' with 'rows that exist'. compute_review() returns truncated_sections and format_review marks them, so the information is available programmatically.",
+          "agent_guidance": "Any summary-stats table for slide 17 must exclude or asterisk capped sections. Reporting le_floch-style 9999 next to mckown's real 461 is a category error a MIAPPE audience will catch.",
+          "caveats": "must_verify_before_use is set because the per-study cap status should be re-derived with compute_review at presentation time rather than copied from this note."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-4.1",
+            "evidence_type": "file",
+            "ref": "harness/pipeline/runner.py",
+            "excerpt": "_truncated_sections / compute_review"
+          },
+          {
+            "evidence_id": "EV-4.2",
+            "evidence_type": "file",
+            "ref": "harness/skills/file_enrichment.md:330-346"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": true,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-5",
+        "annotation_type": "hypothesis",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-12T09:26:26-04:00",
+        "blocks": {
+          "summary": "Opus 5's advantage over Sonnet 5 is narrower than a 4-study sample suggested: identical materials, consistently more observed variables, more observations only where the enumeration cap is not binding.",
+          "details": "Batch 5 (4 studies) suggested Opus was 2.5-4x better and I reported it as 'decisive'. With 13 matched pairs (identical upstream, harness model the only variable):\n- Biological materials: 7,049 vs 7,049 — IDENTICAL across all 13 pairs.\n- Observations: +49% overall but concentrated. evans 2.5x, mckown-2013 2.6x, mckown-2018 0->2,571. Seven of thirteen are 1.0-1.2x.\n- Observed variables: consistently higher (geraldes-2011 3->11, evans 5->25, mckown-2013 60->101, nagle 17->24). This is the one uniform gain.\n\nMeasurement artifact: 4 of 13 pairs are cap-bound on BOTH sides, so a model difference cannot show up there regardless of capability. The batch-5 sample happened to contain both big gainers and no cap-bound pairs.",
+          "agent_guidance": "Supportable claim: Opus finds the same materials, describes them with more variables, and enumerates substantially more only where the cap is not binding. Do not claim a uniform multiplier.",
+          "caveats": "Single run per cell. mckown-2013/s46 produced 120 biological materials where FINAL (same model, same study) produced 461 — a 4x swing from harness stochasticity alone. Replicates would be needed to separate model effect from run variance."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-5.1",
+            "evidence_type": "artifact",
+            "ref": "outputs/<study>_260806_{s46,s5,o5}/"
+          }
+        ],
+        "verification_status": "partially_verified",
+        "must_verify_before_use": true,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-6",
+        "annotation_type": "risk",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-12T09:26:26-04:00",
+        "blocks": {
+          "summary": "fetch_ncbi_taxonomy_id has no throttling and returns None when rate-limited, which is indistinguishable from 'no such organism'.",
+          "details": "Five rapid eutils calls returned None for 'Populus trichocarpa' — taxid 3694, certainly present in NCBI. With a 1.2s delay every lookup resolved correctly. The function catches the failure and returns None (harness/pipeline/llm.py:205-225), so a rate-limited batch silently produces null taxonomy that looks like an unknown species.\n\nThis nearly produced a wrong conclusion: the first reading was 'Eucalyptus resolves but Populus does not', which makes no sense and prompted the retest.",
+          "agent_guidance": "Add a per-call delay or a retry-with-backoff before using this in a loop. Until then, treat a None from this function as 'unknown OR rate-limited', never as a negative result.",
+          "caveats": "The deterministic _NCBI_TAXID_BY_ORGANISM table is unaffected — it is a local dict lookup with no network call."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-6.1",
+            "evidence_type": "file",
+            "ref": "harness/pipeline/llm.py:205-225"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-7",
+        "annotation_type": "implementation_note",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-12T09:26:26-04:00",
+        "blocks": {
+          "summary": "A function-level test suite passed while the wiring it depended on was broken — worth remembering as a testing lesson.",
+          "details": "The taxonomy backfill's eight unit tests all passed against backfill_ncbi_taxonomy_ids(bms, study_organism=...). But build_miappe_skeleton read curated['organism'], while load_stage2 stores the organism under '_organism_id' (a misnomer — it holds the name, not an ID). Every study silently received None, so the fix did nothing in production despite a green suite.\n\nCaught by running the real study JSONs through load_stage2 and printing the value, rather than trusting the tests. Added TestTaxonomyBackfillWiring asserting the key contract and the end-to-end path.",
+          "agent_guidance": "When a fix adds a parameter fed from elsewhere in the codebase, test the CALL SITE, not just the function. A unit test cannot catch a wrong key name.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-7.1",
+            "evidence_type": "commit",
+            "ref": "50b09db"
+          },
+          {
+            "evidence_id": "EV-7.2",
+            "evidence_type": "file",
+            "ref": "tests/test_skeleton_hardening.py",
+            "excerpt": "TestTaxonomyBackfillWiring"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-8",
+        "annotation_type": "open_question",
+        "interpretation_source": "agent_suggested",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-12T09:26:26-04:00",
+        "blocks": {
+          "summary": "Four things still block the deck: the tool name, the samplesheet exporter, the curator handoff artifact, and the gold-standard evaluation.",
+          "details": "1. TOOL NAME — slide 11 is still '{final name of the tool}'. Blocks every diagram and cross-reference. A decision, not work.\n2. SAMPLESHEET EXPORTER (slide 20) — 0% built. The pipeline terminates at *_skeleton.json; nothing converts it to anything a consumer uses. SRA runinfo is already threaded (run <-> BioProject <-> BioSample), so the accession plumbing largely exists.\n3. CURATOR HANDOFF ARTIFACT (slide 19) — 0% built. The raw material is strong: 86 unresolved_questions and 988 linkage_notes across 23 studies is a ready-made worklist.\n4. GOLD EVALUATION (slide 18) — cannot be presented as-is. observation_units can never score (CONTENT_KEYS names fields absent from every gold row, ROW_ALIGN_THRESHOLD=0.5); gold observed_variables are ISA-Tab protocol parameters identical across four unrelated studies; all 7 gold files are annotator='isa_tab_derived' with no curator sign-off.",
+          "agent_guidance": "Item 4 is the reputational risk — presenting precision/recall from evaluate.py to a MIAPPE-literate audience without fixing or reframing it will not survive questions. Items 2 and 3 are the highest-value new code.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-8.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/SLIDE_BULLETS_260812.md"
+          },
+          {
+            "evidence_id": "EV-8.2",
+            "evidence_type": "file",
+            "ref": "harness/analysis/evaluate.py:43-53"
+          }
+        ],
+        "verification_status": "unverified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-9",
+        "annotation_type": "handoff_note",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-12T09:26:26-04:00",
+        "blocks": {
+          "summary": "Resume here: corpus is extracted and reviewable; next work is Phase 2 (exporters), then the gold-standard decision.",
+          "details": "STATE: main pushed, tip 13e8b04. Suite 581 passed, 1 pre-existing unrelated failure (tests/test_build_gold_from_isatab.py — a stale test asserting a contract abandoned in 71d5d38). Working tree clean except the four June handoff docs, still untracked by earlier user request.\n\nCorpus in gitignored outputs/: 23 studies, best run per study listed in CORPUS_REVIEW_INDEX_260812.md. Opus 5 for the 14 data-yielding, Sonnet 5 for the 9 zeros. Model-comparison forks (_s46/_s5/_o5) retained for 13 studies.\n\nNEXT, in order:\n1. User review of the corpus — start with mckown-2013_260806_o5 (richest), mckown-2018_260806_o5 (honesty showcase), resende-2017_260806_o5 (the .txt fix), piot-2020_260806 (cleanest refusal note).\n2. Decide the tool name.\n3. Build the samplesheet exporter and curator handoff artifact.\n4. Decide the gold-standard path: fix evaluate.py + curator sign-off, or reframe slide 18.\n\nDEFERRED, not blocking: hoisting term_docs out of the per-chunk vector-similarity call (pure perf, no longer urgent since the term harvest is capped).",
+          "agent_guidance": "Use `uv run pytest tests/ -q` — NOT bare `uv run pytest`, which collects harness/archive/old/ and inflates the count to 508. Do not run the pipeline or any paid stage without explicit user go-ahead.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-9.1",
+            "evidence_type": "commit",
+            "ref": "13e8b04"
+          },
+          {
+            "evidence_id": "EV-9.2",
+            "evidence_type": "file",
+            "ref": "harness/analysis/CORPUS_REVIEW_INDEX_260812.md"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      }
+    ]
+  }
+}

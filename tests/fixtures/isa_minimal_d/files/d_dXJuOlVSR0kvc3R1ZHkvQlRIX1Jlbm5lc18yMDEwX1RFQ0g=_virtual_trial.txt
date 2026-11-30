@@ -1,0 +1,3 @@
+observationUnitName	germplasmName	accessionNumber	season	zel	prot	G	W
+plot1	IPK_W001	IPK_001	2010	75.2	14.1	8.2	850
+plot2	IPK_W002	IPK_002	2010	78.5	13.9	8.5	920

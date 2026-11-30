@@ -1,0 +1,67 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Package manager lock files (uv)
+uv.lock
+
+# Input data (large PDFs, not for version control)
+input_pdfs/
+
+# All pipeline outputs — local only, never tracked
+outputs/
+
+# LibreOffice/temp lock files
+.~lock.*#
+
+
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+PLANS/
+evaluation/
+
+# Claude Code internal tooling (default-ignored; whitelist tracked artifacts explicitly)
+.claude/*
+!.claude/reports/
+
+# Scripts folder (default-ignored; whitelist tracked tools explicitly)
+scripts/*
+!scripts/phase2_harness_batch.py
+!scripts/pipeline_smoke.py
+!scripts/run_batch.sh
+
+# Working notes
+presentation_slide_edits.md
+
+# Legacy code tree — superseded by harness/ (retired 2026-05-25)
+code/
+old/*
+# Workflow scaffolding (specs, plans, brainstorms) — local only
+docs/
+
+# Node tooling artifacts (not used by this repo)
+package-lock.json
+node_modules/
+

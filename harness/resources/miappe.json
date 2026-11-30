@@ -1,0 +1,4438 @@
+{
+  "source": {
+    "generated_from": "MIAPPE_Checklist_Data_Model (1).html",
+    "generated_from_companion": "miappe_fields.json",
+    "miappe_version_in_source": "1.1",
+    "purpose": "Rich MIAPPE reference with field definitions, pipeline metadata, and object-connection hints for prompt/schema design."
+  },
+  "notes": [
+    "This file is descriptive and does not replace miappe_fields.json.",
+    "Field definitions/examples/formats/cardinality are refreshed from the uploaded MIAPPE checklist HTML where available.",
+    "Pipeline metadata such as pipeline_stage/extractable/priority/notes are inherited from the current miappe_fields.json when the codename matches.",
+    "The connections graph is interpretive and intended to support extraction design, especially row-level provenance, observation-unit, sample, and measurement modeling."
+  ],
+  "object_graph": {
+    "investigation": {
+      "miappe_section": "INVESTIGATION",
+      "description": "Investigations are research programmes with defined aims. They can exist at various scales (for example, they could encompass a grant-funded programme of work, the various components comprising a peer-reviewed publication, or a single experiment).",
+      "contains": [
+        "study",
+        "person",
+        "associated_publication"
+      ],
+      "described_by_fields": [
+        "investigationId",
+        "investigationTitle",
+        "investigationDescription",
+        "submissionDate",
+        "publicReleaseDate",
+        "license",
+        "miappeVersion",
+        "associatedPublication"
+      ]
+    },
+    "study": {
+      "miappe_section": "STUDY",
+      "description": "A study (or experiment) comprises a series of assays (or measurements) of one or more types, undertaken to answer a particular biological question.",
+      "contains": [
+        "biological_material",
+        "environment",
+        "experimental_factor",
+        "event",
+        "observation_unit",
+        "sample",
+        "observed_variable",
+        "data_file"
+      ],
+      "linked_to": [
+        "investigation",
+        "person"
+      ]
+    },
+    "biological_material": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "description": "The biological material being studied (e.g. plants grown from a certain bag or seed, or plants grown in a particular field). The original source of that material (e.g., the seeds or the original plant cloned) is called the material source, which, when held by a material repository, should have its stock identified.",
+      "linked_to": [
+        "study",
+        "observation_unit",
+        "sample"
+      ],
+      "role": "identity/provenance of the material under study; often genotype, accession, provenance, source stock, clone source"
+    },
+    "environment": {
+      "miappe_section": "ENVIRONMENT",
+      "description": "Environmental parameters that were kept constant throughout the study and did not change between observation units or assays. Environment characteristics that vary over time, i.e. environmental variables, should be recorded as Observed Variables (see below).",
+      "linked_to": [
+        "study"
+      ],
+      "role": "study-wide environmental conditions that remain constant across observation units"
+    },
+    "experimental_factor": {
+      "miappe_section": "EXPERIMENTAL FACTOR",
+      "description": "The object of a study is to ascertain the impact of one or more factors on the biological material. Thus, a factor is, by definition a condition that varies between observation units, which may be biotic (pest, disease interaction) or abiotic (treatment and cultural practice) in nature. Depending on the level of the data, an experimental factor can be either \"what is the factor applied to the plant\" (i.e. Unwatered), or the \"environmental characterisation\" (i.e. if no rain on unwatered plant : Drought ; if rain on unwatered plant: Irrigated)",
+      "linked_to": [
+        "study",
+        "observation_unit",
+        "event"
+      ],
+      "role": "things that vary between observation units"
+    },
+    "event": {
+      "miappe_section": "EVENT",
+      "description": "An event is discrete occurrence at a particular time in the experiment (which can be natural, such as rain, or unnatural, such as planting, watering, etc). Events may be the realization of Factors or parts of Factors, or may be confounding to Factors. Can be applied at the whole study level or to only a subset of observation units.",
+      "linked_to": [
+        "study",
+        "observation_unit",
+        "experimental_factor"
+      ],
+      "role": "discrete happenings in time such as planting, watering, harvest"
+    },
+    "observation_unit": {
+      "miappe_section": "OBSERVATION UNIT",
+      "description": "Observation units are objects that are subject to instances of observation and measurement. An observation unit comprises one or more plants, and/or their environment. There can be pure environment observation units with no plants. (Synonym: Experimental unit)",
+      "linked_to": [
+        "study",
+        "biological_material",
+        "sample",
+        "observed_variable",
+        "experimental_factor",
+        "event",
+        "data_file"
+      ],
+      "role": "entity that is observed/measured; may be plant, plot, pot, block, etc."
+    },
+    "sample": {
+      "miappe_section": "SAMPLE",
+      "description": "A sample is a portion of plant tissue harvested, non-harvested or extracted from an observation unit for the purpose of sub-plant observations and/or molecular studies. A sample must be used when there is a physical sample that needs to be stored and traced. Otherwise, observations made at the sub-plant level should be recorded as plant level observations using the observed variables to characterize the object of the observation (e.g. Berry sugar content, Fruit weight, Grain Protein content, Leaf 1 width, Leaf 2 width, Leaf 2 length).",
+      "linked_to": [
+        "observation_unit",
+        "biological_material",
+        "observed_variable",
+        "data_file"
+      ],
+      "role": "traceable physical sample taken from an observation unit for sub-plant or molecular observation"
+    },
+    "observed_variable": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "description": "An observed variable describes how a measurement has been made. It typically takes the form of a measured characteristic of the observation unit (plant or environmental trait), associated to the method and unit of measurement. Multiple variables with the same combination of trait, method and scale can be used in association with different plant parts (leaf 1, leaf 2), when this distinction is necessary for observations referring to different parts of the same observation unit.",
+      "linked_to": [
+        "study",
+        "observation_unit",
+        "sample",
+        "data_file"
+      ],
+      "role": "definition of what is measured: trait + entity + characteristic + method + scale"
+    },
+    "data_file": {
+      "miappe_section": "DATA FILE",
+      "description": "A file or digital object holding observation data recorded during one or more assays of the study, typically in tabular form. Multiple data files may be provided per study, and each file can include observations for several observation units and several observed variables.",
+      "linked_to": [
+        "study",
+        "observation_unit",
+        "sample",
+        "observed_variable"
+      ],
+      "role": "actual observation matrix linking unit/sample IDs to variable IDs and recorded values"
+    },
+    "person": {
+      "miappe_section": "PERSON",
+      "description": "A human involved in the investigation or specifically any of its studies.",
+      "linked_to": [
+        "investigation",
+        "study"
+      ],
+      "role": "human contacts and contributors"
+    },
+    "associated_publication": {
+      "miappe_section": "INVESTIGATION",
+      "description": "Publication identifiers describing the investigation/study.",
+      "linked_to": [
+        "investigation",
+        "study"
+      ],
+      "role": "literature provenance"
+    }
+  },
+  "sections": [
+    {
+      "section_name": "INVESTIGATION",
+      "object_name": "investigation",
+      "description": "Investigations are research programmes with defined aims. They can exist at various scales (for example, they could encompass a grant-funded programme of work, the various components comprising a peer-reviewed publication, or a single experiment).",
+      "cardinality_scope": "1 per MIAPPE submission",
+      "field_count": 8,
+      "connections": {
+        "miappe_section": "INVESTIGATION",
+        "description": "Investigations are research programmes with defined aims. They can exist at various scales (for example, they could encompass a grant-funded programme of work, the various components comprising a peer-reviewed publication, or a single experiment).",
+        "contains": [
+          "study",
+          "person",
+          "associated_publication"
+        ],
+        "described_by_fields": [
+          "investigationId",
+          "investigationTitle",
+          "investigationDescription",
+          "submissionDate",
+          "publicReleaseDate",
+          "license",
+          "miappeVersion",
+          "associatedPublication"
+        ]
+      },
+      "fields": [
+        {
+          "miappe_section": "INVESTIGATION",
+          "label": "Investigation unique ID",
+          "codename": "investigationId",
+          "definition": "Identifier comprising the unique name of the institution/database hosting the submission of the investigation data, and the accession number of the investigation in that institution.",
+          "example": "EBI:12345678",
+          "format": "Unique identifier",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Database-assigned identifier; cannot be extracted from paper text.",
+          "connections": {
+            "primary_object": "investigation",
+            "associated_objects": [
+              "investigation"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "INVESTIGATION",
+          "label": "Investigation title",
+          "codename": "investigationTitle",
+          "definition": "Human-readable string summarising the investigation.",
+          "example": "Adaptation of Maize to Temperate Climates: Mid-Density Genome-Wide Association Genetics and Diversity Patterns Reveal Key Genomic Regions, with a Major Contribution of the Vgt2 (ZCN8) Locus.",
+          "format": "Free text (short)",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Typically same as or closely related to studyTitle; use CrossRef title if available.",
+          "connections": {
+            "primary_object": "investigation",
+            "associated_objects": [
+              "investigation"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "INVESTIGATION",
+          "label": "Investigation description",
+          "codename": "investigationDescription",
+          "definition": "Human-readable text describing the investigation in more detail.",
+          "example": "The migration of maize from tropical to temperate climates was accompanied by a dramatic evolution in flowering time. To gain insight into the genetic architecture of this adaptive trait, we conducted a 50K SNP-based genome-wide association and diversity investigation on a panel of tropical and temperate American and European representatives.",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Usually the abstract or a paraphrase of it.",
+          "connections": {
+            "primary_object": "investigation",
+            "associated_objects": [
+              "investigation"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "INVESTIGATION",
+          "label": "Submission date",
+          "codename": "submissionDate",
+          "definition": "Date of submission of the dataset presently being described to a host repository.",
+          "example": "2012-12-17",
+          "format": "Date/Time (ISO 8601, optional time zone)",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Repository-assigned; not in paper text.",
+          "connections": {
+            "primary_object": "investigation",
+            "associated_objects": [
+              "investigation"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "INVESTIGATION",
+          "label": "Public release date",
+          "codename": "publicReleaseDate",
+          "definition": "Date of first public release of the dataset presently being described.",
+          "example": "2013-02-25",
+          "format": "Date/Time (ISO 8601, optional time zone)",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Repository-assigned; not in paper text.",
+          "connections": {
+            "primary_object": "investigation",
+            "associated_objects": [
+              "investigation"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "INVESTIGATION",
+          "label": "License",
+          "codename": "license",
+          "definition": "License for the reuse of the data associated with this investigation. The Creative Commons licenses cover most use cases and are recommended.",
+          "example": "CC BY-SA 4.0 ; Unreported",
+          "format": "Unique identifier",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Rarely stated in paper; would require supplemental data.",
+          "connections": {
+            "primary_object": "investigation",
+            "associated_objects": [
+              "investigation"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "INVESTIGATION",
+          "label": "MIAPPE version",
+          "codename": "miappeVersion",
+          "definition": "The version of MIAPPE used.",
+          "example": "1.1",
+          "format": "Version number",
+          "cardinality": "1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "required",
+          "notes": "Always '1.1' for current pipeline; hardcode in output.",
+          "connections": {
+            "primary_object": "investigation",
+            "associated_objects": [
+              "investigation"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "INVESTIGATION",
+          "label": "Associated publication",
+          "codename": "associatedPublication",
+          "definition": "An identifier for a literature publication where the investigation is described. Use of DOIs is recommended.",
+          "example": "doi:10.1371/journal.pone.0071377",
+          "format": "DOI",
+          "cardinality": "0+",
+          "pipeline_stage": "ingest",
+          "extractable": true,
+          "priority": "required",
+          "notes": "DOI extracted by ingest.py from PDF text and CrossRef; already in ingest JSON.",
+          "connections": {
+            "primary_object": "investigation",
+            "associated_objects": [
+              "investigation",
+              "study"
+            ],
+            "connection_notes": []
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "STUDY",
+      "object_name": "study",
+      "description": "A study (or experiment) comprises a series of assays (or measurements) of one or more types, undertaken to answer a particular biological question.",
+      "cardinality_scope": "1+ per investigation",
+      "field_count": 19,
+      "connections": {
+        "miappe_section": "STUDY",
+        "description": "A study (or experiment) comprises a series of assays (or measurements) of one or more types, undertaken to answer a particular biological question.",
+        "contains": [
+          "biological_material",
+          "environment",
+          "experimental_factor",
+          "event",
+          "observation_unit",
+          "sample",
+          "observed_variable",
+          "data_file"
+        ],
+        "linked_to": [
+          "investigation",
+          "person"
+        ]
+      },
+      "fields": [
+        {
+          "miappe_section": "STUDY",
+          "label": "Study unique ID",
+          "codename": "studyId",
+          "definition": "Unique identifier comprising the name or identifier for the institution/database hosting the submission of the study data, and the identifier of the study in that institution.",
+          "example": "EBI:12345678 ; http://phenome-fppn.fr/maugio/2013/t2351",
+          "format": "Unique identifier",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Database-assigned identifier; cannot be extracted from paper text.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Study title",
+          "codename": "studyTitle",
+          "definition": "Name, human-readable text summarising the study",
+          "example": "Maugio 2022",
+          "format": "Free text (short)",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Use CrossRef title when available; otherwise extract from title/abstract.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Study description",
+          "codename": "studyDescription",
+          "definition": "Human-readable text describing the study",
+          "example": "2002 evaluation of male and female flowering time for a panel of 375 maize lines representing the worldwide genetic diversity at the experimental station of Maugio, France.",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Typically drawn from abstract; keep concise.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Start date of study",
+          "codename": "studyStartDate",
+          "definition": "Date and, if relevant, time when the experiment started",
+          "example": "2002-04-04 ; 2006-09-27T10:23:21+00:00",
+          "format": "Date/Time (ISO 8601, optional time zone)",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Look for planting date, sampling start year, or field season start in Methods.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "End date of study",
+          "codename": "studyEndDate",
+          "definition": "Date and, if relevant, time when the experiment ended",
+          "example": "2002-11-27",
+          "format": "Date/Time (ISO 8601, optional time zone)",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Look for harvest date, last sampling year, or field season end in Methods.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Contact institution",
+          "codename": "contactInst",
+          "definition": "Name and address of the institution responsible for the study.",
+          "example": "UMR de G\u00e9n\u00e9tique V\u00e9g\u00e9tale, INRA \u2013 Universit\u00e9 Paris-Sud \u2013 CNRS, Gif-sur-Yvette, France",
+          "format": "Free text (short)",
+          "cardinality": "1",
+          "pipeline_stage": "crossref",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Prefer CrossRef author affiliation for corresponding author. Also look in paper header/acknowledgements.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Geographic location (country)",
+          "codename": "locationCountry",
+          "definition": "The country where the experiment took place, either as a full name or preferably as a 2-letter code.",
+          "example": "FR",
+          "format": "Country name or 2-letter code (ISO 3166)",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Look for country names or codes in Methods/study site descriptions.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Experimental site name",
+          "codename": "siteName",
+          "definition": "The name of the natural site, experimental field, greenhouse, phenotyping facility, etc. where the experiment took place.",
+          "example": "INRA, UE Diascope - Chemin de Mezouls - Domaine exp\u00e9rimental de Melgueil - 34130 Mauguio \u2013 France",
+          "format": "Free text (short)",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "May be multiple sites. Look in Methods for field names, common garden names, or geographic areas.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Geographic location (latitude)",
+          "codename": "locationLatitude",
+          "definition": "Latitude of the experimental site in degrees, in decimal format.",
+          "example": "43.619264",
+          "format": "Degrees in the decimal format (ISO 6709)",
+          "cardinality": "0-1 (1 if longitude is provided)",
+          "pipeline_stage": "geocode",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Derived via Nominatim geocoding of siteName + locationCountry. Rarely stated explicitly in paper.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Geographic location (longitude)",
+          "codename": "locationLongitude",
+          "definition": "Longitude of the experimental site in degrees, in decimal format.",
+          "example": "3.967454",
+          "format": "Degrees in the decimal format (ISO 6709)",
+          "cardinality": "0-1 (1 if latitude is provided)",
+          "pipeline_stage": "geocode",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Derived via Nominatim geocoding of siteName + locationCountry.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Geographic location (altitude)",
+          "codename": "locationAltitude",
+          "definition": "Altitude of the experimental site, provided in metres (m).",
+          "example": "100 m",
+          "format": "Numeric + unit abbreviation",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Sometimes stated in Methods for elevation-gradient studies.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Description of the experimental design",
+          "codename": "expeDesignDesc",
+          "definition": "Short description of the experimental design, possibly including statistical design. In specific cases, e.g. legacy datasets or data computed from several studies, the experimental design can be \"unknown\"/\"NA\", \"aggregated/reduced data\", or simply \"none\".",
+          "example": "Lines were repeated twice at each location using a complete block design. In order to limit competition effects, each block was organized into four sub-blocks corresponding to earliness groups based on a priori information.",
+          "format": "Free text",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Extract from Methods. For population genetics: describe sampling design, provenance structure, number of populations.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Type of experimental design",
+          "codename": "expeDesignType",
+          "definition": "Type of experimental design of the study, in the form of an accession number from the Crop Ontology.",
+          "example": "CO_715:0000145",
+          "format": "Crop Ontology term (subclass of \"CO_715:0000003\" from https://agroportal.lirmm.fr/ontologies/CO_715)",
+          "cardinality": "0-1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "AGRO accession assigned by obsunit LLM from design vocabulary (RCBD, CRD, etc.).",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Observation unit level hierarchy",
+          "codename": "obsUnitLevelHierarchy",
+          "definition": "Hierarchy of the different levels of repetitions between each others",
+          "example": "block>rep>plot",
+          "format": "Formatted text (level>level)",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Describe nesting: e.g. 'tree>site>study', 'plot>block>site'. Look in Methods.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study",
+              "observation_unit"
+            ],
+            "connection_notes": [
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Observation unit description",
+          "codename": "obsUnitDesc",
+          "definition": "General description of the observation units in the study.",
+          "example": "Observation units consisted in individual plots themselves consisting of a row of 15 plants at a density of approximately six plants per square meter. ; NA",
+          "format": "Free text",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Brief description of what constitutes one observation unit (tree, plot, pot, etc.).",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study",
+              "observation_unit"
+            ],
+            "connection_notes": [
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Description of growth facility",
+          "codename": "growthFacilityDesc",
+          "definition": "Short description of the facility in which the study was carried out.",
+          "example": "field environment condition ; NA",
+          "format": "Free text (short)",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Common values: 'common garden', 'natural field population', 'greenhouse', 'growth chamber'. Look in Methods.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Type of growth facility",
+          "codename": "growthFacilityType",
+          "definition": "Type of growth facility in which the study was carried out, in the form of an accession number from the Crop Ontology.",
+          "example": "CO_715:0000162",
+          "format": "Crop Ontology term (subclass of \"CO_715:0000005\" from https://agroportal.lirmm.fr/ontologies/CO_715)",
+          "cardinality": "0-1",
+          "pipeline_stage": "postprocess",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Normalize downstream from growthFacilityDesc and experimental design context. Free text acceptable if CO accession unknown. Common values: field, greenhouse, growth chamber, laboratory, in situ.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Cultural practices",
+          "codename": "culturalPractice",
+          "definition": "General description of the cultural practices of the study.",
+          "example": "Irrigation was applied according needs during summer to prevent water stress.",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Irrigation, fertilization, planting density, pruning, etc. Often in Methods.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "STUDY",
+          "label": "Map of experimental design",
+          "codename": "expeDesignMap",
+          "definition": "Representation of the experimental design.",
+          "example": "https://urgi.versailles.inra.fr/files/ephesis/181000503/181000503_plan.xls",
+          "format": "URL or File name (of gis or tabular file like csv or tsv)",
+          "cardinality": "0+",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Supplemental file; not available from paper text.",
+          "connections": {
+            "primary_object": "study",
+            "associated_objects": [
+              "study"
+            ],
+            "connection_notes": []
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "PERSON",
+      "object_name": "person",
+      "description": "A human involved in the investigation or specifically any of its studies.",
+      "cardinality_scope": "1+ per investigation / 0+ per study",
+      "field_count": 5,
+      "connections": {
+        "miappe_section": "PERSON",
+        "description": "A human involved in the investigation or specifically any of its studies.",
+        "linked_to": [
+          "investigation",
+          "study"
+        ],
+        "role": "human contacts and contributors"
+      },
+      "fields": [
+        {
+          "miappe_section": "PERSON",
+          "label": "Person name",
+          "codename": "personName",
+          "definition": "The name of the person (either full name or as used in scientific publications)",
+          "example": "Ines Chaves",
+          "format": "Name",
+          "cardinality": "1",
+          "pipeline_stage": "crossref",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Use crossref_author_details[].name from ingest JSON. Supplement with LLM extraction if CrossRef unavailable.",
+          "connections": {
+            "primary_object": "person",
+            "associated_objects": [
+              "person"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "PERSON",
+          "label": "Person email",
+          "codename": "personEmail",
+          "definition": "The electronic mail address of the person.",
+          "example": "ichaves@itqb.unl.pt",
+          "format": "email address",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Rarely machine-readable in PDFs; not attempted.",
+          "connections": {
+            "primary_object": "person",
+            "associated_objects": [
+              "person"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "PERSON",
+          "label": "Person ID",
+          "codename": "personId",
+          "definition": "An identifier for the data submitter. If that submitter is an individual, ORCID identifiers are recommended.",
+          "example": "orcid.org/0000-0001-6494-0008 ; orcid.org/0000-0002-7054-800X",
+          "format": "Unique identifier",
+          "cardinality": "0-1",
+          "pipeline_stage": "crossref",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Use crossref_author_details[].orcid from ingest JSON when available.",
+          "connections": {
+            "primary_object": "person",
+            "associated_objects": [
+              "person"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "PERSON",
+          "label": "Person role",
+          "codename": "personRole",
+          "definition": "Type of contribution of the person to the investigation",
+          "example": "data submitter ; author ; corresponding author",
+          "format": "Free text (short)",
+          "cardinality": "1+",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Usually 'author'. Corresponding author may be noted. Not always explicit.",
+          "connections": {
+            "primary_object": "person",
+            "associated_objects": [
+              "person"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "PERSON",
+          "label": "Person affiliation",
+          "codename": "personAffiliation",
+          "definition": "The institution the person belongs to",
+          "example": "ITQB, Portugal ; grid.10772.33",
+          "format": "Free text (short)",
+          "cardinality": "1+",
+          "pipeline_stage": "crossref",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Use crossref_author_details[].affiliations from ingest JSON. CrossRef provides per-author affiliation when available.",
+          "connections": {
+            "primary_object": "person",
+            "associated_objects": [
+              "person"
+            ],
+            "connection_notes": []
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "DATA FILE",
+      "object_name": "data_file",
+      "description": "A file or digital object holding observation data recorded during one or more assays of the study, typically in tabular form. Multiple data files may be provided per study, and each file can include observations for several observation units and several observed variables.",
+      "cardinality_scope": "0+ per study",
+      "field_count": 3,
+      "connections": {
+        "miappe_section": "DATA FILE",
+        "description": "A file or digital object holding observation data recorded during one or more assays of the study, typically in tabular form. Multiple data files may be provided per study, and each file can include observations for several observation units and several observed variables.",
+        "linked_to": [
+          "study",
+          "observation_unit",
+          "sample",
+          "observed_variable"
+        ],
+        "role": "actual observation matrix linking unit/sample IDs to variable IDs and recorded values"
+      },
+      "fields": [
+        {
+          "miappe_section": "DATA FILE",
+          "label": "Data file link",
+          "codename": "dataFileLink",
+          "definition": "Link to the data file (or digital object) in a public database or in a persistent institutional repository; or identifier of the data file when submitted together with the MIAPPE submission.",
+          "example": "https://www.ebi.ac.uk/arrayexpress/experiments/E-GEOD-32551/",
+          "format": "URL or File name",
+          "cardinality": "1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Requires supplemental access (Dryad, Zenodo, Figshare). Out of scope for current pipeline.",
+          "connections": {
+            "primary_object": "data_file",
+            "associated_objects": [
+              "data_file"
+            ],
+            "connection_notes": [
+              "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+            ]
+          }
+        },
+        {
+          "miappe_section": "DATA FILE",
+          "label": "Data file description",
+          "codename": "dataFileDesc",
+          "definition": "Description of the format of the data file. May be a standard file format name, or a description of organization of the data in a tabular file.",
+          "example": "FASTA ; tab-delimited ; column headers headers: 1. A 2. B 3. C",
+          "format": "Free text (short)",
+          "cardinality": "1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Requires supplemental access.",
+          "connections": {
+            "primary_object": "data_file",
+            "associated_objects": [
+              "data_file"
+            ],
+            "connection_notes": [
+              "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+            ]
+          }
+        },
+        {
+          "miappe_section": "DATA FILE",
+          "label": "Data file version",
+          "codename": "dataFileVersion",
+          "definition": "The version of the dataset (the actual data).",
+          "example": "1",
+          "format": "Software version number",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Requires supplemental access.",
+          "connections": {
+            "primary_object": "data_file",
+            "associated_objects": [
+              "data_file"
+            ],
+            "connection_notes": [
+              "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "BIOLOGICAL MATERIAL",
+      "object_name": "biological_material",
+      "description": "The biological material being studied (e.g. plants grown from a certain bag or seed, or plants grown in a particular field). The original source of that material (e.g., the seeds or the original plant cloned) is called the material source, which, when held by a material repository, should have its stock identified.",
+      "cardinality_scope": "1+ per study; 0+ per observation unit",
+      "field_count": 23,
+      "connections": {
+        "miappe_section": "BIOLOGICAL MATERIAL",
+        "description": "The biological material being studied (e.g. plants grown from a certain bag or seed, or plants grown in a particular field). The original source of that material (e.g., the seeds or the original plant cloned) is called the material source, which, when held by a material repository, should have its stock identified.",
+        "linked_to": [
+          "study",
+          "observation_unit",
+          "sample"
+        ],
+        "role": "identity/provenance of the material under study; often genotype, accession, provenance, source stock, clone source"
+      },
+      "fields": [
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Biological material ID",
+          "codename": "biologicalMaterialId",
+          "definition": "Code used to identify the biological material in the data file. Should be unique within the Investigation. Can correspond to experimental plant ID, seed lot ID, etc\u2026 This material identification is different from a BiosampleID which corresponds to Observation Unit or Samples sections below.",
+          "example": "INRA:W95115_inra_2001 ; INRA:inra_kernel_2351 ; Rothamsted:rres_GK090847",
+          "format": "Unique identifier",
+          "cardinality": "1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Database-assigned; auto-generated in skeleton as BM_001, BM_002, etc.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material",
+              "observation_unit",
+              "sample"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong.",
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId.",
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Biological material external ID",
+          "codename": "biologicalMaterialExtId",
+          "definition": "One to many identifiers for the biological material. Can include EBI Biosamples ID. URI are recommended when possible.",
+          "example": "AGENT_project:AGENT_ID; Kernel_ID; experimentalPlateformID; GERMPLASM_DB_ID; Biosamples:SAMEA001234",
+          "format": "Semicolon-separated list of unique identifiers, possibly prefixed by repository name",
+          "cardinality": "0+",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Requires external lookup; not extractable from paper text.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material",
+              "sample"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong.",
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Organism",
+          "codename": "organism",
+          "definition": "An identifier for the organism at the species level. Use of the NCBI taxon ID is recommended.",
+          "example": "NCBITAXON:4577",
+          "format": "Unique identifier",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Extract scientific name; pipeline resolves to NCBITAXON ID via LLM or lookup.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Genus",
+          "codename": "genus",
+          "definition": "Genus name for the organism under study, according to standard scientific nomenclature.",
+          "example": "Zea ; Solanum",
+          "format": "Genus name",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Parse from scientific name. Usually explicit in Abstract or Methods.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Species",
+          "codename": "species",
+          "definition": "Species name (formally: specific epithet) for the organism under study, according to standard scientific nomenclature.",
+          "example": "mays ; lycosperium x pennellii",
+          "format": "Species name",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Parse from scientific name. Usually explicit in Abstract or Methods.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Infraspecific name",
+          "codename": "infraspecificName",
+          "definition": "Name of any subtaxa level, including variety, crossing name, etc. It can be used to store any additional taxonomic identifier. To be filled as key-value pair list format (the key is the name of the rank/category and the value is the value of the rank/category). Ranks/categories can be among the following terms: subspecies, cultivar, variety, subvariety, convariety, group, subgroup, hybrid, line, form, subform. For MCPD compliance, the following abbreviations are allowed: \"subsp.\" (subspecies); \"convar.\" (convariety); \"var.\" (variety); \"f.\" (form); \"Group\" (cultivar group). MIAPPE adds \"cv.\" (cultivar).",
+          "example": "subspecies:vinifera, cultivar:Pinot noir ; subsp.:aestivum, cv.:Weneda, Group:winter ; subsp. vinifera cv. Pinot Noir",
+          "format": "Key-value pair list, or MCPD-compliant format",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Relevant for cultivar or variety studies. May appear as 'cv.' or 'var.' in Methods.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Biological material latitude",
+          "codename": "biologicalMaterialLatitude",
+          "definition": "Latitude of the studied biological material. [Alternative identifier for in situ material]",
+          "example": "39.067",
+          "format": "Degrees in the decimal format (ISO 6709)",
+          "cardinality": "0-1 (1 if longitude is provided)",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Relevant for provenance/population studies. Look for coordinates of collection sites.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Biological material longitude",
+          "codename": "biologicalMaterialLongitude",
+          "definition": "Longitude of the studied biological material. [Alternative identifier for in situ material]",
+          "example": "-8.73",
+          "format": "Degrees in the decimal format (ISO 6709)",
+          "cardinality": "0-1 (1 if latitude is provided)",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Relevant for provenance/population studies.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Biological material altitude",
+          "codename": "biologicalMaterialAltitude",
+          "definition": "Altitude of the studied biological material, provided in meters (m). [Alternative identifier for in situ material]",
+          "example": "10 m",
+          "format": "Numeric + unit abbreviation",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Relevant for elevation-gradient or alpine studies.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Biological material coordinates uncertainty",
+          "codename": "biologicalMaterialCoordUncertainty",
+          "definition": "Circular uncertainty of the coordinates, preferably provided in meters (m). [Alternative identifier for in situ material]",
+          "example": "200 m",
+          "format": "Numeric",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Rarely stated in paper text.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Biological material preprocessing",
+          "codename": "biologicalMaterialPreprocessing",
+          "definition": "Description of any process or treatment applied uniformly to the biological material, prior to the study itself. Can be provided as free text or as an accession number from a suitable controlled vocabulary.",
+          "example": "EO:0007210 \u2013 PVY(NTN) ; transplanted from study http://phenome-fppn.fr/maugio/2013/t2351 ; observation unit ID: pot:894",
+          "format": "Plant Environment Ontology and/or free text",
+          "cardinality": "0+",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Pre-treatment, acclimation period, seed treatment, etc. Look in Methods.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source ID (Holding institute/stock centre, accession)",
+          "codename": "materialSourceId",
+          "definition": "An identifier for the source of the biological material, in the form of a key-value pair comprising the name/identifier of the repository from which the material was sourced plus the accession number of the repository for that material. Where an accession number has not been assigned, but the material has been derived from the crossing of known accessions, the material can be defined as follows: \"mother_accession X father_accession\", or, if father is unknown, as \"mother_accession X UNKNOWN\". For in situ material, the region of provenance may be used when an accession is not available. The Material source is commonly called germplasm, accession, genotype and even variety for commercial varieties. For the latest, keep in mind that a variety is commonly ambiguously identified and polysemous",
+          "example": "INRA:W95115_inra ; ICNF:PNB-RPI",
+          "format": "Unique identifier",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Genebank accession; requires external lookup.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source DOI",
+          "codename": "materialSourceDoi",
+          "definition": "Digital Object Identifier (DOI) of the material source",
+          "example": "doi:10.15454/1.4658436467893904E12",
+          "format": "DOI",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "DOI of germplasm source paper, if cited. Look in Methods.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source accession number",
+          "codename": "materialSourceAccNumber",
+          "definition": "Unique identifier for accessions within a genebank. If material source is not from a genebank, use a laboratory ID. In the case of a commercial variety, use the variety code, or name if no code available.",
+          "example": "W95115_inra; SYNTHETICS R93; APACHE",
+          "format": "Unique identifier",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Genebank-specific; not extractable without external lookup.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source accession name",
+          "codename": "materialSourceAccName",
+          "definition": "Can be: (i)genebank accession registered name or other designation given to the material, other than the donor\"s accession number or collecting number. (ii) Variety name.",
+          "example": "Rheinische Vorgebirgstrauben",
+          "format": "Free text (short)",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Named cultivar, variety, or accession. Look in Methods or Abstract.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source institute code",
+          "codename": "materialSourceInstCode",
+          "definition": "FAO WIEWS code of the institute where the accession is maintained. The current set of institute codes is available from https://www.fao.org/wiews. If no institute code is available, create your own (Laboratory acronym or research institute acronym ...).",
+          "example": "FRA09",
+          "format": "Unique identifier",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "FAO database code; not in paper text.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source institute name",
+          "codename": "materialSourceInstName",
+          "definition": "Name of the material source institute.",
+          "example": "INRA",
+          "format": "Institute name",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Seed bank, herbarium, or institution that supplied material. Look in Methods/Acknowledgements.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source other identifiers",
+          "codename": "materialSourceOtherIds",
+          "definition": "Any other identifiers known to exist in other collections for this material source. Use key:value pairs, separated by semicolons.",
+          "example": "AGENT_ID:AB_06024; Yet_Another_ID:YAID_123",
+          "format": "Key:Value pairs",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Cross-database identifiers; not in paper text.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source latitude",
+          "codename": "materialSourceLatitude",
+          "definition": "Latitude of the material source. [Alternative identifier for in situ material]",
+          "example": "39.067",
+          "format": "Degrees in the decimal format (ISO 6709)",
+          "cardinality": "0-1 (1 if longitude is provided)",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "For in situ provenance studies. Look for GPS coordinates in Methods or supplemental tables.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source longitude",
+          "codename": "materialSourceLongitude",
+          "definition": "Longitude of the material source. [Alternative identifier for in situ material]",
+          "example": "-8.73",
+          "format": "Degrees in the decimal format (ISO 6709)",
+          "cardinality": "0-1 (1 if latitude is provided)",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "For in situ provenance studies.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source altitude",
+          "codename": "materialSourceAltitude",
+          "definition": "Altitude of the material source, provided in metres (m). [Alternative identifier for in situ material]",
+          "example": "10 m",
+          "format": "Numeric + unit abbreviation",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "For elevation-gradient provenance studies.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source coordinates uncertainty",
+          "codename": "materialSourceCoordUncertainty",
+          "definition": "Circular uncertainty of the coordinates, provided in meters (m). [Alternative identifier for in situ material]",
+          "example": "200 m",
+          "format": "Numeric + unit abbreviation",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Rarely stated in paper text.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        },
+        {
+          "miappe_section": "BIOLOGICAL MATERIAL",
+          "label": "Material source description",
+          "codename": "materialSourceDesc",
+          "definition": "Description of the material source",
+          "example": "Branches were collected from a 10-year-old tree growing in a progeny trial established in a loamy brown earth soil.",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Provenance description, seed lot origin, or germplasm description. Look in Methods.",
+          "connections": {
+            "primary_object": "biological_material",
+            "associated_objects": [
+              "biological_material"
+            ],
+            "connection_notes": [
+              "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "ENVIRONMENT",
+      "object_name": "environment",
+      "description": "Environmental parameters that were kept constant throughout the study and did not change between observation units or assays. Environment characteristics that vary over time, i.e. environmental variables, should be recorded as Observed Variables (see below).",
+      "cardinality_scope": "0-1 per study",
+      "field_count": 2,
+      "connections": {
+        "miappe_section": "ENVIRONMENT",
+        "description": "Environmental parameters that were kept constant throughout the study and did not change between observation units or assays. Environment characteristics that vary over time, i.e. environmental variables, should be recorded as Observed Variables (see below).",
+        "linked_to": [
+          "study"
+        ],
+        "role": "study-wide environmental conditions that remain constant across observation units"
+      },
+      "fields": [
+        {
+          "miappe_section": "ENVIRONMENT",
+          "label": "Environment parameter",
+          "codename": "envParam",
+          "definition": "Name of the environment parameter constant within the experiment.",
+          "example": "sowing density; rooting medium composition; pH",
+          "format": "Free text (see Appendix I)",
+          "cardinality": "1+",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Environmental conditions held constant: temperature, photoperiod, soil type, elevation range. Look in Methods.",
+          "connections": {
+            "primary_object": "environment",
+            "associated_objects": [
+              "environment"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "ENVIRONMENT",
+          "label": "Environment parameter value",
+          "codename": "envParamValue",
+          "definition": "Value of the environment parameter (defined above) constant within the experiment.",
+          "example": "300 seeds per m2; Clay 50% plus sand; 6.5",
+          "format": "Free text",
+          "cardinality": "1 per parameter",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Paired with envParam. Extract numeric or descriptive values for each environmental parameter.",
+          "connections": {
+            "primary_object": "environment",
+            "associated_objects": [
+              "environment"
+            ],
+            "connection_notes": []
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "EXPERIMENTAL FACTOR",
+      "object_name": "experimental_factor",
+      "description": "The object of a study is to ascertain the impact of one or more factors on the biological material. Thus, a factor is, by definition a condition that varies between observation units, which may be biotic (pest, disease interaction) or abiotic (treatment and cultural practice) in nature. Depending on the level of the data, an experimental factor can be either \"what is the factor applied to the plant\" (i.e. Unwatered), or the \"environmental characterisation\" (i.e. if no rain on unwatered plant : Drought ; if rain on unwatered plant: Irrigated)",
+      "cardinality_scope": "0+ per study; 0+ per observation unit",
+      "field_count": 3,
+      "connections": {
+        "miappe_section": "EXPERIMENTAL FACTOR",
+        "description": "The object of a study is to ascertain the impact of one or more factors on the biological material. Thus, a factor is, by definition a condition that varies between observation units, which may be biotic (pest, disease interaction) or abiotic (treatment and cultural practice) in nature. Depending on the level of the data, an experimental factor can be either \"what is the factor applied to the plant\" (i.e. Unwatered), or the \"environmental characterisation\" (i.e. if no rain on unwatered plant : Drought ; if rain on unwatered plant: Irrigated)",
+        "linked_to": [
+          "study",
+          "observation_unit",
+          "event"
+        ],
+        "role": "things that vary between observation units"
+      },
+      "fields": [
+        {
+          "miappe_section": "EXPERIMENTAL FACTOR",
+          "label": "Experimental Factor type",
+          "codename": "expeFactorType",
+          "definition": "Name/Acronym of the experimental factor.",
+          "example": "Watering",
+          "format": "Free text (see Appendix II)",
+          "cardinality": "1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "What varies between observation units: genotype, treatment, site, provenance, water regime, etc.",
+          "connections": {
+            "primary_object": "experimental_factor",
+            "associated_objects": [
+              "experimental_factor",
+              "observation_unit"
+            ],
+            "connection_notes": [
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        },
+        {
+          "miappe_section": "EXPERIMENTAL FACTOR",
+          "label": "Experimental Factor description",
+          "codename": "expeFactorDesc",
+          "definition": "Free text description of the experimental factor. This includes all relevant treatments planification and protocol planned for all the plants targeted by a given experimental factor.",
+          "example": "Daily watering 1 L per plant.",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Brief protocol description for each factor.",
+          "connections": {
+            "primary_object": "experimental_factor",
+            "associated_objects": [
+              "experimental_factor"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "EXPERIMENTAL FACTOR",
+          "label": "Experimental Factor values",
+          "codename": "expeFactorValues",
+          "definition": "List of possible values for the factor.",
+          "example": "Watered; Unwatered",
+          "format": "Free text",
+          "cardinality": "2+ per factor",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "The distinct levels of each factor. For genotype: list accession counts. For treatment: list treatment names.",
+          "connections": {
+            "primary_object": "experimental_factor",
+            "associated_objects": [
+              "experimental_factor",
+              "observation_unit"
+            ],
+            "connection_notes": [
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "EVENT",
+      "object_name": "event",
+      "description": "An event is discrete occurrence at a particular time in the experiment (which can be natural, such as rain, or unnatural, such as planting, watering, etc). Events may be the realization of Factors or parts of Factors, or may be confounding to Factors. Can be applied at the whole study level or to only a subset of observation units.",
+      "cardinality_scope": "0+ per study/observation unit",
+      "field_count": 4,
+      "connections": {
+        "miappe_section": "EVENT",
+        "description": "An event is discrete occurrence at a particular time in the experiment (which can be natural, such as rain, or unnatural, such as planting, watering, etc). Events may be the realization of Factors or parts of Factors, or may be confounding to Factors. Can be applied at the whole study level or to only a subset of observation units.",
+        "linked_to": [
+          "study",
+          "observation_unit",
+          "experimental_factor"
+        ],
+        "role": "discrete happenings in time such as planting, watering, harvest"
+      },
+      "fields": [
+        {
+          "miappe_section": "EVENT",
+          "label": "Event type",
+          "codename": "eventType",
+          "definition": "Short name of the event.",
+          "example": "Planting; Fertilizing",
+          "format": "Free text (short)",
+          "cardinality": "1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Discrete events during the study: planting, sampling, harvest, inoculation. Look in Methods.",
+          "connections": {
+            "primary_object": "event",
+            "associated_objects": [
+              "event",
+              "observation_unit"
+            ],
+            "connection_notes": [
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        },
+        {
+          "miappe_section": "EVENT",
+          "label": "Event accession number",
+          "codename": "eventAccNumber",
+          "definition": "Accession number of the event type in a suitable controlled vocabulary (Crop Ontology).",
+          "example": "CO_715:0000007 ; CO_715:0000011",
+          "format": "Crop Ontology term (subclass of CO_715:0000006 from https://agroportal.lirmm.fr/ontologies/CO_715)",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "CO accession lookup; not attempted in current pipeline.",
+          "connections": {
+            "primary_object": "event",
+            "associated_objects": [
+              "event"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "EVENT",
+          "label": "Event description",
+          "codename": "eventDesc",
+          "definition": "Description of the event, including details such as amount applied and possibly duration of the event.",
+          "example": "Sowing using seed drill ; Fertilizer application: Ammonium nitrate at 3 kg/m2",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Details for each event. Look in Methods for protocols.",
+          "connections": {
+            "primary_object": "event",
+            "associated_objects": [
+              "event"
+            ],
+            "connection_notes": []
+          }
+        },
+        {
+          "miappe_section": "EVENT",
+          "label": "Event date",
+          "codename": "eventDate",
+          "definition": "Date and time of the event.",
+          "example": "2006-09-27T10:23:21+00:00 ; 2006-10-27, 2006-11-13, 2016-11-21",
+          "format": "Date/Time (ISO 8601, optional time zone)",
+          "cardinality": "1+",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Planting date, harvest date, sampling date. Often year-level precision in Methods.",
+          "connections": {
+            "primary_object": "event",
+            "associated_objects": [
+              "event"
+            ],
+            "connection_notes": []
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "OBSERVATION UNIT",
+      "object_name": "observation_unit",
+      "description": "Observation units are objects that are subject to instances of observation and measurement. An observation unit comprises one or more plants, and/or their environment. There can be pure environment observation units with no plants. (Synonym: Experimental unit)",
+      "cardinality_scope": "1+ per study",
+      "field_count": 5,
+      "connections": {
+        "miappe_section": "OBSERVATION UNIT",
+        "description": "Observation units are objects that are subject to instances of observation and measurement. An observation unit comprises one or more plants, and/or their environment. There can be pure environment observation units with no plants. (Synonym: Experimental unit)",
+        "linked_to": [
+          "study",
+          "biological_material",
+          "sample",
+          "observed_variable",
+          "experimental_factor",
+          "event",
+          "data_file"
+        ],
+        "role": "entity that is observed/measured; may be plant, plot, pot, block, etc."
+      },
+      "fields": [
+        {
+          "miappe_section": "OBSERVATION UNIT",
+          "label": "Observation unit ID",
+          "codename": "obsUnitId",
+          "definition": "Identifier used to identify the observation unit in data files containing the values observed or measured on that unit. Must be locally unique.",
+          "example": "plot:894",
+          "format": "Unique identifier",
+          "cardinality": "1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Auto-generated in skeleton as OU_001, OU_002, etc.",
+          "connections": {
+            "primary_object": "observation_unit",
+            "associated_objects": [
+              "observation_unit",
+              "data_file"
+            ],
+            "connection_notes": [
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId.",
+              "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVATION UNIT",
+          "label": "Observation unit type",
+          "codename": "obsUnitType",
+          "definition": "Type of observation unit in textual form, usually one of the following: study, block, sub-block, plot, sub-plot, pot, plant. Use of other observation unit types is possible but not recommended. The observation unit type cannot be used to indicate sub-plant levels. However, observations can still be made on the sub-plant level, as long as the details are indicated in the associated observed variable (see observed variables). Alternatively, it is possible to use samples for more detailed tracing of sub-plant units, attaching the observations to them instead.",
+          "example": "plot",
+          "format": "Free text",
+          "cardinality": "1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "required",
+          "notes": "What is the unit being measured? For trees: 'tree', 'individual'. For field crops: 'plot', 'plant'.",
+          "connections": {
+            "primary_object": "observation_unit",
+            "associated_objects": [
+              "observation_unit"
+            ],
+            "connection_notes": [
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVATION UNIT",
+          "label": "Observation unit external ID",
+          "codename": "externalId",
+          "definition": "Identifier for the observation unit in a persistent repository, comprises the name of the repository and the identifier of the observation unit therein. The EBI Biosamples repository can be used. URI are recommended when possible.",
+          "example": "Biosamples:SAMEA4202911",
+          "format": "Unique identifier",
+          "cardinality": "0+",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "EBI Biosamples ID; requires external submission.",
+          "connections": {
+            "primary_object": "observation_unit",
+            "associated_objects": [
+              "sample",
+              "observation_unit"
+            ],
+            "connection_notes": [
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID.",
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVATION UNIT",
+          "label": "Spatial distribution",
+          "codename": "spatialDistribution",
+          "definition": "Type and value of a spatial coordinate (georeference or relative) or level of observation (plot 45, subblock 7, block 2) provided as a key-value pair of the form type:value. Levels of observation must be consistent with those listed in the Study section.",
+          "example": "latitude:+2.341, row:4, X:3, Y:6, Xm:35, Ym:65; block:1; plot:894",
+          "format": "Formatted text (Key:value)",
+          "cardinality": "0+",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Site location or plot layout. For multi-site studies: site names or coordinates.",
+          "connections": {
+            "primary_object": "observation_unit",
+            "associated_objects": [
+              "observation_unit",
+              "study"
+            ],
+            "connection_notes": [
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVATION UNIT",
+          "label": "Observation Unit factor value",
+          "codename": "obsUnitFactorValue",
+          "definition": "List of values for each factor applied to the observation unit.",
+          "example": "Watered",
+          "format": "Free text",
+          "cardinality": "0+",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "The specific treatment/level applied to this observation unit.",
+          "connections": {
+            "primary_object": "observation_unit",
+            "associated_objects": [
+              "observation_unit",
+              "experimental_factor"
+            ],
+            "connection_notes": [
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "SAMPLE",
+      "object_name": "sample",
+      "description": "A sample is a portion of plant tissue harvested, non-harvested or extracted from an observation unit for the purpose of sub-plant observations and/or molecular studies. A sample must be used when there is a physical sample that needs to be stored and traced. Otherwise, observations made at the sub-plant level should be recorded as plant level observations using the observed variables to characterize the object of the observation (e.g. Berry sugar content, Fruit weight, Grain Protein content, Leaf 1 width, Leaf 2 width, Leaf 2 length).",
+      "cardinality_scope": "0+ per observation unit",
+      "field_count": 6,
+      "connections": {
+        "miappe_section": "SAMPLE",
+        "description": "A sample is a portion of plant tissue harvested, non-harvested or extracted from an observation unit for the purpose of sub-plant observations and/or molecular studies. A sample must be used when there is a physical sample that needs to be stored and traced. Otherwise, observations made at the sub-plant level should be recorded as plant level observations using the observed variables to characterize the object of the observation (e.g. Berry sugar content, Fruit weight, Grain Protein content, Leaf 1 width, Leaf 2 width, Leaf 2 length).",
+        "linked_to": [
+          "observation_unit",
+          "biological_material",
+          "observed_variable",
+          "data_file"
+        ],
+        "role": "traceable physical sample taken from an observation unit for sub-plant or molecular observation"
+      },
+      "fields": [
+        {
+          "miappe_section": "SAMPLE",
+          "label": "Sample ID",
+          "codename": "sampleId",
+          "definition": "Unique identifier for the sample.",
+          "example": "CEA:BE00034067",
+          "format": "Unique identifier",
+          "cardinality": "1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Auto-generated in skeleton as S_001, S_002, etc.",
+          "connections": {
+            "primary_object": "sample",
+            "associated_objects": [
+              "sample",
+              "data_file"
+            ],
+            "connection_notes": [
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID.",
+              "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+            ]
+          }
+        },
+        {
+          "miappe_section": "SAMPLE",
+          "label": "Plant structure development stage",
+          "codename": "developmentStage",
+          "definition": "The stage in the life of a plant structure during which the sample was taken, in the form of an accession number to a suitable controlled vocabulary (Plant Ontology, BBCH scale)",
+          "example": "PO:0025094; BBCH-17",
+          "format": "Plant Ontology term (subclass or PO:0009012) or BBCH scale term",
+          "cardinality": "0-1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Growth stage at time of sampling. Look in Methods for phenological stage or BBCH code.",
+          "connections": {
+            "primary_object": "sample",
+            "associated_objects": [
+              "sample"
+            ],
+            "connection_notes": [
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+            ]
+          }
+        },
+        {
+          "miappe_section": "SAMPLE",
+          "label": "Plant anatomical entity",
+          "codename": "anatomicalEntity",
+          "definition": "A description of the plant part (e.g. leaf) or the plant product (e.g. resin) from which the sample was taken, in the form of an accession number to a suitable controlled vocabulary (Plant Ontology).",
+          "example": "PO:0000003 ; PO:0025161",
+          "format": "Plant Ontology term (subclass of PO:0025131)",
+          "cardinality": "1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Use PO accession. Common: PO:0009025 (vascular leaf), PO:0009047 (stem), PO:0009005 (root), PO:0005848 (wood/secondary xylem).",
+          "connections": {
+            "primary_object": "sample",
+            "associated_objects": [
+              "sample"
+            ],
+            "connection_notes": [
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+            ]
+          }
+        },
+        {
+          "miappe_section": "SAMPLE",
+          "label": "Sample description",
+          "codename": "sampleDesc",
+          "definition": "Any information not captured by the other sample fields, including quantification, sample treatments and processing.",
+          "example": "Distal part of the leaf ; 100 mg of roots taken from 10 roots at 20\u00b0C, conserved in vacuum at 20 mM NaCl salinity, stored at -60 \u00b0C to -85 \u00b0C.",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Collection protocol, quantity, storage conditions. Look in Methods.",
+          "connections": {
+            "primary_object": "sample",
+            "associated_objects": [
+              "sample"
+            ],
+            "connection_notes": [
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+            ]
+          }
+        },
+        {
+          "miappe_section": "SAMPLE",
+          "label": "Collection date",
+          "codename": "collectionDate",
+          "definition": "The date and time when the sample was collected / harvested",
+          "example": "2005-08-15T15:52:01+00:00",
+          "format": "Date/Time",
+          "cardinality": "1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Year-level precision is common in methods. Look for 'samples collected in spring 2008'.",
+          "connections": {
+            "primary_object": "sample",
+            "associated_objects": [
+              "sample"
+            ],
+            "connection_notes": [
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+            ]
+          }
+        },
+        {
+          "miappe_section": "SAMPLE",
+          "label": "Sample external ID",
+          "codename": "externalId",
+          "definition": "An identifier for the sample in a persistent repository, comprising the name of the repository and the accession number of the observation unit therein. Submission to the EBI Biosamples repository is recommended. URI are recommended when possible.",
+          "example": "Biosamples:SAMEA4202911",
+          "format": "Unique identifier",
+          "cardinality": "0+",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "EBI Biosamples ID; requires external submission.",
+          "connections": {
+            "primary_object": "sample",
+            "associated_objects": [
+              "sample",
+              "observation_unit"
+            ],
+            "connection_notes": [
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID.",
+              "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "section_name": "OBSERVED VARIABLE",
+      "object_name": "observed_variable",
+      "description": "An observed variable describes how a measurement has been made. It typically takes the form of a measured characteristic of the observation unit (plant or environmental trait), associated to the method and unit of measurement. Multiple variables with the same combination of trait, method and scale can be used in association with different plant parts (leaf 1, leaf 2), when this distinction is necessary for observations referring to different parts of the same observation unit.",
+      "cardinality_scope": "1+ per study",
+      "field_count": 16,
+      "connections": {
+        "miappe_section": "OBSERVED VARIABLE",
+        "description": "An observed variable describes how a measurement has been made. It typically takes the form of a measured characteristic of the observation unit (plant or environmental trait), associated to the method and unit of measurement. Multiple variables with the same combination of trait, method and scale can be used in association with different plant parts (leaf 1, leaf 2), when this distinction is necessary for observations referring to different parts of the same observation unit.",
+        "linked_to": [
+          "study",
+          "observation_unit",
+          "sample",
+          "data_file"
+        ],
+        "role": "definition of what is measured: trait + entity + characteristic + method + scale"
+      },
+      "fields": [
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Variable ID",
+          "codename": "variableId",
+          "definition": "Code used to identify the variable in the data file. We recommend using a variable definition from the Crop Ontology where possible. Otherwise, the Crop Ontology naming convention is recommended: <trait abbreviation>_<method abbreviation>_<scale abbreviation>). A variable ID must be unique within a given investigation.",
+          "example": "Ant_Cmp_Cday",
+          "format": "Unique identifier",
+          "cardinality": "1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "Auto-generated in skeleton from variableName slug (e.g. V_tree_height).",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable",
+              "data_file"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself.",
+              "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Variable name",
+          "codename": "variableName",
+          "definition": "Name of the variable.",
+          "example": "Anthesis computed in growing degree days",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Full descriptive name of the measured variable. Look in Methods and Results (trait list, Table headers).",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Variable accession number",
+          "codename": "variableAccNumber",
+          "definition": "Accession number of the variable in the Crop Ontology",
+          "example": "CO_322:0000794",
+          "format": "Crop Ontology term",
+          "cardinality": "0-1",
+          "pipeline_stage": "ner",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Resolved by NER/ontology grounding from CO ontology. May require exact CO term match.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Trait",
+          "codename": "traitName",
+          "definition": "Name of the (plant or environmental) trait under observation",
+          "example": "Anthesis time; Reproductive growth time",
+          "format": "Free text",
+          "cardinality": "1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "required",
+          "notes": "Short trait name. Often the same as variableName or a shorter form. Look in Abstract, Methods, Results.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Trait Entity",
+          "codename": "traitEntity",
+          "definition": "Entity (part of the plant, whole plant, group of plant e.g. canopy) on which the trait has been measured",
+          "example": "Leaf",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "ner",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Decomposed from variableName using PO ontology word-split. E.g. 'leaf area' \u2192 entity='leaf' (PO:0025034).",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable",
+              "sample"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself.",
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Trait Entity Accession number",
+          "codename": "traitEntityAccessionNumber",
+          "definition": "Accession number of the trait entity in a suitable controlled vocabulary (Plant Ontology).",
+          "example": "http://purl.obolibrary.org/obo/PO_0025034",
+          "format": "Term from Plant Trait Ontology, Crop Ontology, or XML Environment Ontology",
+          "cardinality": "0-1",
+          "pipeline_stage": "ner",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "PO accession for the entity word. Resolved by decompose_trait_ontology() in build_skeleton.py.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable",
+              "sample"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself.",
+              "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Trait Characteristic",
+          "codename": "traitCharacteristic",
+          "definition": "Characteristic measured. It can be a morphological characteristic (size, volume, surface), a molecular characteristic (sugar concentration), etc...",
+          "example": "Area",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "ner",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Decomposed from variableName using PATO ontology word-split. E.g. 'leaf area' \u2192 characteristic='area' (PATO:0001323).",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Trait Characteristic Accession number",
+          "codename": "traitCharacteristicAccessionNumber",
+          "definition": "Accession number of the trait characteristic in a suitable controlled vocabulary (PATO - the Phenotype And Trait Ontology).",
+          "example": "http://purl.obolibrary.org/obo/PATO_0001323",
+          "format": "Term from Plant Trait Ontology, Crop Ontology, or XML Environment Ontology",
+          "cardinality": "0-1",
+          "pipeline_stage": "ner",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "PATO accession for the characteristic word. Resolved by decompose_trait_ontology() in build_skeleton.py.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Trait accession number",
+          "codename": "traitAccNumber",
+          "definition": "Accession number of the trait in a suitable controlled vocabulary (Crop Ontology, Trait Ontology).",
+          "example": "CO_322:0000030; TO:0000366",
+          "format": "Term from Plant Trait Ontology, Crop Ontology, or XML Environment Ontology",
+          "cardinality": "0-1",
+          "pipeline_stage": "ner",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Resolved by NER PhraseMatcher + EntityRuler from CO and PATO ontologies. Key coverage metric for pipeline.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Method",
+          "codename": "methodName",
+          "definition": "Name of the method of observation",
+          "example": "Growing degree days to anthesis",
+          "format": "Free text",
+          "cardinality": "1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Instrument or protocol name. E.g. 'laser hypsometer', 'HPLC', 'GATK SNP calling'. Look in Methods.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Method accession number",
+          "codename": "methodAccNumber",
+          "definition": "Accession number of the method in a suitable controlled vocabulary (Crop Ontology, Trait Ontology).",
+          "example": "CO_322:0000189",
+          "format": "Term from Plant Trait Ontology, Crop Ontology, or XML Environment Ontology",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "CO method lookup not yet implemented in pipeline.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Method description",
+          "codename": "methodDesc",
+          "definition": "Textual description of the method, which may extend a method defined in an external reference with specific parameters, e.g. growth stage, inoculation precise organ (leaf number)",
+          "example": "Days to anthesis for male flowering was measured in thermal time (GDD: growing degree-days) according to Ritchie J, NeSmith D (1991;Temperature and crop development. Modeling plant and soil systems American Society of Agronomy Madison, Wisconsin USA) with TBASE=8\u00b0C and T0=30\u00b0C. ; Plant height was measured at 5 years with a ruler, one year after Botritis inoculation.",
+          "format": "Free text",
+          "cardinality": "0-1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Brief protocol or parameter description. Look in Methods section.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Reference associated to the method",
+          "codename": "methodRef",
+          "definition": "URI/DOI of reference describing the method.",
+          "example": "https://doi.org/10.2134/agronmonogr31.c2",
+          "format": "URI or DOI",
+          "cardinality": "0-1",
+          "pipeline_stage": "study",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Citation for the measurement method. Look in Methods for cited protocols.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Scale",
+          "codename": "scaleName",
+          "definition": "Name of the scale associated with the variable",
+          "example": "\u00b0C day",
+          "format": "Unique identifier",
+          "cardinality": "1",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "recommended",
+          "notes": "Unit or scale name: 'cm', 'score 1-5', 'presence/absence', 'mg/g'. Look in Methods and Results tables.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Scale accession number",
+          "codename": "scaleAccNumber",
+          "definition": "Accession number of the scale in a suitable controlled vocabulary (Crop Ontology).",
+          "example": "CO_322:0000510",
+          "format": "Crop Ontology term",
+          "cardinality": "0-1",
+          "pipeline_stage": "skip",
+          "extractable": false,
+          "priority": "optional",
+          "notes": "CO scale lookup not yet implemented in pipeline.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        },
+        {
+          "miappe_section": "OBSERVED VARIABLE",
+          "label": "Time scale",
+          "codename": "timeScale",
+          "definition": "Name of the scale or unit of time with which observations of this type were recorded in the data file (for time series studies).",
+          "example": "Growing degree day (GDD); Date/Time",
+          "format": "Free text",
+          "cardinality": "0+",
+          "pipeline_stage": "obsunit",
+          "extractable": true,
+          "priority": "optional",
+          "notes": "Relevant for longitudinal or time-series studies. Rarely applicable to population genetics papers.",
+          "connections": {
+            "primary_object": "observed_variable",
+            "associated_objects": [
+              "observed_variable"
+            ],
+            "connection_notes": [
+              "Defines the variable, not the measured value row itself."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "field_index": {
+    "INVESTIGATION::investigationId": {
+      "miappe_section": "INVESTIGATION",
+      "label": "Investigation unique ID",
+      "codename": "investigationId",
+      "definition": "Identifier comprising the unique name of the institution/database hosting the submission of the investigation data, and the accession number of the investigation in that institution.",
+      "example": "EBI:12345678",
+      "format": "Unique identifier",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Database-assigned identifier; cannot be extracted from paper text.",
+      "connections": {
+        "primary_object": "investigation",
+        "associated_objects": [
+          "investigation"
+        ],
+        "connection_notes": []
+      }
+    },
+    "INVESTIGATION::investigationTitle": {
+      "miappe_section": "INVESTIGATION",
+      "label": "Investigation title",
+      "codename": "investigationTitle",
+      "definition": "Human-readable string summarising the investigation.",
+      "example": "Adaptation of Maize to Temperate Climates: Mid-Density Genome-Wide Association Genetics and Diversity Patterns Reveal Key Genomic Regions, with a Major Contribution of the Vgt2 (ZCN8) Locus.",
+      "format": "Free text (short)",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Typically same as or closely related to studyTitle; use CrossRef title if available.",
+      "connections": {
+        "primary_object": "investigation",
+        "associated_objects": [
+          "investigation"
+        ],
+        "connection_notes": []
+      }
+    },
+    "INVESTIGATION::investigationDescription": {
+      "miappe_section": "INVESTIGATION",
+      "label": "Investigation description",
+      "codename": "investigationDescription",
+      "definition": "Human-readable text describing the investigation in more detail.",
+      "example": "The migration of maize from tropical to temperate climates was accompanied by a dramatic evolution in flowering time. To gain insight into the genetic architecture of this adaptive trait, we conducted a 50K SNP-based genome-wide association and diversity investigation on a panel of tropical and temperate American and European representatives.",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Usually the abstract or a paraphrase of it.",
+      "connections": {
+        "primary_object": "investigation",
+        "associated_objects": [
+          "investigation"
+        ],
+        "connection_notes": []
+      }
+    },
+    "INVESTIGATION::submissionDate": {
+      "miappe_section": "INVESTIGATION",
+      "label": "Submission date",
+      "codename": "submissionDate",
+      "definition": "Date of submission of the dataset presently being described to a host repository.",
+      "example": "2012-12-17",
+      "format": "Date/Time (ISO 8601, optional time zone)",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Repository-assigned; not in paper text.",
+      "connections": {
+        "primary_object": "investigation",
+        "associated_objects": [
+          "investigation"
+        ],
+        "connection_notes": []
+      }
+    },
+    "INVESTIGATION::publicReleaseDate": {
+      "miappe_section": "INVESTIGATION",
+      "label": "Public release date",
+      "codename": "publicReleaseDate",
+      "definition": "Date of first public release of the dataset presently being described.",
+      "example": "2013-02-25",
+      "format": "Date/Time (ISO 8601, optional time zone)",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Repository-assigned; not in paper text.",
+      "connections": {
+        "primary_object": "investigation",
+        "associated_objects": [
+          "investigation"
+        ],
+        "connection_notes": []
+      }
+    },
+    "INVESTIGATION::license": {
+      "miappe_section": "INVESTIGATION",
+      "label": "License",
+      "codename": "license",
+      "definition": "License for the reuse of the data associated with this investigation. The Creative Commons licenses cover most use cases and are recommended.",
+      "example": "CC BY-SA 4.0 ; Unreported",
+      "format": "Unique identifier",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Rarely stated in paper; would require supplemental data.",
+      "connections": {
+        "primary_object": "investigation",
+        "associated_objects": [
+          "investigation"
+        ],
+        "connection_notes": []
+      }
+    },
+    "INVESTIGATION::miappeVersion": {
+      "miappe_section": "INVESTIGATION",
+      "label": "MIAPPE version",
+      "codename": "miappeVersion",
+      "definition": "The version of MIAPPE used.",
+      "example": "1.1",
+      "format": "Version number",
+      "cardinality": "1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "required",
+      "notes": "Always '1.1' for current pipeline; hardcode in output.",
+      "connections": {
+        "primary_object": "investigation",
+        "associated_objects": [
+          "investigation"
+        ],
+        "connection_notes": []
+      }
+    },
+    "INVESTIGATION::associatedPublication": {
+      "miappe_section": "INVESTIGATION",
+      "label": "Associated publication",
+      "codename": "associatedPublication",
+      "definition": "An identifier for a literature publication where the investigation is described. Use of DOIs is recommended.",
+      "example": "doi:10.1371/journal.pone.0071377",
+      "format": "DOI",
+      "cardinality": "0+",
+      "pipeline_stage": "ingest",
+      "extractable": true,
+      "priority": "required",
+      "notes": "DOI extracted by ingest.py from PDF text and CrossRef; already in ingest JSON.",
+      "connections": {
+        "primary_object": "investigation",
+        "associated_objects": [
+          "investigation",
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::studyId": {
+      "miappe_section": "STUDY",
+      "label": "Study unique ID",
+      "codename": "studyId",
+      "definition": "Unique identifier comprising the name or identifier for the institution/database hosting the submission of the study data, and the identifier of the study in that institution.",
+      "example": "EBI:12345678 ; http://phenome-fppn.fr/maugio/2013/t2351",
+      "format": "Unique identifier",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Database-assigned identifier; cannot be extracted from paper text.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::studyTitle": {
+      "miappe_section": "STUDY",
+      "label": "Study title",
+      "codename": "studyTitle",
+      "definition": "Name, human-readable text summarising the study",
+      "example": "Maugio 2022",
+      "format": "Free text (short)",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Use CrossRef title when available; otherwise extract from title/abstract.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::studyDescription": {
+      "miappe_section": "STUDY",
+      "label": "Study description",
+      "codename": "studyDescription",
+      "definition": "Human-readable text describing the study",
+      "example": "2002 evaluation of male and female flowering time for a panel of 375 maize lines representing the worldwide genetic diversity at the experimental station of Maugio, France.",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Typically drawn from abstract; keep concise.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::studyStartDate": {
+      "miappe_section": "STUDY",
+      "label": "Start date of study",
+      "codename": "studyStartDate",
+      "definition": "Date and, if relevant, time when the experiment started",
+      "example": "2002-04-04 ; 2006-09-27T10:23:21+00:00",
+      "format": "Date/Time (ISO 8601, optional time zone)",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Look for planting date, sampling start year, or field season start in Methods.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::studyEndDate": {
+      "miappe_section": "STUDY",
+      "label": "End date of study",
+      "codename": "studyEndDate",
+      "definition": "Date and, if relevant, time when the experiment ended",
+      "example": "2002-11-27",
+      "format": "Date/Time (ISO 8601, optional time zone)",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Look for harvest date, last sampling year, or field season end in Methods.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::contactInst": {
+      "miappe_section": "STUDY",
+      "label": "Contact institution",
+      "codename": "contactInst",
+      "definition": "Name and address of the institution responsible for the study.",
+      "example": "UMR de G\u00e9n\u00e9tique V\u00e9g\u00e9tale, INRA \u2013 Universit\u00e9 Paris-Sud \u2013 CNRS, Gif-sur-Yvette, France",
+      "format": "Free text (short)",
+      "cardinality": "1",
+      "pipeline_stage": "crossref",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Prefer CrossRef author affiliation for corresponding author. Also look in paper header/acknowledgements.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::locationCountry": {
+      "miappe_section": "STUDY",
+      "label": "Geographic location (country)",
+      "codename": "locationCountry",
+      "definition": "The country where the experiment took place, either as a full name or preferably as a 2-letter code.",
+      "example": "FR",
+      "format": "Country name or 2-letter code (ISO 3166)",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Look for country names or codes in Methods/study site descriptions.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::siteName": {
+      "miappe_section": "STUDY",
+      "label": "Experimental site name",
+      "codename": "siteName",
+      "definition": "The name of the natural site, experimental field, greenhouse, phenotyping facility, etc. where the experiment took place.",
+      "example": "INRA, UE Diascope - Chemin de Mezouls - Domaine exp\u00e9rimental de Melgueil - 34130 Mauguio \u2013 France",
+      "format": "Free text (short)",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "May be multiple sites. Look in Methods for field names, common garden names, or geographic areas.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::locationLatitude": {
+      "miappe_section": "STUDY",
+      "label": "Geographic location (latitude)",
+      "codename": "locationLatitude",
+      "definition": "Latitude of the experimental site in degrees, in decimal format.",
+      "example": "43.619264",
+      "format": "Degrees in the decimal format (ISO 6709)",
+      "cardinality": "0-1 (1 if longitude is provided)",
+      "pipeline_stage": "geocode",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Derived via Nominatim geocoding of siteName + locationCountry. Rarely stated explicitly in paper.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::locationLongitude": {
+      "miappe_section": "STUDY",
+      "label": "Geographic location (longitude)",
+      "codename": "locationLongitude",
+      "definition": "Longitude of the experimental site in degrees, in decimal format.",
+      "example": "3.967454",
+      "format": "Degrees in the decimal format (ISO 6709)",
+      "cardinality": "0-1 (1 if latitude is provided)",
+      "pipeline_stage": "geocode",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Derived via Nominatim geocoding of siteName + locationCountry.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::locationAltitude": {
+      "miappe_section": "STUDY",
+      "label": "Geographic location (altitude)",
+      "codename": "locationAltitude",
+      "definition": "Altitude of the experimental site, provided in metres (m).",
+      "example": "100 m",
+      "format": "Numeric + unit abbreviation",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Sometimes stated in Methods for elevation-gradient studies.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::expeDesignDesc": {
+      "miappe_section": "STUDY",
+      "label": "Description of the experimental design",
+      "codename": "expeDesignDesc",
+      "definition": "Short description of the experimental design, possibly including statistical design. In specific cases, e.g. legacy datasets or data computed from several studies, the experimental design can be \"unknown\"/\"NA\", \"aggregated/reduced data\", or simply \"none\".",
+      "example": "Lines were repeated twice at each location using a complete block design. In order to limit competition effects, each block was organized into four sub-blocks corresponding to earliness groups based on a priori information.",
+      "format": "Free text",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Extract from Methods. For population genetics: describe sampling design, provenance structure, number of populations.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::expeDesignType": {
+      "miappe_section": "STUDY",
+      "label": "Type of experimental design",
+      "codename": "expeDesignType",
+      "definition": "Type of experimental design of the study, in the form of an accession number from the Crop Ontology.",
+      "example": "CO_715:0000145",
+      "format": "Crop Ontology term (subclass of \"CO_715:0000003\" from https://agroportal.lirmm.fr/ontologies/CO_715)",
+      "cardinality": "0-1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "AGRO accession assigned by obsunit LLM from design vocabulary (RCBD, CRD, etc.).",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::obsUnitLevelHierarchy": {
+      "miappe_section": "STUDY",
+      "label": "Observation unit level hierarchy",
+      "codename": "obsUnitLevelHierarchy",
+      "definition": "Hierarchy of the different levels of repetitions between each others",
+      "example": "block>rep>plot",
+      "format": "Formatted text (level>level)",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Describe nesting: e.g. 'tree>site>study', 'plot>block>site'. Look in Methods.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study",
+          "observation_unit"
+        ],
+        "connection_notes": [
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "STUDY::obsUnitDesc": {
+      "miappe_section": "STUDY",
+      "label": "Observation unit description",
+      "codename": "obsUnitDesc",
+      "definition": "General description of the observation units in the study.",
+      "example": "Observation units consisted in individual plots themselves consisting of a row of 15 plants at a density of approximately six plants per square meter. ; NA",
+      "format": "Free text",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Brief description of what constitutes one observation unit (tree, plot, pot, etc.).",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study",
+          "observation_unit"
+        ],
+        "connection_notes": [
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "STUDY::growthFacilityDesc": {
+      "miappe_section": "STUDY",
+      "label": "Description of growth facility",
+      "codename": "growthFacilityDesc",
+      "definition": "Short description of the facility in which the study was carried out.",
+      "example": "field environment condition ; NA",
+      "format": "Free text (short)",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Common values: 'common garden', 'natural field population', 'greenhouse', 'growth chamber'. Look in Methods.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::growthFacilityType": {
+      "miappe_section": "STUDY",
+      "label": "Type of growth facility",
+      "codename": "growthFacilityType",
+      "definition": "Type of growth facility in which the study was carried out, in the form of an accession number from the Crop Ontology.",
+      "example": "CO_715:0000162",
+      "format": "Crop Ontology term (subclass of \"CO_715:0000005\" from https://agroportal.lirmm.fr/ontologies/CO_715)",
+      "cardinality": "0-1",
+      "pipeline_stage": "postprocess",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Normalize downstream from growthFacilityDesc and experimental design context. Free text acceptable if CO accession unknown. Common values: field, greenhouse, growth chamber, laboratory, in situ.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::culturalPractice": {
+      "miappe_section": "STUDY",
+      "label": "Cultural practices",
+      "codename": "culturalPractice",
+      "definition": "General description of the cultural practices of the study.",
+      "example": "Irrigation was applied according needs during summer to prevent water stress.",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Irrigation, fertilization, planting density, pruning, etc. Often in Methods.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "STUDY::expeDesignMap": {
+      "miappe_section": "STUDY",
+      "label": "Map of experimental design",
+      "codename": "expeDesignMap",
+      "definition": "Representation of the experimental design.",
+      "example": "https://urgi.versailles.inra.fr/files/ephesis/181000503/181000503_plan.xls",
+      "format": "URL or File name (of gis or tabular file like csv or tsv)",
+      "cardinality": "0+",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Supplemental file; not available from paper text.",
+      "connections": {
+        "primary_object": "study",
+        "associated_objects": [
+          "study"
+        ],
+        "connection_notes": []
+      }
+    },
+    "PERSON::personName": {
+      "miappe_section": "PERSON",
+      "label": "Person name",
+      "codename": "personName",
+      "definition": "The name of the person (either full name or as used in scientific publications)",
+      "example": "Ines Chaves",
+      "format": "Name",
+      "cardinality": "1",
+      "pipeline_stage": "crossref",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Use crossref_author_details[].name from ingest JSON. Supplement with LLM extraction if CrossRef unavailable.",
+      "connections": {
+        "primary_object": "person",
+        "associated_objects": [
+          "person"
+        ],
+        "connection_notes": []
+      }
+    },
+    "PERSON::personEmail": {
+      "miappe_section": "PERSON",
+      "label": "Person email",
+      "codename": "personEmail",
+      "definition": "The electronic mail address of the person.",
+      "example": "ichaves@itqb.unl.pt",
+      "format": "email address",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Rarely machine-readable in PDFs; not attempted.",
+      "connections": {
+        "primary_object": "person",
+        "associated_objects": [
+          "person"
+        ],
+        "connection_notes": []
+      }
+    },
+    "PERSON::personId": {
+      "miappe_section": "PERSON",
+      "label": "Person ID",
+      "codename": "personId",
+      "definition": "An identifier for the data submitter. If that submitter is an individual, ORCID identifiers are recommended.",
+      "example": "orcid.org/0000-0001-6494-0008 ; orcid.org/0000-0002-7054-800X",
+      "format": "Unique identifier",
+      "cardinality": "0-1",
+      "pipeline_stage": "crossref",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Use crossref_author_details[].orcid from ingest JSON when available.",
+      "connections": {
+        "primary_object": "person",
+        "associated_objects": [
+          "person"
+        ],
+        "connection_notes": []
+      }
+    },
+    "PERSON::personRole": {
+      "miappe_section": "PERSON",
+      "label": "Person role",
+      "codename": "personRole",
+      "definition": "Type of contribution of the person to the investigation",
+      "example": "data submitter ; author ; corresponding author",
+      "format": "Free text (short)",
+      "cardinality": "1+",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Usually 'author'. Corresponding author may be noted. Not always explicit.",
+      "connections": {
+        "primary_object": "person",
+        "associated_objects": [
+          "person"
+        ],
+        "connection_notes": []
+      }
+    },
+    "PERSON::personAffiliation": {
+      "miappe_section": "PERSON",
+      "label": "Person affiliation",
+      "codename": "personAffiliation",
+      "definition": "The institution the person belongs to",
+      "example": "ITQB, Portugal ; grid.10772.33",
+      "format": "Free text (short)",
+      "cardinality": "1+",
+      "pipeline_stage": "crossref",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Use crossref_author_details[].affiliations from ingest JSON. CrossRef provides per-author affiliation when available.",
+      "connections": {
+        "primary_object": "person",
+        "associated_objects": [
+          "person"
+        ],
+        "connection_notes": []
+      }
+    },
+    "DATA FILE::dataFileLink": {
+      "miappe_section": "DATA FILE",
+      "label": "Data file link",
+      "codename": "dataFileLink",
+      "definition": "Link to the data file (or digital object) in a public database or in a persistent institutional repository; or identifier of the data file when submitted together with the MIAPPE submission.",
+      "example": "https://www.ebi.ac.uk/arrayexpress/experiments/E-GEOD-32551/",
+      "format": "URL or File name",
+      "cardinality": "1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Requires supplemental access (Dryad, Zenodo, Figshare). Out of scope for current pipeline.",
+      "connections": {
+        "primary_object": "data_file",
+        "associated_objects": [
+          "data_file"
+        ],
+        "connection_notes": [
+          "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+        ]
+      }
+    },
+    "DATA FILE::dataFileDesc": {
+      "miappe_section": "DATA FILE",
+      "label": "Data file description",
+      "codename": "dataFileDesc",
+      "definition": "Description of the format of the data file. May be a standard file format name, or a description of organization of the data in a tabular file.",
+      "example": "FASTA ; tab-delimited ; column headers headers: 1. A 2. B 3. C",
+      "format": "Free text (short)",
+      "cardinality": "1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Requires supplemental access.",
+      "connections": {
+        "primary_object": "data_file",
+        "associated_objects": [
+          "data_file"
+        ],
+        "connection_notes": [
+          "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+        ]
+      }
+    },
+    "DATA FILE::dataFileVersion": {
+      "miappe_section": "DATA FILE",
+      "label": "Data file version",
+      "codename": "dataFileVersion",
+      "definition": "The version of the dataset (the actual data).",
+      "example": "1",
+      "format": "Software version number",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Requires supplemental access.",
+      "connections": {
+        "primary_object": "data_file",
+        "associated_objects": [
+          "data_file"
+        ],
+        "connection_notes": [
+          "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::biologicalMaterialId": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Biological material ID",
+      "codename": "biologicalMaterialId",
+      "definition": "Code used to identify the biological material in the data file. Should be unique within the Investigation. Can correspond to experimental plant ID, seed lot ID, etc\u2026 This material identification is different from a BiosampleID which corresponds to Observation Unit or Samples sections below.",
+      "example": "INRA:W95115_inra_2001 ; INRA:inra_kernel_2351 ; Rothamsted:rres_GK090847",
+      "format": "Unique identifier",
+      "cardinality": "1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Database-assigned; auto-generated in skeleton as BM_001, BM_002, etc.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material",
+          "observation_unit",
+          "sample"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong.",
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId.",
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::biologicalMaterialExtId": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Biological material external ID",
+      "codename": "biologicalMaterialExtId",
+      "definition": "One to many identifiers for the biological material. Can include EBI Biosamples ID. URI are recommended when possible.",
+      "example": "AGENT_project:AGENT_ID; Kernel_ID; experimentalPlateformID; GERMPLASM_DB_ID; Biosamples:SAMEA001234",
+      "format": "Semicolon-separated list of unique identifiers, possibly prefixed by repository name",
+      "cardinality": "0+",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Requires external lookup; not extractable from paper text.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material",
+          "sample"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong.",
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::organism": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Organism",
+      "codename": "organism",
+      "definition": "An identifier for the organism at the species level. Use of the NCBI taxon ID is recommended.",
+      "example": "NCBITAXON:4577",
+      "format": "Unique identifier",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Extract scientific name; pipeline resolves to NCBITAXON ID via LLM or lookup.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::genus": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Genus",
+      "codename": "genus",
+      "definition": "Genus name for the organism under study, according to standard scientific nomenclature.",
+      "example": "Zea ; Solanum",
+      "format": "Genus name",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Parse from scientific name. Usually explicit in Abstract or Methods.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::species": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Species",
+      "codename": "species",
+      "definition": "Species name (formally: specific epithet) for the organism under study, according to standard scientific nomenclature.",
+      "example": "mays ; lycosperium x pennellii",
+      "format": "Species name",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Parse from scientific name. Usually explicit in Abstract or Methods.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::infraspecificName": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Infraspecific name",
+      "codename": "infraspecificName",
+      "definition": "Name of any subtaxa level, including variety, crossing name, etc. It can be used to store any additional taxonomic identifier. To be filled as key-value pair list format (the key is the name of the rank/category and the value is the value of the rank/category). Ranks/categories can be among the following terms: subspecies, cultivar, variety, subvariety, convariety, group, subgroup, hybrid, line, form, subform. For MCPD compliance, the following abbreviations are allowed: \"subsp.\" (subspecies); \"convar.\" (convariety); \"var.\" (variety); \"f.\" (form); \"Group\" (cultivar group). MIAPPE adds \"cv.\" (cultivar).",
+      "example": "subspecies:vinifera, cultivar:Pinot noir ; subsp.:aestivum, cv.:Weneda, Group:winter ; subsp. vinifera cv. Pinot Noir",
+      "format": "Key-value pair list, or MCPD-compliant format",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Relevant for cultivar or variety studies. May appear as 'cv.' or 'var.' in Methods.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::biologicalMaterialLatitude": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Biological material latitude",
+      "codename": "biologicalMaterialLatitude",
+      "definition": "Latitude of the studied biological material. [Alternative identifier for in situ material]",
+      "example": "39.067",
+      "format": "Degrees in the decimal format (ISO 6709)",
+      "cardinality": "0-1 (1 if longitude is provided)",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Relevant for provenance/population studies. Look for coordinates of collection sites.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::biologicalMaterialLongitude": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Biological material longitude",
+      "codename": "biologicalMaterialLongitude",
+      "definition": "Longitude of the studied biological material. [Alternative identifier for in situ material]",
+      "example": "-8.73",
+      "format": "Degrees in the decimal format (ISO 6709)",
+      "cardinality": "0-1 (1 if latitude is provided)",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Relevant for provenance/population studies.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::biologicalMaterialAltitude": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Biological material altitude",
+      "codename": "biologicalMaterialAltitude",
+      "definition": "Altitude of the studied biological material, provided in meters (m). [Alternative identifier for in situ material]",
+      "example": "10 m",
+      "format": "Numeric + unit abbreviation",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Relevant for elevation-gradient or alpine studies.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::biologicalMaterialCoordUncertainty": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Biological material coordinates uncertainty",
+      "codename": "biologicalMaterialCoordUncertainty",
+      "definition": "Circular uncertainty of the coordinates, preferably provided in meters (m). [Alternative identifier for in situ material]",
+      "example": "200 m",
+      "format": "Numeric",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Rarely stated in paper text.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::biologicalMaterialPreprocessing": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Biological material preprocessing",
+      "codename": "biologicalMaterialPreprocessing",
+      "definition": "Description of any process or treatment applied uniformly to the biological material, prior to the study itself. Can be provided as free text or as an accession number from a suitable controlled vocabulary.",
+      "example": "EO:0007210 \u2013 PVY(NTN) ; transplanted from study http://phenome-fppn.fr/maugio/2013/t2351 ; observation unit ID: pot:894",
+      "format": "Plant Environment Ontology and/or free text",
+      "cardinality": "0+",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Pre-treatment, acclimation period, seed treatment, etc. Look in Methods.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceId": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source ID (Holding institute/stock centre, accession)",
+      "codename": "materialSourceId",
+      "definition": "An identifier for the source of the biological material, in the form of a key-value pair comprising the name/identifier of the repository from which the material was sourced plus the accession number of the repository for that material. Where an accession number has not been assigned, but the material has been derived from the crossing of known accessions, the material can be defined as follows: \"mother_accession X father_accession\", or, if father is unknown, as \"mother_accession X UNKNOWN\". For in situ material, the region of provenance may be used when an accession is not available. The Material source is commonly called germplasm, accession, genotype and even variety for commercial varieties. For the latest, keep in mind that a variety is commonly ambiguously identified and polysemous",
+      "example": "INRA:W95115_inra ; ICNF:PNB-RPI",
+      "format": "Unique identifier",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Genebank accession; requires external lookup.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceDoi": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source DOI",
+      "codename": "materialSourceDoi",
+      "definition": "Digital Object Identifier (DOI) of the material source",
+      "example": "doi:10.15454/1.4658436467893904E12",
+      "format": "DOI",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "DOI of germplasm source paper, if cited. Look in Methods.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceAccNumber": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source accession number",
+      "codename": "materialSourceAccNumber",
+      "definition": "Unique identifier for accessions within a genebank. If material source is not from a genebank, use a laboratory ID. In the case of a commercial variety, use the variety code, or name if no code available.",
+      "example": "W95115_inra; SYNTHETICS R93; APACHE",
+      "format": "Unique identifier",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Genebank-specific; not extractable without external lookup.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceAccName": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source accession name",
+      "codename": "materialSourceAccName",
+      "definition": "Can be: (i)genebank accession registered name or other designation given to the material, other than the donor\"s accession number or collecting number. (ii) Variety name.",
+      "example": "Rheinische Vorgebirgstrauben",
+      "format": "Free text (short)",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Named cultivar, variety, or accession. Look in Methods or Abstract.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceInstCode": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source institute code",
+      "codename": "materialSourceInstCode",
+      "definition": "FAO WIEWS code of the institute where the accession is maintained. The current set of institute codes is available from https://www.fao.org/wiews. If no institute code is available, create your own (Laboratory acronym or research institute acronym ...).",
+      "example": "FRA09",
+      "format": "Unique identifier",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "FAO database code; not in paper text.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceInstName": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source institute name",
+      "codename": "materialSourceInstName",
+      "definition": "Name of the material source institute.",
+      "example": "INRA",
+      "format": "Institute name",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Seed bank, herbarium, or institution that supplied material. Look in Methods/Acknowledgements.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceOtherIds": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source other identifiers",
+      "codename": "materialSourceOtherIds",
+      "definition": "Any other identifiers known to exist in other collections for this material source. Use key:value pairs, separated by semicolons.",
+      "example": "AGENT_ID:AB_06024; Yet_Another_ID:YAID_123",
+      "format": "Key:Value pairs",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Cross-database identifiers; not in paper text.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceLatitude": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source latitude",
+      "codename": "materialSourceLatitude",
+      "definition": "Latitude of the material source. [Alternative identifier for in situ material]",
+      "example": "39.067",
+      "format": "Degrees in the decimal format (ISO 6709)",
+      "cardinality": "0-1 (1 if longitude is provided)",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "For in situ provenance studies. Look for GPS coordinates in Methods or supplemental tables.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceLongitude": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source longitude",
+      "codename": "materialSourceLongitude",
+      "definition": "Longitude of the material source. [Alternative identifier for in situ material]",
+      "example": "-8.73",
+      "format": "Degrees in the decimal format (ISO 6709)",
+      "cardinality": "0-1 (1 if latitude is provided)",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "For in situ provenance studies.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceAltitude": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source altitude",
+      "codename": "materialSourceAltitude",
+      "definition": "Altitude of the material source, provided in metres (m). [Alternative identifier for in situ material]",
+      "example": "10 m",
+      "format": "Numeric + unit abbreviation",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "For elevation-gradient provenance studies.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceCoordUncertainty": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source coordinates uncertainty",
+      "codename": "materialSourceCoordUncertainty",
+      "definition": "Circular uncertainty of the coordinates, provided in meters (m). [Alternative identifier for in situ material]",
+      "example": "200 m",
+      "format": "Numeric + unit abbreviation",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Rarely stated in paper text.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "BIOLOGICAL MATERIAL::materialSourceDesc": {
+      "miappe_section": "BIOLOGICAL MATERIAL",
+      "label": "Material source description",
+      "codename": "materialSourceDesc",
+      "definition": "Description of the material source",
+      "example": "Branches were collected from a 10-year-old tree growing in a progeny trial established in a loamy brown earth soil.",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Provenance description, seed lot origin, or germplasm description. Look in Methods.",
+      "connections": {
+        "primary_object": "biological_material",
+        "associated_objects": [
+          "biological_material"
+        ],
+        "connection_notes": [
+          "Useful for provenance/genotype/accession-style rows; often where per-individual origin metadata belong."
+        ]
+      }
+    },
+    "ENVIRONMENT::envParam": {
+      "miappe_section": "ENVIRONMENT",
+      "label": "Environment parameter",
+      "codename": "envParam",
+      "definition": "Name of the environment parameter constant within the experiment.",
+      "example": "sowing density; rooting medium composition; pH",
+      "format": "Free text (see Appendix I)",
+      "cardinality": "1+",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Environmental conditions held constant: temperature, photoperiod, soil type, elevation range. Look in Methods.",
+      "connections": {
+        "primary_object": "environment",
+        "associated_objects": [
+          "environment"
+        ],
+        "connection_notes": []
+      }
+    },
+    "ENVIRONMENT::envParamValue": {
+      "miappe_section": "ENVIRONMENT",
+      "label": "Environment parameter value",
+      "codename": "envParamValue",
+      "definition": "Value of the environment parameter (defined above) constant within the experiment.",
+      "example": "300 seeds per m2; Clay 50% plus sand; 6.5",
+      "format": "Free text",
+      "cardinality": "1 per parameter",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Paired with envParam. Extract numeric or descriptive values for each environmental parameter.",
+      "connections": {
+        "primary_object": "environment",
+        "associated_objects": [
+          "environment"
+        ],
+        "connection_notes": []
+      }
+    },
+    "EXPERIMENTAL FACTOR::expeFactorType": {
+      "miappe_section": "EXPERIMENTAL FACTOR",
+      "label": "Experimental Factor type",
+      "codename": "expeFactorType",
+      "definition": "Name/Acronym of the experimental factor.",
+      "example": "Watering",
+      "format": "Free text (see Appendix II)",
+      "cardinality": "1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "What varies between observation units: genotype, treatment, site, provenance, water regime, etc.",
+      "connections": {
+        "primary_object": "experimental_factor",
+        "associated_objects": [
+          "experimental_factor",
+          "observation_unit"
+        ],
+        "connection_notes": [
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "EXPERIMENTAL FACTOR::expeFactorDesc": {
+      "miappe_section": "EXPERIMENTAL FACTOR",
+      "label": "Experimental Factor description",
+      "codename": "expeFactorDesc",
+      "definition": "Free text description of the experimental factor. This includes all relevant treatments planification and protocol planned for all the plants targeted by a given experimental factor.",
+      "example": "Daily watering 1 L per plant.",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Brief protocol description for each factor.",
+      "connections": {
+        "primary_object": "experimental_factor",
+        "associated_objects": [
+          "experimental_factor"
+        ],
+        "connection_notes": []
+      }
+    },
+    "EXPERIMENTAL FACTOR::expeFactorValues": {
+      "miappe_section": "EXPERIMENTAL FACTOR",
+      "label": "Experimental Factor values",
+      "codename": "expeFactorValues",
+      "definition": "List of possible values for the factor.",
+      "example": "Watered; Unwatered",
+      "format": "Free text",
+      "cardinality": "2+ per factor",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "The distinct levels of each factor. For genotype: list accession counts. For treatment: list treatment names.",
+      "connections": {
+        "primary_object": "experimental_factor",
+        "associated_objects": [
+          "experimental_factor",
+          "observation_unit"
+        ],
+        "connection_notes": [
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "EVENT::eventType": {
+      "miappe_section": "EVENT",
+      "label": "Event type",
+      "codename": "eventType",
+      "definition": "Short name of the event.",
+      "example": "Planting; Fertilizing",
+      "format": "Free text (short)",
+      "cardinality": "1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Discrete events during the study: planting, sampling, harvest, inoculation. Look in Methods.",
+      "connections": {
+        "primary_object": "event",
+        "associated_objects": [
+          "event",
+          "observation_unit"
+        ],
+        "connection_notes": [
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "EVENT::eventAccNumber": {
+      "miappe_section": "EVENT",
+      "label": "Event accession number",
+      "codename": "eventAccNumber",
+      "definition": "Accession number of the event type in a suitable controlled vocabulary (Crop Ontology).",
+      "example": "CO_715:0000007 ; CO_715:0000011",
+      "format": "Crop Ontology term (subclass of CO_715:0000006 from https://agroportal.lirmm.fr/ontologies/CO_715)",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "CO accession lookup; not attempted in current pipeline.",
+      "connections": {
+        "primary_object": "event",
+        "associated_objects": [
+          "event"
+        ],
+        "connection_notes": []
+      }
+    },
+    "EVENT::eventDesc": {
+      "miappe_section": "EVENT",
+      "label": "Event description",
+      "codename": "eventDesc",
+      "definition": "Description of the event, including details such as amount applied and possibly duration of the event.",
+      "example": "Sowing using seed drill ; Fertilizer application: Ammonium nitrate at 3 kg/m2",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Details for each event. Look in Methods for protocols.",
+      "connections": {
+        "primary_object": "event",
+        "associated_objects": [
+          "event"
+        ],
+        "connection_notes": []
+      }
+    },
+    "EVENT::eventDate": {
+      "miappe_section": "EVENT",
+      "label": "Event date",
+      "codename": "eventDate",
+      "definition": "Date and time of the event.",
+      "example": "2006-09-27T10:23:21+00:00 ; 2006-10-27, 2006-11-13, 2016-11-21",
+      "format": "Date/Time (ISO 8601, optional time zone)",
+      "cardinality": "1+",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Planting date, harvest date, sampling date. Often year-level precision in Methods.",
+      "connections": {
+        "primary_object": "event",
+        "associated_objects": [
+          "event"
+        ],
+        "connection_notes": []
+      }
+    },
+    "OBSERVATION UNIT::obsUnitId": {
+      "miappe_section": "OBSERVATION UNIT",
+      "label": "Observation unit ID",
+      "codename": "obsUnitId",
+      "definition": "Identifier used to identify the observation unit in data files containing the values observed or measured on that unit. Must be locally unique.",
+      "example": "plot:894",
+      "format": "Unique identifier",
+      "cardinality": "1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Auto-generated in skeleton as OU_001, OU_002, etc.",
+      "connections": {
+        "primary_object": "observation_unit",
+        "associated_objects": [
+          "observation_unit",
+          "data_file"
+        ],
+        "connection_notes": [
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId.",
+          "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+        ]
+      }
+    },
+    "OBSERVATION UNIT::obsUnitType": {
+      "miappe_section": "OBSERVATION UNIT",
+      "label": "Observation unit type",
+      "codename": "obsUnitType",
+      "definition": "Type of observation unit in textual form, usually one of the following: study, block, sub-block, plot, sub-plot, pot, plant. Use of other observation unit types is possible but not recommended. The observation unit type cannot be used to indicate sub-plant levels. However, observations can still be made on the sub-plant level, as long as the details are indicated in the associated observed variable (see observed variables). Alternatively, it is possible to use samples for more detailed tracing of sub-plant units, attaching the observations to them instead.",
+      "example": "plot",
+      "format": "Free text",
+      "cardinality": "1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "required",
+      "notes": "What is the unit being measured? For trees: 'tree', 'individual'. For field crops: 'plot', 'plant'.",
+      "connections": {
+        "primary_object": "observation_unit",
+        "associated_objects": [
+          "observation_unit"
+        ],
+        "connection_notes": [
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "OBSERVATION UNIT::externalId": {
+      "miappe_section": "OBSERVATION UNIT",
+      "label": "Observation unit external ID",
+      "codename": "externalId",
+      "definition": "Identifier for the observation unit in a persistent repository, comprises the name of the repository and the identifier of the observation unit therein. The EBI Biosamples repository can be used. URI are recommended when possible.",
+      "example": "Biosamples:SAMEA4202911",
+      "format": "Unique identifier",
+      "cardinality": "0+",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "EBI Biosamples ID; requires external submission.",
+      "connections": {
+        "primary_object": "observation_unit",
+        "associated_objects": [
+          "sample",
+          "observation_unit"
+        ],
+        "connection_notes": [
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID.",
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "OBSERVATION UNIT::spatialDistribution": {
+      "miappe_section": "OBSERVATION UNIT",
+      "label": "Spatial distribution",
+      "codename": "spatialDistribution",
+      "definition": "Type and value of a spatial coordinate (georeference or relative) or level of observation (plot 45, subblock 7, block 2) provided as a key-value pair of the form type:value. Levels of observation must be consistent with those listed in the Study section.",
+      "example": "latitude:+2.341, row:4, X:3, Y:6, Xm:35, Ym:65; block:1; plot:894",
+      "format": "Formatted text (Key:value)",
+      "cardinality": "0+",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Site location or plot layout. For multi-site studies: site names or coordinates.",
+      "connections": {
+        "primary_object": "observation_unit",
+        "associated_objects": [
+          "observation_unit",
+          "study"
+        ],
+        "connection_notes": [
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "OBSERVATION UNIT::obsUnitFactorValue": {
+      "miappe_section": "OBSERVATION UNIT",
+      "label": "Observation Unit factor value",
+      "codename": "obsUnitFactorValue",
+      "definition": "List of values for each factor applied to the observation unit.",
+      "example": "Watered",
+      "format": "Free text",
+      "cardinality": "0+",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "The specific treatment/level applied to this observation unit.",
+      "connections": {
+        "primary_object": "observation_unit",
+        "associated_objects": [
+          "observation_unit",
+          "experimental_factor"
+        ],
+        "connection_notes": [
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "SAMPLE::sampleId": {
+      "miappe_section": "SAMPLE",
+      "label": "Sample ID",
+      "codename": "sampleId",
+      "definition": "Unique identifier for the sample.",
+      "example": "CEA:BE00034067",
+      "format": "Unique identifier",
+      "cardinality": "1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Auto-generated in skeleton as S_001, S_002, etc.",
+      "connections": {
+        "primary_object": "sample",
+        "associated_objects": [
+          "sample",
+          "data_file"
+        ],
+        "connection_notes": [
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID.",
+          "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+        ]
+      }
+    },
+    "SAMPLE::developmentStage": {
+      "miappe_section": "SAMPLE",
+      "label": "Plant structure development stage",
+      "codename": "developmentStage",
+      "definition": "The stage in the life of a plant structure during which the sample was taken, in the form of an accession number to a suitable controlled vocabulary (Plant Ontology, BBCH scale)",
+      "example": "PO:0025094; BBCH-17",
+      "format": "Plant Ontology term (subclass or PO:0009012) or BBCH scale term",
+      "cardinality": "0-1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Growth stage at time of sampling. Look in Methods for phenological stage or BBCH code.",
+      "connections": {
+        "primary_object": "sample",
+        "associated_objects": [
+          "sample"
+        ],
+        "connection_notes": [
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+        ]
+      }
+    },
+    "SAMPLE::anatomicalEntity": {
+      "miappe_section": "SAMPLE",
+      "label": "Plant anatomical entity",
+      "codename": "anatomicalEntity",
+      "definition": "A description of the plant part (e.g. leaf) or the plant product (e.g. resin) from which the sample was taken, in the form of an accession number to a suitable controlled vocabulary (Plant Ontology).",
+      "example": "PO:0000003 ; PO:0025161",
+      "format": "Plant Ontology term (subclass of PO:0025131)",
+      "cardinality": "1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Use PO accession. Common: PO:0009025 (vascular leaf), PO:0009047 (stem), PO:0009005 (root), PO:0005848 (wood/secondary xylem).",
+      "connections": {
+        "primary_object": "sample",
+        "associated_objects": [
+          "sample"
+        ],
+        "connection_notes": [
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+        ]
+      }
+    },
+    "SAMPLE::sampleDesc": {
+      "miappe_section": "SAMPLE",
+      "label": "Sample description",
+      "codename": "sampleDesc",
+      "definition": "Any information not captured by the other sample fields, including quantification, sample treatments and processing.",
+      "example": "Distal part of the leaf ; 100 mg of roots taken from 10 roots at 20\u00b0C, conserved in vacuum at 20 mM NaCl salinity, stored at -60 \u00b0C to -85 \u00b0C.",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Collection protocol, quantity, storage conditions. Look in Methods.",
+      "connections": {
+        "primary_object": "sample",
+        "associated_objects": [
+          "sample"
+        ],
+        "connection_notes": [
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+        ]
+      }
+    },
+    "SAMPLE::collectionDate": {
+      "miappe_section": "SAMPLE",
+      "label": "Collection date",
+      "codename": "collectionDate",
+      "definition": "The date and time when the sample was collected / harvested",
+      "example": "2005-08-15T15:52:01+00:00",
+      "format": "Date/Time",
+      "cardinality": "1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Year-level precision is common in methods. Look for 'samples collected in spring 2008'.",
+      "connections": {
+        "primary_object": "sample",
+        "associated_objects": [
+          "sample"
+        ],
+        "connection_notes": [
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+        ]
+      }
+    },
+    "SAMPLE::externalId": {
+      "miappe_section": "SAMPLE",
+      "label": "Sample external ID",
+      "codename": "externalId",
+      "definition": "An identifier for the sample in a persistent repository, comprising the name of the repository and the accession number of the observation unit therein. Submission to the EBI Biosamples repository is recommended. URI are recommended when possible.",
+      "example": "Biosamples:SAMEA4202911",
+      "format": "Unique identifier",
+      "cardinality": "0+",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "EBI Biosamples ID; requires external submission.",
+      "connections": {
+        "primary_object": "sample",
+        "associated_objects": [
+          "sample",
+          "observation_unit"
+        ],
+        "connection_notes": [
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID.",
+          "Useful for experimental units that receive observations; row-level data files should reference obsUnitId."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::variableId": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Variable ID",
+      "codename": "variableId",
+      "definition": "Code used to identify the variable in the data file. We recommend using a variable definition from the Crop Ontology where possible. Otherwise, the Crop Ontology naming convention is recommended: <trait abbreviation>_<method abbreviation>_<scale abbreviation>). A variable ID must be unique within a given investigation.",
+      "example": "Ant_Cmp_Cday",
+      "format": "Unique identifier",
+      "cardinality": "1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "Auto-generated in skeleton from variableName slug (e.g. V_tree_height).",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable",
+          "data_file"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself.",
+          "Typically the matrix joining obsUnitId/sampleId to variableId and value."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::variableName": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Variable name",
+      "codename": "variableName",
+      "definition": "Name of the variable.",
+      "example": "Anthesis computed in growing degree days",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Full descriptive name of the measured variable. Look in Methods and Results (trait list, Table headers).",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::variableAccNumber": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Variable accession number",
+      "codename": "variableAccNumber",
+      "definition": "Accession number of the variable in the Crop Ontology",
+      "example": "CO_322:0000794",
+      "format": "Crop Ontology term",
+      "cardinality": "0-1",
+      "pipeline_stage": "ner",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Resolved by NER/ontology grounding from CO ontology. May require exact CO term match.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::traitName": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Trait",
+      "codename": "traitName",
+      "definition": "Name of the (plant or environmental) trait under observation",
+      "example": "Anthesis time; Reproductive growth time",
+      "format": "Free text",
+      "cardinality": "1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "required",
+      "notes": "Short trait name. Often the same as variableName or a shorter form. Look in Abstract, Methods, Results.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::traitEntity": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Trait Entity",
+      "codename": "traitEntity",
+      "definition": "Entity (part of the plant, whole plant, group of plant e.g. canopy) on which the trait has been measured",
+      "example": "Leaf",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "ner",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Decomposed from variableName using PO ontology word-split. E.g. 'leaf area' \u2192 entity='leaf' (PO:0025034).",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable",
+          "sample"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself.",
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::traitEntityAccessionNumber": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Trait Entity Accession number",
+      "codename": "traitEntityAccessionNumber",
+      "definition": "Accession number of the trait entity in a suitable controlled vocabulary (Plant Ontology).",
+      "example": "http://purl.obolibrary.org/obo/PO_0025034",
+      "format": "Term from Plant Trait Ontology, Crop Ontology, or XML Environment Ontology",
+      "cardinality": "0-1",
+      "pipeline_stage": "ner",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "PO accession for the entity word. Resolved by decompose_trait_ontology() in build_skeleton.py.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable",
+          "sample"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself.",
+          "Use when a physical sub-plant or extracted sample must be traced with its own ID."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::traitCharacteristic": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Trait Characteristic",
+      "codename": "traitCharacteristic",
+      "definition": "Characteristic measured. It can be a morphological characteristic (size, volume, surface), a molecular characteristic (sugar concentration), etc...",
+      "example": "Area",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "ner",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Decomposed from variableName using PATO ontology word-split. E.g. 'leaf area' \u2192 characteristic='area' (PATO:0001323).",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::traitCharacteristicAccessionNumber": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Trait Characteristic Accession number",
+      "codename": "traitCharacteristicAccessionNumber",
+      "definition": "Accession number of the trait characteristic in a suitable controlled vocabulary (PATO - the Phenotype And Trait Ontology).",
+      "example": "http://purl.obolibrary.org/obo/PATO_0001323",
+      "format": "Term from Plant Trait Ontology, Crop Ontology, or XML Environment Ontology",
+      "cardinality": "0-1",
+      "pipeline_stage": "ner",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "PATO accession for the characteristic word. Resolved by decompose_trait_ontology() in build_skeleton.py.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::traitAccNumber": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Trait accession number",
+      "codename": "traitAccNumber",
+      "definition": "Accession number of the trait in a suitable controlled vocabulary (Crop Ontology, Trait Ontology).",
+      "example": "CO_322:0000030; TO:0000366",
+      "format": "Term from Plant Trait Ontology, Crop Ontology, or XML Environment Ontology",
+      "cardinality": "0-1",
+      "pipeline_stage": "ner",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Resolved by NER PhraseMatcher + EntityRuler from CO and PATO ontologies. Key coverage metric for pipeline.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::methodName": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Method",
+      "codename": "methodName",
+      "definition": "Name of the method of observation",
+      "example": "Growing degree days to anthesis",
+      "format": "Free text",
+      "cardinality": "1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Instrument or protocol name. E.g. 'laser hypsometer', 'HPLC', 'GATK SNP calling'. Look in Methods.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::methodAccNumber": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Method accession number",
+      "codename": "methodAccNumber",
+      "definition": "Accession number of the method in a suitable controlled vocabulary (Crop Ontology, Trait Ontology).",
+      "example": "CO_322:0000189",
+      "format": "Term from Plant Trait Ontology, Crop Ontology, or XML Environment Ontology",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "CO method lookup not yet implemented in pipeline.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::methodDesc": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Method description",
+      "codename": "methodDesc",
+      "definition": "Textual description of the method, which may extend a method defined in an external reference with specific parameters, e.g. growth stage, inoculation precise organ (leaf number)",
+      "example": "Days to anthesis for male flowering was measured in thermal time (GDD: growing degree-days) according to Ritchie J, NeSmith D (1991;Temperature and crop development. Modeling plant and soil systems American Society of Agronomy Madison, Wisconsin USA) with TBASE=8\u00b0C and T0=30\u00b0C. ; Plant height was measured at 5 years with a ruler, one year after Botritis inoculation.",
+      "format": "Free text",
+      "cardinality": "0-1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Brief protocol or parameter description. Look in Methods section.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::methodRef": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Reference associated to the method",
+      "codename": "methodRef",
+      "definition": "URI/DOI of reference describing the method.",
+      "example": "https://doi.org/10.2134/agronmonogr31.c2",
+      "format": "URI or DOI",
+      "cardinality": "0-1",
+      "pipeline_stage": "study",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Citation for the measurement method. Look in Methods for cited protocols.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::scaleName": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Scale",
+      "codename": "scaleName",
+      "definition": "Name of the scale associated with the variable",
+      "example": "\u00b0C day",
+      "format": "Unique identifier",
+      "cardinality": "1",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "recommended",
+      "notes": "Unit or scale name: 'cm', 'score 1-5', 'presence/absence', 'mg/g'. Look in Methods and Results tables.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::scaleAccNumber": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Scale accession number",
+      "codename": "scaleAccNumber",
+      "definition": "Accession number of the scale in a suitable controlled vocabulary (Crop Ontology).",
+      "example": "CO_322:0000510",
+      "format": "Crop Ontology term",
+      "cardinality": "0-1",
+      "pipeline_stage": "skip",
+      "extractable": false,
+      "priority": "optional",
+      "notes": "CO scale lookup not yet implemented in pipeline.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    },
+    "OBSERVED VARIABLE::timeScale": {
+      "miappe_section": "OBSERVED VARIABLE",
+      "label": "Time scale",
+      "codename": "timeScale",
+      "definition": "Name of the scale or unit of time with which observations of this type were recorded in the data file (for time series studies).",
+      "example": "Growing degree day (GDD); Date/Time",
+      "format": "Free text",
+      "cardinality": "0+",
+      "pipeline_stage": "obsunit",
+      "extractable": true,
+      "priority": "optional",
+      "notes": "Relevant for longitudinal or time-series studies. Rarely applicable to population genetics papers.",
+      "connections": {
+        "primary_object": "observed_variable",
+        "associated_objects": [
+          "observed_variable"
+        ],
+        "connection_notes": [
+          "Defines the variable, not the measured value row itself."
+        ]
+      }
+    }
+  }
+}

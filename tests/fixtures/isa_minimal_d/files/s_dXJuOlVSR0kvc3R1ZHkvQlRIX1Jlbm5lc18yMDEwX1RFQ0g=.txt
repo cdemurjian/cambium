@@ -1,0 +1,3 @@
+Source Name	Characteristics[Organism]	Characteristics[Genus]	Characteristics[Species]	Characteristics[Material Source ID]	Sample Name	Characteristics[Observation Unit Type]
+G1	Triticum aestivum	Triticum	aestivum	IPK_W001	S1	plot
+G2	Triticum aestivum	Triticum	aestivum	IPK_W002	S2	plot

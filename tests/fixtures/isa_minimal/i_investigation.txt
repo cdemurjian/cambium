@@ -1,0 +1,36 @@
+ONTOLOGY SOURCE REFERENCE
+Term Source Name	NCBITaxon	PO
+Term Source File	http://purl.obolibrary.org/obo/ncbitaxon	http://purl.obolibrary.org/obo/po
+INVESTIGATION
+Investigation Identifier	TEST001
+Investigation Title	Test investigation title
+Investigation Description	A minimal test ISA fixture.
+Comment[MIAPPE version]	1.1
+INVESTIGATION PUBLICATIONS
+Investigation Publication DOI	10.1234/test.2026.001
+Investigation Publication Author List	Doe J, Smith A
+Investigation Publication Title	Test publication
+INVESTIGATION CONTACTS
+Investigation Person Last Name	Doe	Smith
+Investigation Person First Name	Jane	Alex
+Investigation Person Email	doe@example.org	smith@example.org
+Investigation Person Affiliation	Test Institute	Other Lab
+Investigation Person Roles	investigation role	contributor role
+Comment[Investigation Person ORCID]	https://orcid.org/0000-0000-0000-0001	https://orcid.org/0000-0000-0000-0002
+STUDY
+Study Identifier	S1
+Study File Name	s_test_study.txt
+Study Title	Test study title
+Comment[Study Start Date]	2025-01-15
+Comment[Study End Date]	2025-06-30
+Comment[Study Country]	Germany
+Comment[Study Experimental Site]	Test Field Site
+Comment[Study Latitude]	52.0
+Comment[Study Longitude]	13.0
+Comment[Description of Growth Facility]	Test greenhouse
+Comment[Observation Unit Level Hierarchy]	experiment>block>plot
+STUDY DESIGN DESCRIPTORS
+Study Design Type	randomized complete block design
+Study Design Type Term Accession Number
+STUDY ASSAYS	a_test_phenotyping.txt
+Study Assay File Name	phenotyping

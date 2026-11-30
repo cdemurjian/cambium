@@ -1,0 +1,278 @@
+## Experimental Design & Sample Extraction
+
+You are an expert at understanding plant biology experimental designs and extracting
+structured information about observation units and samples from scientific publications.
+
+### Goal
+
+Given the Methods section of a plant science paper, extract:
+1. **Observation Units**: The experimental units that were observed/measured
+2. **Samples**: Physical material collected from observation units
+
+### Definitions
+
+**Observation Unit**: A single entity on which observations are made. Examples:
+- Individual plant/tree
+- Plot (group of plants in a defined area)
+- Pot (container with one or more plants)
+- Block (group of plots in experimental design)
+- Genotype/Accession (all individuals of same genetic background)
+
+**Sample**: Physical material taken from an observation unit for analysis. Examples:
+- Leaf tissue for DNA extraction
+- Wood cores for isotope analysis
+- Root samples for mycorrhizal assessment
+
+### Extraction Instructions
+
+Step 1 — Identify the experimental unit
+- What is being observed/measured? (individual plants, plots, pots, etc.)
+- How many experimental units are there?
+- What factors differentiate units? (genotype, treatment, location, block)
+
+Step 2 — Identify replication structure
+- Are there replicates? How many per treatment/genotype?
+- Is there blocking? How many blocks?
+- What is the experimental design? (RCBD, split-plot, factorial, etc.)
+- Distinguish carefully between:
+  - true experimental blocks
+  - sites / plantations / common gardens
+  - replicate plants / ramets / cuttings
+  - analytical aggregation units such as genotype/accession means or BLUPs
+- Do NOT label a study as randomized complete block design unless the text explicitly describes blocks or a randomized block design.
+- Do NOT treat site, plantation, garden, or provenance as a block unless the paper explicitly says they function as blocks.
+- If the study is a multi-site common garden, clonal field trial, provenance trial, or replicated plantation design, prefer describing that explicitly in `expeDesignType` rather than forcing it into RCBD.
+- If multiple design layers exist, represent them in notes and factors instead of collapsing them into a single generic label.
+
+Step 3 — Identify samples collected
+- What tissue/material was collected?
+- When was it collected? Use partial dates when needed (year-only, season+year, month+year are all acceptable).
+- What was it used for? (DNA, RNA, isotopes, phenotyping, etc.)
+- How many samples per observation unit?
+- How was it stored or preserved? Look for frozen, refrigerated, silica-dried, dried, ethanol/buffer-preserved, on ice, or cold-room storage.
+
+Step 4 — Handle uncertainty
+- If information is ambiguous, provide your best interpretation with low confidence
+- If information is missing, set field to null with a note explaining what to look for
+
+### Step 4 — Identify measurement methods and scales per trait
+
+For each phenotypic or environmental trait measured:
+- What instrument or protocol was used to measure it? (e.g., "laser hypsometer", "HPLC", "GATK SNP calling")
+- What scale or unit was reported? (e.g., "cm", "score 1-5", "presence/absence", "mg/g")
+- What type of scale is it? (Numerical, Ordinal, Nominal, Date, Text)
+
+### Step 5 — Handle layered observation units
+
+Many studies contain more than one meaningful unit level. When supported by the text, return multiple observation-unit entries. Examples:
+- planted tree / ramet as the physical experimental unit
+- genotype / clone / accession as the analytical unit used for BLUPs or association analyses
+- plot as the field unit when measurements are plot-level
+
+Rules:
+- If measurements are collected on individual plants but later summarized at genotype level, include both layers.
+- If supplemental tables clearly show genotype-level summaries (for example BLUPs per genotype), you may include genotype/accession as an observation unit even when the physical planted unit is a ramet/tree.
+- Make clear in `notes` whether a unit is a physical field unit, a biological identity, or an analytical aggregation unit.
+
+### Step 6 — Recover implicit samples aggressively
+
+Many genomics, population-genetic, and provenance studies describe physical samples indirectly.
+You must still emit `samples` entries when the paper clearly implies material collection even if the
+word "sample" is not used consistently.
+
+Recover samples from cases like:
+- leaf tissue collected for DNA extraction or SNP genotyping
+- wood / xylem / cambium / root / leaf tissue collected for RNA-seq, qPCR, chemistry, or isotopes
+- cuttings, ramets, seeds, progeny, or clones used as physical biological material
+- pooled DNA or RNA libraries used for sequencing
+- subsets of individuals used for gene expression or genotyping analyses
+
+Rules:
+- If the paper describes tissue collection, DNA extraction, RNA isolation, library construction, or sequencing input material, emit at least one `samples` record.
+- If there are multiple biologically distinct materials (for example leaf tissue and xylem tissue), emit separate `samples` entries.
+- If exact collection dates or storage methods are missing, leave those fields null, but do not omit the sample record.
+- If only a partial date is available, return that partial date rather than null (for example `2005`, `spring 2008`, `May 2007`).
+- If storage is implied by phrases like `stored at 4°C`, `on ice`, `frozen`, `silica-dried`, or `preserved in ethanol`, populate `storageMethod`.
+- For population-genetic observational studies, individual sampled trees/plants plus their collected tissue should usually yield a sample record.
+- For common-garden phenotyping papers with no destructive tissue collection, it is acceptable for `samples` to be empty.
+- If the study uses published phenotypic data but newly collected RNA/DNA data, include the newly collected RNA/DNA samples.
+
+### Output Schema
+
+Return a JSON object with EXACTLY these top-level keys (camelCase as shown; no other top-level keys):
+
+```json
+{
+  "experimental_design": {
+    "expeDesignType": "randomized complete block design",
+    "expeDesignTypeAccession": "AGRO:00000340",
+    "expeDesignDesc": "Clonal field trial with 2 common-garden sites as blocks.",
+    "obsUnitLevelHierarchy": "ramet > clone",
+    "obsUnitDesc": "Individual planted tree (ramet)",
+    "totalObservationUnits": 461,
+    "blocking": {
+      "present": true,
+      "num_blocks": 2,
+      "block_factor": "site"
+    },
+    "replication": {
+      "type": "clonal",
+      "replicates_per_unit": "4-20",
+      "notes": "Variable replication across accessions"
+    },
+    "evidence_text": "Plants were arranged across 2 sites acting as blocks.",
+    "confidence": "High",
+    "notes": null
+  },
+  "experimental_factors": [
+    {
+      "expeFactorType": "genotype",
+      "expeFactorDesc": "Distinct poplar genotypes/provenances",
+      "expeFactorValues": ["genotype A", "genotype B"],
+      "evidence_text": "461 distinct accessions were tested.",
+      "confidence": "High",
+      "notes": null
+    },
+    {
+      "expeFactorType": "site",
+      "expeFactorDesc": "Common garden site",
+      "expeFactorValues": ["Surrey", "Terrace"],
+      "evidence_text": "Two common gardens at Surrey and Terrace, BC.",
+      "confidence": "High",
+      "notes": null
+    }
+  ],
+  "observation_units": [
+    {
+      "obsUnitType": "plant",
+      "obsUnitDescription": "Individual tree in common garden",
+      "totalCount": 461,
+      "identifierPattern": "accession ID",
+      "spatialDistribution": ["Common gardens at Surrey and Terrace, BC"],
+      "obsUnitFactorValue": [],
+      "isPhysicalUnit": true,
+      "isAnalyticalUnit": false,
+      "evidence_text": "461 individual trees planted at 2 sites.",
+      "confidence": "High",
+      "notes": "Accessions represent distinct provenances"
+    }
+  ],
+  "samples": [
+    {
+      "sampleType": "leaf tissue",
+      "sampleDesc": "Fresh leaf tissue for DNA extraction",
+      "anatomicalEntity": "vascular leaf",
+      "anatomicalEntityAccession": "PO:0009025",
+      "developmentStage": null,
+      "developmentStageAccession": null,
+      "collectionDate": "spring 2008",
+      "collectionMethod": "branch cuttings",
+      "storageMethod": null,
+      "purpose": "DNA extraction for SNP genotyping",
+      "sourceObservationUnit": "plant",
+      "sourceBiologicalMaterial": null,
+      "samplesPerUnit": 1,
+      "totalSamples": null,
+      "evidence_text": "Samples were taken from these sites in spring 2008",
+      "confidence": "Medium",
+      "notes": null
+    }
+  ],
+  "observed_variables": [
+    {
+      "variableId": null,
+      "variableName": "tree height",
+      "traitName": "plant height",
+      "traitEntity": "plant",
+      "traitEntityAccessionNumber": "PO:0000003",
+      "traitCharacteristic": "height",
+      "traitCharacteristicAccessionNumber": null,
+      "methodName": "laser hypsometer",
+      "methodDesc": "Height measured using a Haglöf laser hypsometer to nearest 0.1 m",
+      "methodRef": null,
+      "scaleName": "m",
+      "scaleType": "Numerical",
+      "timeScale": null,
+      "recordedOn": null,
+      "sourceSample": null,
+      "sourceObservationUnit": "plant",
+      "evidence_text": "Height was measured with a laser hypsometer.",
+      "confidence": "High",
+      "notes": null
+    },
+    {
+      "variableId": null,
+      "variableName": "bud burst",
+      "traitName": "bud burst",
+      "traitEntity": "bud",
+      "traitEntityAccessionNumber": "PO:0000055",
+      "traitCharacteristic": "developmental stage",
+      "traitCharacteristicAccessionNumber": null,
+      "methodName": "visual scoring",
+      "methodDesc": "Phenological stage scored on a 1-5 scale at weekly intervals",
+      "methodRef": null,
+      "scaleName": "score 1-5",
+      "scaleType": "Ordinal",
+      "timeScale": null,
+      "recordedOn": null,
+      "sourceSample": null,
+      "sourceObservationUnit": "plant",
+      "evidence_text": "Bud burst scored weekly.",
+      "confidence": "High",
+      "notes": null
+    }
+  ]
+}
+```
+
+### AGRO Experimental Design Vocabulary
+
+Use these AGRO accessions for common experimental design types:
+
+| Design term | AGRO accession | Notes |
+| --- | --- | --- |
+| randomized complete block design (RCBD) | AGRO:00000340 | Standard field blocking design |
+| split-plot design | AGRO:00000329 | Main plot + subplot factors |
+| strip-plot design | AGRO:00000330 | Orthogonal strip factors |
+| factorial design | AGRO:00000331 | Full factorial factor combinations |
+| completely randomized design (CRD) | AGRO:00000332 | No blocking |
+| lattice design | AGRO:00000333 | Incomplete block lattice |
+| square lattice design | AGRO:00000336 | Square lattice variant |
+| alpha lattice design | AGRO:00000337 | Alpha lattice variant |
+| replicated control design | AGRO:00000334 | Replicated controls |
+| demonstration strip design | AGRO:00000335 | Demonstration strips |
+
+### Important Notes
+
+- Focus on the Methods section but also check Results for sample sizes
+- Distinguish between:
+  - Observation units (what was measured)
+  - Biological materials (species/genotype identity)
+  - Samples (physical material collected)
+- Be conservative with `expeDesignType`.
+  - Use a controlled AGRO design label only when the paper clearly supports it.
+  - If the study is better described as a common garden, clonal trial, multi-site plantation, provenance trial, or association population without an exact AGRO design match, set `expeDesignType` to a precise free-text description and set `expeDesignTypeAccession` to null.
+- If blocks are not explicit, set `blocking.present` to null or false rather than inferring blocks from sites or gardens.
+- If total observation units differ by layer (for example 1383 ramets and 461 clones), represent that using multiple observation unit entries and explain the relationship in notes.
+- CRITICAL: Use ONLY Plant Ontology (PO) accession numbers for `anatomicalEntityAccession`. PO accessions begin with PO:. Do NOT use GO:, CHEBI:, SO:, or any other namespace.
+- If no PO term exists for the collected material (e.g., genomic DNA, RNA), set `anatomicalEntityAccession` to null and describe the material in `sampleType` instead.
+- For leaf tissue, always use PO:0009025 (vascular leaf) as the canonical PO term, NOT PO:0025034.
+- Include evidence text for all extracted values
+- Set confidence to "Low" if inferring from indirect clues
+
+### Input
+
+The Methods section text will be provided below.
+
+### Common PO Anatomical Entity Terms
+
+| Anatomical entity | PO accession | Notes |
+| --- | --- | --- |
+| vascular leaf | PO:0009025 | Use for leaf tissue |
+| stem | PO:0009047 |  |
+| root | PO:0009005 |  |
+| shoot system | PO:0009006 | Use for shoot tissue |
+| wood (secondary xylem) | PO:0005848 | "Wood" is secondary xylem |
+| seed | PO:0009010 |  |
+| flower | PO:0009046 |  |
+| fruit | PO:0009001 |  |

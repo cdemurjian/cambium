@@ -1,0 +1,4 @@
+Sample Name	Characteristics[Organism part]	Term Source REF	Term Accession Number	Parameter Value[Plant height]	Unit	Parameter Value[Leaf count]
+sample1	leaf	PO	PO:0009025	10.5	cm	5
+sample2	leaf	PO	PO:0009025	11.2	cm	6
+sample3	rosette	PO	PO:0009026	9.8	cm	5

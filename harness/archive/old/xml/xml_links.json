@@ -1,0 +1,924 @@
+{
+  "source_xml": "/home/FCAM/cdemurjian/ai-metadata-extraction/code/jill.x",
+  "media_resources": [
+    {
+      "href": "suppl/NPH_3415_sm_TableS1-3andFigS1-5.doc",
+      "alt": "supporting info item"
+    },
+    {
+      "href": "suppl/NPH_3415_sm_TableS4.txt",
+      "alt": "supporting info item"
+    },
+    {
+      "href": "suppl/NPH_3415_sm_TableS5.txt",
+      "alt": "supporting info item"
+    },
+    {
+      "href": "suppl/NPH_3415_sm_TableS6.csv",
+      "alt": "supporting info item"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f1",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f1.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_mu1",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_mu1.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f2",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f2.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f3",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f3.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f4",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f4.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f5",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f5.gif",
+      "alt": "image"
+    }
+  ],
+  "supplementary_files": [
+    {
+      "href": "suppl/NPH_3415_sm_TableS1-3andFigS1-5.doc",
+      "alt": "supporting info item"
+    },
+    {
+      "href": "suppl/NPH_3415_sm_TableS4.txt",
+      "alt": "supporting info item"
+    },
+    {
+      "href": "suppl/NPH_3415_sm_TableS5.txt",
+      "alt": "supporting info item"
+    },
+    {
+      "href": "suppl/NPH_3415_sm_TableS6.csv",
+      "alt": "supporting info item"
+    }
+  ],
+  "figures": [
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f1",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f1.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_mu1",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_mu1.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f2",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f2.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f3",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f3.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f4",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f4.gif",
+      "alt": "image"
+    },
+    {
+      "href": "urn:x-wiley:0028646X:media:NPH3415:NPH_3415_f5",
+      "alt": "image"
+    },
+    {
+      "href": "graphic/NPH_3415_f5.gif",
+      "alt": "image"
+    }
+  ],
+  "other_media": [],
+  "pdf_link": {
+    "href": "file:j.1469-8137.2010.03415.x.pdf",
+    "type": "toTypesetVersion",
+    "text": ""
+  },
+  "internal_links": [
+    {
+      "href": "file:j.1469-8137.2010.03415.x.pdf",
+      "type": "toTypesetVersion",
+      "text": ""
+    },
+    {
+      "href": "#b91",
+      "type": null,
+      "text": "Rubin, 2008"
+    },
+    {
+      "href": "#b12",
+      "type": null,
+      "text": "Bradshaw"
+    },
+    {
+      "href": "#b12",
+      "type": null,
+      "text": "Bradshaw"
+    },
+    {
+      "href": "#b18",
+      "type": null,
+      "text": "Davis, 2008"
+    },
+    {
+      "href": "#b106",
+      "type": null,
+      "text": "Tuskan"
+    },
+    {
+      "href": "#b100",
+      "type": null,
+      "text": "Strauss & Martin, 2004"
+    },
+    {
+      "href": "#b86 #b87",
+      "type": null,
+      "text": "Ralph"
+    },
+    {
+      "href": "#b106",
+      "type": null,
+      "text": "Tuskan"
+    },
+    {
+      "href": "#b85",
+      "type": null,
+      "text": "Ragauskas"
+    },
+    {
+      "href": "#b1003",
+      "type": null,
+      "text": "Harris"
+    },
+    {
+      "href": "#b96 #b95",
+      "type": null,
+      "text": "Sterky"
+    },
+    {
+      "href": "#b82",
+      "type": null,
+      "text": "Plomion"
+    },
+    {
+      "href": "#b93",
+      "type": null,
+      "text": "Schrader"
+    },
+    {
+      "href": "#b111",
+      "type": null,
+      "text": "Whetten"
+    },
+    {
+      "href": "#b82",
+      "type": null,
+      "text": "Plomion"
+    },
+    {
+      "href": "#b60 #b61",
+      "type": null,
+      "text": "Li"
+    },
+    {
+      "href": "#b78",
+      "type": null,
+      "text": "Peter & Neale, 2004"
+    },
+    {
+      "href": "#b93",
+      "type": null,
+      "text": "Schrader"
+    },
+    {
+      "href": "#b8",
+      "type": null,
+      "text": "Boerjan, 2005"
+    },
+    {
+      "href": "#b71",
+      "type": null,
+      "text": "Oakley"
+    },
+    {
+      "href": "#b20",
+      "type": null,
+      "text": "Dixon & Reddy, 2003"
+    },
+    {
+      "href": "#b18",
+      "type": null,
+      "text": "Davis, 2008"
+    },
+    {
+      "href": "#b29",
+      "type": null,
+      "text": "Feder & Mitchell‐Olds, 2003"
+    },
+    {
+      "href": "#b97",
+      "type": null,
+      "text": "Stinchcombe & Hoekstra, 2008"
+    },
+    {
+      "href": "#b39",
+      "type": null,
+      "text": "Groover, 2007"
+    },
+    {
+      "href": "#b69",
+      "type": null,
+      "text": "Neale & Savolainen, 2004"
+    },
+    {
+      "href": "#b35",
+      "type": null,
+      "text": "Gonzalez‐Martinez"
+    },
+    {
+      "href": "#b103",
+      "type": null,
+      "text": "Thumma"
+    },
+    {
+      "href": "#b37 #b36",
+      "type": null,
+      "text": "Gonzalez‐Martinez"
+    },
+    {
+      "href": "#b52",
+      "type": null,
+      "text": "Ingvarsson"
+    },
+    {
+      "href": "#b24",
+      "type": null,
+      "text": "Eckert"
+    },
+    {
+      "href": "#f1",
+      "type": null,
+      "text": "Fig. 1"
+    },
+    {
+      "href": "#f1",
+      "type": null,
+      "text": "Fig. 1b"
+    },
+    {
+      "href": "#t1",
+      "type": null,
+      "text": "Table 1"
+    },
+    {
+      "href": "#t1",
+      "type": null,
+      "text": "Table 1"
+    },
+    {
+      "href": "#b110",
+      "type": null,
+      "text": "Wegrzyn"
+    },
+    {
+      "href": "#b23",
+      "type": null,
+      "text": "Do"
+    },
+    {
+      "href": "#b70",
+      "type": null,
+      "text": "Nickerson"
+    },
+    {
+      "href": "#b66",
+      "type": null,
+      "text": "Marth"
+    },
+    {
+      "href": "#b107",
+      "type": null,
+      "text": "Unneberg"
+    },
+    {
+      "href": "#b57",
+      "type": null,
+      "text": "Landegren"
+    },
+    {
+      "href": "#b72",
+      "type": null,
+      "text": "Oliphant"
+    },
+    {
+      "href": "#b28",
+      "type": null,
+      "text": "Fan"
+    },
+    {
+      "href": "#b25",
+      "type": null,
+      "text": "Eckert"
+    },
+    {
+      "href": "#b77",
+      "type": null,
+      "text": "Pavy"
+    },
+    {
+      "href": "#b25",
+      "type": null,
+      "text": "Eckert"
+    },
+    {
+      "href": "#b38",
+      "type": null,
+      "text": "Goudet, 2005"
+    },
+    {
+      "href": "#b1006",
+      "type": null,
+      "text": "Warnes and Leisch, 2006"
+    },
+    {
+      "href": "#b1005",
+      "type": null,
+      "text": "R Development Core Team, 2007"
+    },
+    {
+      "href": "#b84",
+      "type": null,
+      "text": "Price"
+    },
+    {
+      "href": "#b1004",
+      "type": null,
+      "text": "Patterson"
+    },
+    {
+      "href": "#b1006",
+      "type": null,
+      "text": "Warnes and Leisch 2006"
+    },
+    {
+      "href": "#b1005",
+      "type": null,
+      "text": "R Development Core Team, 2007"
+    },
+    {
+      "href": "#b90",
+      "type": null,
+      "text": "Remington"
+    },
+    {
+      "href": "#b1005",
+      "type": null,
+      "text": "R Core Development Team, 2007"
+    },
+    {
+      "href": "#b114",
+      "type": null,
+      "text": "Yu"
+    },
+    {
+      "href": "#b11",
+      "type": null,
+      "text": "Bradbury"
+    },
+    {
+      "href": "#b98",
+      "type": null,
+      "text": "Storey, 2002"
+    },
+    {
+      "href": "#b99",
+      "type": null,
+      "text": "Storey & Tibshirani, 2003"
+    },
+    {
+      "href": "#b92",
+      "type": null,
+      "text": "Schaid"
+    },
+    {
+      "href": "#b1005",
+      "type": null,
+      "text": "R Core Development Team, 2007"
+    },
+    {
+      "href": "#b98",
+      "type": null,
+      "text": "Storey, 2002"
+    },
+    {
+      "href": "#b99",
+      "type": null,
+      "text": "Storey & Tibshirani, 2003"
+    },
+    {
+      "href": "#t2",
+      "type": null,
+      "text": "Table 2"
+    },
+    {
+      "href": "#t1",
+      "type": null,
+      "text": "Table 1"
+    },
+    {
+      "href": "#f1",
+      "type": null,
+      "text": "Fig. 1c"
+    },
+    {
+      "href": "#f2",
+      "type": null,
+      "text": "Fig. 2(b)"
+    },
+    {
+      "href": "#f2",
+      "type": null,
+      "text": "Fig. 2b,c"
+    },
+    {
+      "href": "#f2",
+      "type": null,
+      "text": "Fig. 2a"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#t4",
+      "type": null,
+      "text": "Table 4"
+    },
+    {
+      "href": "#t5",
+      "type": null,
+      "text": "Table 5"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#t5",
+      "type": null,
+      "text": "Table 5"
+    },
+    {
+      "href": "#t5",
+      "type": null,
+      "text": "Table 5"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#t5",
+      "type": null,
+      "text": "Table 5"
+    },
+    {
+      "href": "#b13",
+      "type": null,
+      "text": "Brown"
+    },
+    {
+      "href": "#b69",
+      "type": null,
+      "text": "Neale & Savolainen, 2004"
+    },
+    {
+      "href": "#f2",
+      "type": null,
+      "text": "Fig. 2b,c"
+    },
+    {
+      "href": "#b50",
+      "type": null,
+      "text": "Ingvarsson, 2005"
+    },
+    {
+      "href": "#b15",
+      "type": null,
+      "text": "Chu"
+    },
+    {
+      "href": "#b73",
+      "type": null,
+      "text": "Olsen"
+    },
+    {
+      "href": "#b9",
+      "type": null,
+      "text": "Boerjan"
+    },
+    {
+      "href": "#b113",
+      "type": null,
+      "text": "Xu"
+    },
+    {
+      "href": "#b2",
+      "type": null,
+      "text": "Appert"
+    },
+    {
+      "href": "#b75",
+      "type": null,
+      "text": "Osakabe"
+    },
+    {
+      "href": "#b16",
+      "type": null,
+      "text": "Cochrane"
+    },
+    {
+      "href": "#b104",
+      "type": null,
+      "text": "Tsai"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#b54",
+      "type": null,
+      "text": "Kao"
+    },
+    {
+      "href": "#b94",
+      "type": null,
+      "text": "Sewalt"
+    },
+    {
+      "href": "#b62",
+      "type": null,
+      "text": "Lu"
+    },
+    {
+      "href": "#b62",
+      "type": null,
+      "text": "Lu"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#f3",
+      "type": null,
+      "text": "Fig. 3"
+    },
+    {
+      "href": "#b1001",
+      "type": null,
+      "text": "Andersen"
+    },
+    {
+      "href": "#b43",
+      "type": null,
+      "text": "Harding"
+    },
+    {
+      "href": "#b104",
+      "type": null,
+      "text": "Tsai"
+    },
+    {
+      "href": "#t5",
+      "type": null,
+      "text": "Table 5"
+    },
+    {
+      "href": "#f4",
+      "type": null,
+      "text": "Fig. 4b"
+    },
+    {
+      "href": "#f4",
+      "type": null,
+      "text": "Fig. 4b"
+    },
+    {
+      "href": "#b48",
+      "type": null,
+      "text": "Hu"
+    },
+    {
+      "href": "#b60 #b61",
+      "type": null,
+      "text": "Li"
+    },
+    {
+      "href": "#b45 #b47",
+      "type": null,
+      "text": "Hoffmann"
+    },
+    {
+      "href": "#b104",
+      "type": null,
+      "text": "Tsai"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#t5",
+      "type": null,
+      "text": "Table 5"
+    },
+    {
+      "href": "#b109",
+      "type": null,
+      "text": "Wagner"
+    },
+    {
+      "href": "#b46",
+      "type": null,
+      "text": "Hoffmann"
+    },
+    {
+      "href": "#b68",
+      "type": null,
+      "text": "Meyermans"
+    },
+    {
+      "href": "#b116",
+      "type": null,
+      "text": "Zhong"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#b79",
+      "type": null,
+      "text": "Pichon"
+    },
+    {
+      "href": "#b59",
+      "type": null,
+      "text": "Leple"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#t5",
+      "type": null,
+      "text": "Table 5"
+    },
+    {
+      "href": "#b103",
+      "type": null,
+      "text": "Thumma"
+    },
+    {
+      "href": "#b1002",
+      "type": null,
+      "text": "Barakat"
+    },
+    {
+      "href": "#b4",
+      "type": null,
+      "text": "Baucher"
+    },
+    {
+      "href": "#b80",
+      "type": null,
+      "text": "Pilate"
+    },
+    {
+      "href": "#b80",
+      "type": null,
+      "text": "Pilate"
+    },
+    {
+      "href": "#b74",
+      "type": null,
+      "text": "Osakabe"
+    },
+    {
+      "href": "#b76",
+      "type": null,
+      "text": "Parvathi"
+    },
+    {
+      "href": "#t1",
+      "type": null,
+      "text": "Table 1"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#b108",
+      "type": null,
+      "text": "Van Doorsselaere"
+    },
+    {
+      "href": "#b105",
+      "type": null,
+      "text": "Tsai"
+    },
+    {
+      "href": "#b5",
+      "type": null,
+      "text": "Baucher"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#b89",
+      "type": null,
+      "text": "Ranocha"
+    },
+    {
+      "href": "#b1",
+      "type": null,
+      "text": "Andersson‐Gunneras"
+    },
+    {
+      "href": "#b88",
+      "type": null,
+      "text": "Ranocha"
+    },
+    {
+      "href": "#b41",
+      "type": null,
+      "text": "Haigler & Blanton, 1996"
+    },
+    {
+      "href": "#b53",
+      "type": null,
+      "text": "Joshi"
+    },
+    {
+      "href": "#b21",
+      "type": null,
+      "text": "Djerbi"
+    },
+    {
+      "href": "#b101",
+      "type": null,
+      "text": "Suzuki"
+    },
+    {
+      "href": "#b56",
+      "type": null,
+      "text": "Kumar"
+    },
+    {
+      "href": "#t1",
+      "type": null,
+      "text": "Table 1"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#f5",
+      "type": null,
+      "text": "Fig. 5(b)"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#f5",
+      "type": null,
+      "text": "Fig. 5"
+    },
+    {
+      "href": "#t5",
+      "type": null,
+      "text": "Table 5"
+    },
+    {
+      "href": "#b42",
+      "type": null,
+      "text": "Haigler"
+    },
+    {
+      "href": "#b33",
+      "type": null,
+      "text": "Geisler‐Lee"
+    },
+    {
+      "href": "#b67",
+      "type": null,
+      "text": "Meng"
+    },
+    {
+      "href": "#t1",
+      "type": null,
+      "text": "Table 1"
+    },
+    {
+      "href": "#t3",
+      "type": null,
+      "text": "Table 3"
+    },
+    {
+      "href": "#t5",
+      "type": null,
+      "text": "Table 5"
+    },
+    {
+      "href": "#f4",
+      "type": null,
+      "text": "Fig. 4a"
+    },
+    {
+      "href": "#b17",
+      "type": null,
+      "text": "Coleman"
+    },
+    {
+      "href": "#b42",
+      "type": null,
+      "text": "Haigler"
+    }
+  ],
+  "http_urls": [
+    "http://www.wiley.com.libproxy.mit.edu/namespaces/wiley",
+    "http://www.wiley.com.libproxy.mit.edu/namespaces/wiley/wiley"
+  ]
+}

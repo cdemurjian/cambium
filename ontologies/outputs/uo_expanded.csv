@@ -1,0 +1,1003 @@
+Label,ID,PreferredLabel,Scope
+unit,UO:0000000,unit,preferred
+length unit,UO:0000001,length unit,preferred
+mass unit,UO:0000002,mass unit,preferred
+time unit,UO:0000003,time unit,preferred
+time derived unit,UO:0000003,time unit,exact
+electric current unit,UO:0000004,electric current unit,preferred
+temperature unit,UO:0000005,temperature unit,preferred
+temperature derived unit,UO:0000005,temperature unit,exact
+substance unit,UO:0000006,substance unit,preferred
+luminous intensity unit,UO:0000007,luminous intensity unit,preferred
+meter,UO:0000008,meter,preferred
+metre,UO:0000008,meter,exact
+m,UO:0000008,meter,exact
+kilogram,UO:0000009,kilogram,preferred
+kg,UO:0000009,kilogram,exact
+second,UO:0000010,second,preferred
+s,UO:0000010,second,exact
+ampere,UO:0000011,ampere,preferred
+A,UO:0000011,ampere,exact
+kelvin,UO:0000012,kelvin,preferred
+K,UO:0000012,kelvin,exact
+mole,UO:0000013,mole,preferred
+mol,UO:0000013,mole,exact
+candela,UO:0000014,candela,preferred
+cd,UO:0000014,candela,exact
+centimeter,UO:0000015,centimeter,preferred
+cm,UO:0000015,centimeter,exact
+centimetre,UO:0000015,centimeter,exact
+millimeter,UO:0000016,millimeter,preferred
+millimetre,UO:0000016,millimeter,exact
+mm,UO:0000016,millimeter,exact
+micrometer,UO:0000017,micrometer,preferred
+micrometre,UO:0000017,micrometer,exact
+um,UO:0000017,micrometer,exact
+micron,UO:0000017,micrometer,exact
+nanometer,UO:0000018,nanometer,preferred
+nm,UO:0000018,nanometer,exact
+nanometre,UO:0000018,nanometer,exact
+angstrom,UO:0000019,angstrom,preferred
+Å,UO:0000019,angstrom,exact
+picometer,UO:0000020,picometer,preferred
+pm,UO:0000020,picometer,exact
+picometre,UO:0000020,picometer,exact
+gram,UO:0000021,gram,preferred
+g,UO:0000021,gram,exact
+milligram,UO:0000022,milligram,preferred
+mg,UO:0000022,milligram,exact
+microgram,UO:0000023,microgram,preferred
+ug,UO:0000023,microgram,exact
+nanogram,UO:0000024,nanogram,preferred
+ng,UO:0000024,nanogram,exact
+picogram,UO:0000025,picogram,preferred
+pg,UO:0000025,picogram,exact
+femtogram,UO:0000026,femtogram,preferred
+fg,UO:0000026,femtogram,exact
+degree Celsius,UO:0000027,degree Celsius,preferred
+C,UO:0000027,degree Celsius,exact
+millisecond,UO:0000028,millisecond,preferred
+ms,UO:0000028,millisecond,exact
+microsecond,UO:0000029,microsecond,preferred
+us,UO:0000029,microsecond,exact
+picosecond,UO:0000030,picosecond,preferred
+ps,UO:0000030,picosecond,exact
+minute,UO:0000031,minute,preferred
+min,UO:0000031,minute,exact
+hour,UO:0000032,hour,preferred
+h,UO:0000032,hour,exact
+day,UO:0000033,day,preferred
+week,UO:0000034,week,preferred
+month,UO:0000035,month,preferred
+year,UO:0000036,year,preferred
+milliampere,UO:0000037,milliampere,preferred
+mA,UO:0000037,milliampere,exact
+microampere,UO:0000038,microampere,preferred
+uA,UO:0000038,microampere,exact
+micromole,UO:0000039,micromole,preferred
+umol,UO:0000039,micromole,exact
+millimole,UO:0000040,millimole,preferred
+mmol,UO:0000040,millimole,exact
+nanomole,UO:0000041,nanomole,preferred
+nmol,UO:0000041,nanomole,exact
+picomole,UO:0000042,picomole,preferred
+pmol,UO:0000042,picomole,exact
+femtomole,UO:0000043,femtomole,preferred
+fmol,UO:0000043,femtomole,exact
+attomole,UO:0000044,attomole,preferred
+amol,UO:0000044,attomole,exact
+base unit,UO:0000045,base unit,preferred
+prefix,UO:0000046,prefix,preferred
+area unit,UO:0000047,area unit,preferred
+acceleration unit,UO:0000048,acceleration unit,preferred
+angular velocity unit,UO:0000049,angular velocity unit,preferred
+angular acceleration unit,UO:0000050,angular acceleration unit,preferred
+concentration unit,UO:0000051,concentration unit,preferred
+mass density unit,UO:0000052,mass density unit,preferred
+mass per unit volume,UO:0000052,mass density unit,exact
+luminance unit,UO:0000053,luminance unit,preferred
+area density unit,UO:0000054,area density unit,preferred
+mass per unit area unit,UO:0000054,area density unit,exact
+molar mass unit,UO:0000055,molar mass unit,preferred
+molar volume unit,UO:0000056,molar volume unit,preferred
+momentum unit,UO:0000057,momentum unit,preferred
+rotational frequency unit,UO:0000058,rotational frequency unit,preferred
+specific volume unit,UO:0000059,specific volume unit,preferred
+speed/velocity unit,UO:0000060,speed/velocity unit,preferred
+unit of molarity,UO:0000061,unit of molarity,preferred
+molar,UO:0000062,molar,preferred
+M,UO:0000062,molar,exact
+millimolar,UO:0000063,millimolar,preferred
+mM,UO:0000063,millimolar,exact
+micromolar,UO:0000064,micromolar,preferred
+uM,UO:0000064,micromolar,exact
+nanomolar,UO:0000065,nanomolar,preferred
+nM,UO:0000065,nanomolar,exact
+picomolar,UO:0000066,picomolar,preferred
+pM,UO:0000066,picomolar,exact
+unit of molality,UO:0000067,unit of molality,preferred
+molal,UO:0000068,molal,preferred
+m,UO:0000068,molal,exact
+millimolal,UO:0000069,millimolal,preferred
+mm,UO:0000069,millimolal,exact
+micromolal,UO:0000070,micromolal,preferred
+um,UO:0000070,micromolal,exact
+nanomolal,UO:0000071,nanomolal,preferred
+nm,UO:0000071,nanomolal,exact
+picomolal,UO:0000072,picomolal,preferred
+pm,UO:0000072,picomolal,exact
+femtomolar,UO:0000073,femtomolar,preferred
+fM,UO:0000073,femtomolar,exact
+unit of normality,UO:0000074,unit of normality,preferred
+normal,UO:0000075,normal,preferred
+N,UO:0000075,normal,exact
+mole fraction,UO:0000076,mole fraction,preferred
+chi,UO:0000076,mole fraction,exact
+(x),UO:0000076,mole fraction,exact
+meter per second per second,UO:0000077,meter per second per second,preferred
+m/s^[2],UO:0000077,meter per second per second,exact
+metre per second per second,UO:0000077,meter per second per second,exact
+radian per second per second,UO:0000078,radian per second per second,preferred
+alpha,UO:0000078,radian per second per second,exact
+rad/s^[2],UO:0000078,radian per second per second,exact
+radian per second,UO:0000079,radian per second,preferred
+rad/s,UO:0000079,radian per second,exact
+square meter,UO:0000080,square meter,preferred
+m^[2],UO:0000080,square meter,exact
+square metre,UO:0000080,square meter,exact
+square centimeter,UO:0000081,square centimeter,preferred
+square centimetre,UO:0000081,square centimeter,exact
+cm^[2],UO:0000081,square centimeter,exact
+square millimeter,UO:0000082,square millimeter,preferred
+square millimetre,UO:0000082,square millimeter,exact
+mm^[2],UO:0000082,square millimeter,exact
+kilogram per cubic meter,UO:0000083,kilogram per cubic meter,preferred
+kg/m^[3],UO:0000083,kilogram per cubic meter,exact
+kilogram per cubic metre,UO:0000083,kilogram per cubic meter,exact
+gram per cubic centimeter,UO:0000084,gram per cubic centimeter,preferred
+gram per cubic centimetre,UO:0000084,gram per cubic centimeter,exact
+g/cm^[3],UO:0000084,gram per cubic centimeter,exact
+candela per square meter,UO:0000085,candela per square meter,preferred
+candela per square metre,UO:0000085,candela per square meter,exact
+cd/m^[2],UO:0000085,candela per square meter,exact
+kilogram per square meter,UO:0000086,kilogram per square meter,preferred
+kilogram per square metre,UO:0000086,kilogram per square meter,exact
+kg/m^[2],UO:0000086,kilogram per square meter,exact
+kilogram per mole,UO:0000087,kilogram per mole,preferred
+kg/mol,UO:0000087,kilogram per mole,exact
+gram per mole,UO:0000088,gram per mole,preferred
+g/mol,UO:0000088,gram per mole,exact
+cubic meter per mole,UO:0000089,cubic meter per mole,preferred
+m^[3]/mol,UO:0000089,cubic meter per mole,exact
+cubic metre per mole,UO:0000089,cubic meter per mole,exact
+cubic centimeter per mole,UO:0000090,cubic centimeter per mole,preferred
+cubic centimetre per mole,UO:0000090,cubic centimeter per mole,exact
+cm^[3]/mol,UO:0000090,cubic centimeter per mole,exact
+kilogram meter per second,UO:0000091,kilogram meter per second,preferred
+kilogram metre per second,UO:0000091,kilogram meter per second,exact
+kg.m/s,UO:0000091,kilogram meter per second,exact
+turns per second,UO:0000092,turns per second,preferred
+one turn per second,UO:0000092,turns per second,exact
+1/s,UO:0000092,turns per second,exact
+cubic meter per kilogram,UO:0000093,cubic meter per kilogram,preferred
+m^[3]/kg,UO:0000093,cubic meter per kilogram,exact
+cubic metre per kilogram,UO:0000093,cubic meter per kilogram,exact
+meter per second,UO:0000094,meter per second,preferred
+m/s,UO:0000094,meter per second,exact
+metre per second,UO:0000094,meter per second,exact
+volume unit,UO:0000095,volume unit,preferred
+cubic meter,UO:0000096,cubic meter,preferred
+cubic metre,UO:0000096,cubic meter,exact
+m^[3],UO:0000096,cubic meter,exact
+cubic centimeter,UO:0000097,cubic centimeter,preferred
+cm^3,UO:0000097,cubic centimeter,exact
+cubic centimetre,UO:0000097,cubic centimeter,exact
+cc,UO:0000097,cubic centimeter,exact
+milliliter,UO:0000098,milliliter,preferred
+millilitre,UO:0000098,milliliter,exact
+ml,UO:0000098,milliliter,exact
+liter,UO:0000099,liter,preferred
+L,UO:0000099,liter,exact
+l,UO:0000099,liter,exact
+litre,UO:0000099,liter,exact
+cubic decimeter,UO:0000100,cubic decimeter,preferred
+dm^[3],UO:0000100,cubic decimeter,exact
+cubic decimetre,UO:0000100,cubic decimeter,exact
+microliter,UO:0000101,microliter,preferred
+microlitre,UO:0000101,microliter,exact
+ul,UO:0000101,microliter,exact
+nanoliter,UO:0000102,nanoliter,preferred
+nanolitre,UO:0000102,nanoliter,exact
+nl,UO:0000102,nanoliter,exact
+picoliter,UO:0000103,picoliter,preferred
+picolitre,UO:0000103,picoliter,exact
+pl,UO:0000103,picoliter,exact
+femtoliter,UO:0000104,femtoliter,preferred
+fl,UO:0000104,femtoliter,exact
+femtolitre,UO:0000104,femtoliter,exact
+frequency unit,UO:0000105,frequency unit,preferred
+hertz,UO:0000106,hertz,preferred
+s^1,UO:0000106,hertz,exact
+Hz,UO:0000106,hertz,exact
+force unit,UO:0000107,force unit,preferred
+newton,UO:0000108,newton,preferred
+N,UO:0000108,newton,exact
+pressure unit,UO:0000109,pressure unit,preferred
+pascal,UO:0000110,pascal,preferred
+Pa,UO:0000110,pascal,exact
+energy unit,UO:0000111,energy unit,preferred
+joule,UO:0000112,joule,preferred
+J,UO:0000112,joule,exact
+power unit,UO:0000113,power unit,preferred
+watt,UO:0000114,watt,preferred
+W,UO:0000114,watt,exact
+illuminance unit,UO:0000115,illuminance unit,preferred
+lux,UO:0000116,lux,preferred
+lx,UO:0000116,lux,exact
+luminous flux unit,UO:0000117,luminous flux unit,preferred
+lumen,UO:0000118,lumen,preferred
+lm,UO:0000118,lumen,exact
+catalytic activity unit,UO:0000119,catalytic activity unit,preferred
+katal,UO:0000120,katal,preferred
+kat,UO:0000120,katal,exact
+angle unit,UO:0000121,angle unit,preferred
+plane angle unit,UO:0000122,plane angle unit,preferred
+radian,UO:0000123,radian,preferred
+rad,UO:0000123,radian,exact
+solid angle unit,UO:0000124,solid angle unit,preferred
+steradian,UO:0000125,steradian,preferred
+sr,UO:0000125,steradian,exact
+radiation unit,UO:0000127,radiation unit,preferred
+activity (of a radionuclide) unit,UO:0000128,activity (of a radionuclide) unit,preferred
+absorbed dose unit,UO:0000129,absorbed dose unit,preferred
+dose equivalent unit,UO:0000130,dose equivalent unit,preferred
+exposure unit,UO:0000131,exposure unit,preferred
+becquerel,UO:0000132,becquerel,preferred
+Bq,UO:0000132,becquerel,exact
+curie,UO:0000133,curie,preferred
+Ci,UO:0000133,curie,exact
+gray,UO:0000134,gray,preferred
+Gy,UO:0000134,gray,exact
+rad,UO:0000135,rad,preferred
+roentgen,UO:0000136,roentgen,preferred
+R,UO:0000136,roentgen,exact
+sievert,UO:0000137,sievert,preferred
+Sv,UO:0000137,sievert,exact
+millisievert,UO:0000138,millisievert,preferred
+mSv,UO:0000138,millisievert,exact
+microsievert,UO:0000139,microsievert,preferred
+uSv,UO:0000139,microsievert,exact
+Roentgen equivalent man,UO:0000140,Roentgen equivalent man,preferred
+rem,UO:0000140,Roentgen equivalent man,exact
+microgray,UO:0000141,microgray,preferred
+uGy,UO:0000141,microgray,exact
+milligray,UO:0000142,milligray,preferred
+mGy,UO:0000142,milligray,exact
+nanogray,UO:0000143,nanogray,preferred
+nGy,UO:0000143,nanogray,exact
+nanosievert,UO:0000144,nanosievert,preferred
+nSv,UO:0000144,nanosievert,exact
+millicurie,UO:0000145,millicurie,preferred
+mCi,UO:0000145,millicurie,exact
+microcurie,UO:0000146,microcurie,preferred
+uCi,UO:0000146,microcurie,exact
+disintegrations per minute,UO:0000147,disintegrations per minute,preferred
+dpm,UO:0000147,disintegrations per minute,exact
+counts per minute,UO:0000148,counts per minute,preferred
+cpm,UO:0000148,counts per minute,exact
+nanosecond,UO:0000150,nanosecond,preferred
+ns,UO:0000150,nanosecond,exact
+century,UO:0000151,century,preferred
+half life,UO:0000152,half life,preferred
+foot candle,UO:0000153,foot candle,preferred
+ft-c,UO:0000153,foot candle,exact
+irradiance unit,UO:0000154,irradiance unit,preferred
+watt per square meter,UO:0000155,watt per square meter,preferred
+watt per square metre,UO:0000155,watt per square meter,exact
+W/m^[2],UO:0000155,watt per square meter,exact
+einstein per square meter per second,UO:0000156,einstein per square meter per second,preferred
+mole per second and square meter mol/sm^2,UO:0000156,einstein per square meter per second,exact
+einstein/sm^[2],UO:0000156,einstein per square meter per second,exact
+einstein per square metre per second,UO:0000156,einstein per square meter per second,exact
+light unit,UO:0000157,light unit,preferred
+watt per steradian per square meter,UO:0000158,watt per steradian per square meter,preferred
+W/sr m^[2],UO:0000158,watt per steradian per square meter,exact
+watt per steradian per square metre,UO:0000158,watt per steradian per square meter,exact
+radiant intensity unit,UO:0000159,radiant intensity unit,preferred
+microeinstein per square meter per second,UO:0000160,microeinstein per square meter per second,preferred
+micromole per second and square meter mmol/sm^2,UO:0000160,microeinstein per square meter per second,exact
+umicroeinstein/sm^[2],UO:0000160,microeinstein per square meter per second,exact
+microeinstein per square metre per second,UO:0000160,microeinstein per square meter per second,exact
+radiance unit,UO:0000161,radiance unit,preferred
+watt per steradian,UO:0000162,watt per steradian,preferred
+W/sr,UO:0000162,watt per steradian,exact
+mass percentage,UO:0000163,mass percentage,preferred
+weight-weight percentage,UO:0000163,mass percentage,exact
+w/w,UO:0000163,mass percentage,exact
+mass volume percentage,UO:0000164,mass volume percentage,preferred
+weight-volume percentage,UO:0000164,mass volume percentage,exact
+(w/v),UO:0000164,mass volume percentage,exact
+volume percentage,UO:0000165,volume percentage,preferred
+% (v/v),UO:0000165,volume percentage,exact
+parts per notation unit,UO:0000166,parts per notation unit,preferred
+parts per hundred,UO:0000167,parts per hundred,preferred
+10^[-2],UO:0000167,parts per hundred,exact
+pph,UO:0000167,parts per hundred,exact
+parts per thousand,UO:0000168,parts per thousand,preferred
+10^[-3],UO:0000168,parts per thousand,exact
+ppth,UO:0000168,parts per thousand,exact
+parts per million,UO:0000169,parts per million,preferred
+10^[-6],UO:0000169,parts per million,exact
+ppm,UO:0000169,parts per million,exact
+parts per billion,UO:0000170,parts per billion,preferred
+10^[-9],UO:0000170,parts per billion,exact
+ppb,UO:0000170,parts per billion,exact
+parts per trillion,UO:0000171,parts per trillion,preferred
+ppt,UO:0000171,parts per trillion,exact
+10^[-12],UO:0000171,parts per trillion,exact
+parts per quadrillion,UO:0000172,parts per quadrillion,preferred
+10^[-15],UO:0000172,parts per quadrillion,exact
+ppq,UO:0000172,parts per quadrillion,exact
+gram per milliliter,UO:0000173,gram per milliliter,preferred
+g/ml,UO:0000173,gram per milliliter,exact
+gram per millilitre,UO:0000173,gram per milliliter,exact
+kilogram per liter,UO:0000174,kilogram per liter,preferred
+kilogram per litre,UO:0000174,kilogram per liter,exact
+kg/L,UO:0000174,kilogram per liter,exact
+gram per liter,UO:0000175,gram per liter,preferred
+gram per litre,UO:0000175,gram per liter,exact
+g/L,UO:0000175,gram per liter,exact
+milligram per milliliter,UO:0000176,milligram per milliliter,preferred
+mg/ml,UO:0000176,milligram per milliliter,exact
+milligram per millilitre,UO:0000176,milligram per milliliter,exact
+unit per volume unit,UO:0000177,unit per volume unit,preferred
+unit per milliliter,UO:0000178,unit per milliliter,preferred
+unit per millilitre,UO:0000178,unit per milliliter,exact
+U/ml,UO:0000178,unit per milliliter,exact
+unit per liter,UO:0000179,unit per liter,preferred
+unit per litre,UO:0000179,unit per liter,exact
+U/l,UO:0000179,unit per liter,exact
+mass per unit volume,UO:0000180,mass per unit volume,preferred
+enzyme unit,UO:0000181,enzyme unit,preferred
+U,UO:0000181,enzyme unit,exact
+density unit,UO:0000182,density unit,preferred
+linear density unit,UO:0000183,linear density unit,preferred
+kilogram per meter,UO:0000184,kilogram per meter,preferred
+kg/m,UO:0000184,kilogram per meter,exact
+kilogram per metre,UO:0000184,kilogram per meter,exact
+degree,UO:0000185,degree,preferred
+dimensionless unit,UO:0000186,dimensionless unit,preferred
+percent,UO:0000187,percent,preferred
+%,UO:0000187,percent,exact
+pi,UO:0000188,pi,preferred
+count unit,UO:0000189,count unit,preferred
+count,UO:0000189,count unit,exact
+ratio unit,UO:0000190,ratio unit,preferred
+fraction,UO:0000191,fraction,preferred
+molecule count,UO:0000192,molecule count,preferred
+purity percentage,UO:0000193,purity percentage,preferred
+confluence percentage,UO:0000194,confluence percentage,preferred
+degree Fahrenheit,UO:0000195,degree Fahrenheit,preferred
+F,UO:0000195,degree Fahrenheit,exact
+pH,UO:0000196,pH,preferred
+liter per kilogram,UO:0000197,liter per kilogram,preferred
+litre per kilogram,UO:0000197,liter per kilogram,exact
+l/kg,UO:0000197,liter per kilogram,exact
+milliliter per kilogram,UO:0000198,milliliter per kilogram,preferred
+millilitre per kilogram,UO:0000198,milliliter per kilogram,exact
+ml/kg,UO:0000198,milliliter per kilogram,exact
+microliter per kilogram,UO:0000199,microliter per kilogram,preferred
+ul/kg,UO:0000199,microliter per kilogram,exact
+microlitre per kilogram,UO:0000199,microliter per kilogram,exact
+cell concentration unit,UO:0000200,cell concentration unit,preferred
+cells per milliliter,UO:0000201,cells per milliliter,preferred
+cells per millilitre,UO:0000201,cells per milliliter,exact
+cells per ml,UO:0000201,cells per milliliter,exact
+catalytic (activity) concentration unit,UO:0000202,catalytic (activity) concentration unit,preferred
+katal per cubic meter,UO:0000203,katal per cubic meter,preferred
+katal per cubic metre,UO:0000203,katal per cubic meter,exact
+kat/m^[3],UO:0000203,katal per cubic meter,exact
+katal per liter,UO:0000204,katal per liter,preferred
+katal per litre,UO:0000204,katal per liter,exact
+kat/l,UO:0000204,katal per liter,exact
+volume per unit volume,UO:0000205,volume per unit volume,preferred
+milliliter per cubic meter,UO:0000206,milliliter per cubic meter,preferred
+ml/m^[3],UO:0000206,milliliter per cubic meter,exact
+millilitre per cubic metre,UO:0000206,milliliter per cubic meter,exact
+milliliter per liter,UO:0000207,milliliter per liter,preferred
+millilitre per litre,UO:0000207,milliliter per liter,exact
+ml/l,UO:0000207,milliliter per liter,exact
+gram per deciliter,UO:0000208,gram per deciliter,preferred
+g/dl,UO:0000208,gram per deciliter,exact
+gram per decilitre,UO:0000208,gram per deciliter,exact
+deciliter,UO:0000209,deciliter,preferred
+decilitre,UO:0000209,deciliter,exact
+dl,UO:0000209,deciliter,exact
+colony forming unit,UO:0000210,colony forming unit,preferred
+cfu,UO:0000210,colony forming unit,exact
+plaque forming unit,UO:0000211,plaque forming unit,preferred
+pfu,UO:0000211,plaque forming unit,exact
+colony forming unit per volume,UO:0000212,colony forming unit per volume,preferred
+colony forming unit per milliliter,UO:0000213,colony forming unit per milliliter,preferred
+cfu/ml,UO:0000213,colony forming unit per milliliter,exact
+colony forming unit per millilitre,UO:0000213,colony forming unit per milliliter,exact
+plaque forming unit per volume,UO:0000214,plaque forming unit per volume,preferred
+plaque forming unit per milliliter,UO:0000215,plaque forming unit per milliliter,preferred
+pfu/ml,UO:0000215,plaque forming unit per milliliter,exact
+plaque forming unit per millilitre,UO:0000215,plaque forming unit per milliliter,exact
+disintegrations per second,UO:0000216,disintegrations per second,preferred
+dps,UO:0000216,disintegrations per second,exact
+electric potential difference unit,UO:0000217,electric potential difference unit,preferred
+volt,UO:0000218,volt,preferred
+V,UO:0000218,volt,exact
+electric charge,UO:0000219,electric charge,preferred
+coulomb,UO:0000220,coulomb,preferred
+C,UO:0000220,coulomb,exact
+dalton,UO:0000221,dalton,preferred
+amu,UO:0000221,dalton,exact
+u,UO:0000221,dalton,exact
+Da,UO:0000221,dalton,exact
+unified atomic mass unit,UO:0000221,dalton,exact
+kilodalton,UO:0000222,kilodalton,preferred
+kDa,UO:0000222,kilodalton,exact
+watt-hour,UO:0000223,watt-hour,preferred
+Wh,UO:0000223,watt-hour,exact
+kilowatt-hour,UO:0000224,kilowatt-hour,preferred
+magnetic flux unit,UO:0000225,magnetic flux unit,preferred
+weber,UO:0000226,weber,preferred
+volt-second,UO:0000226,weber,related
+Wb,UO:0000226,weber,exact
+V s,UO:0000226,weber,exact
+magnetic flux density unit,UO:0000227,magnetic flux density unit,preferred
+B,UO:0000227,magnetic flux density unit,exact
+tesla,UO:0000228,tesla,preferred
+Wb/m2,UO:0000228,tesla,exact
+T,UO:0000228,tesla,exact
+volt-hour,UO:0000229,volt-hour,preferred
+Vh,UO:0000229,volt-hour,exact
+kilovolt-hour,UO:0000230,kilovolt-hour,preferred
+kVh,UO:0000230,kilovolt-hour,exact
+information unit,UO:0000231,information unit,preferred
+bit,UO:0000232,bit,preferred
+byte,UO:0000233,byte,preferred
+B,UO:0000233,byte,exact
+kilobyte,UO:0000234,kilobyte,preferred
+kB,UO:0000234,kilobyte,exact
+megabyte,UO:0000235,megabyte,preferred
+MB,UO:0000235,megabyte,exact
+image resolution unit,UO:0000236,image resolution unit,preferred
+chroma sampling unit,UO:0000237,chroma sampling unit,preferred
+dynamic range unit,UO:0000238,dynamic range unit,preferred
+spatial resolution unit,UO:0000239,spatial resolution unit,preferred
+dots per inch,UO:0000240,dots per inch,preferred
+dpi,UO:0000240,dots per inch,exact
+micron pixel,UO:0000241,micron pixel,preferred
+micrometer pixel,UO:0000241,micron pixel,exact
+pixels per inch,UO:0000242,pixels per inch,preferred
+ppi,UO:0000242,pixels per inch,exact
+pixel density,UO:0000242,pixels per inch,exact
+pixels per millimeter,UO:0000243,pixels per millimeter,preferred
+pixels per millimetre,UO:0000243,pixels per millimeter,exact
+base pair,UO:0000244,base pair,preferred
+basepair,UO:0000244,base pair,exact
+bp,UO:0000244,base pair,exact
+kibibyte,UO:0000245,kibibyte,preferred
+KiB,UO:0000245,kibibyte,exact
+mebibyte,UO:0000246,mebibyte,preferred
+MiB,UO:0000246,mebibyte,exact
+millivolt,UO:0000247,millivolt,preferred
+mV,UO:0000247,millivolt,exact
+kilovolt,UO:0000248,kilovolt,preferred
+kV,UO:0000248,kilovolt,exact
+microvolt,UO:0000249,microvolt,preferred
+uV,UO:0000249,microvolt,exact
+nanovolt,UO:0000250,nanovolt,preferred
+nV,UO:0000250,nanovolt,exact
+picovolt,UO:0000251,picovolt,preferred
+pV,UO:0000251,picovolt,exact
+megavolt,UO:0000252,megavolt,preferred
+MV,UO:0000252,megavolt,exact
+surface tension unit,UO:0000253,surface tension unit,preferred
+newton per meter,UO:0000254,newton per meter,preferred
+N/m,UO:0000254,newton per meter,exact
+newton per metre,UO:0000254,newton per meter,exact
+dyne per cm,UO:0000255,dyne per cm,preferred
+dyn/cm,UO:0000255,dyne per cm,exact
+viscosity unit,UO:0000256,viscosity unit,preferred
+pascal second,UO:0000257,pascal second,preferred
+Pa  s,UO:0000257,pascal second,exact
+poise,UO:0000258,poise,preferred
+P,UO:0000258,poise,exact
+dyne s/cm^2,UO:0000258,poise,exact
+decibel,UO:0000259,decibel,preferred
+dB,UO:0000259,decibel,exact
+effective dose unit,UO:0000260,effective dose unit,preferred
+conduction unit,UO:0000261,conduction unit,preferred
+electrical conduction unit,UO:0000262,electrical conduction unit,preferred
+heat conduction unit,UO:0000263,heat conduction unit,preferred
+siemens,UO:0000264,siemens,preferred
+mho ,UO:0000264,siemens,exact
+S,UO:0000264,siemens,related
+A V^-1,UO:0000264,siemens,exact
+watt per meter kelvin,UO:0000265,watt per meter kelvin,preferred
+W/m K,UO:0000265,watt per meter kelvin,exact
+watt per metre kelvin,UO:0000265,watt per meter kelvin,exact
+electronvolt,UO:0000266,electronvolt,preferred
+eV,UO:0000266,electronvolt,exact
+electron volt,UO:0000266,electronvolt,exact
+electric field strength unit,UO:0000267,electric field strength unit,preferred
+E-field strength ,UO:0000267,electric field strength unit,exact
+volt per meter,UO:0000268,volt per meter,preferred
+V/m,UO:0000268,volt per meter,exact
+volt per metre,UO:0000268,volt per meter,exact
+absorbance unit,UO:0000269,absorbance unit,preferred
+AU,UO:0000269,absorbance unit,exact
+volumetric flow rate unit,UO:0000270,volumetric flow rate unit,preferred
+microliters per minute,UO:0000271,microliters per minute,preferred
+microlitres per minute,UO:0000271,microliters per minute,exact
+uL/min,UO:0000271,microliters per minute,exact
+millimetres of mercury,UO:0000272,millimetres of mercury,preferred
+mmHg,UO:0000272,millimetres of mercury,exact
+millimeters of mercury,UO:0000272,millimetres of mercury,exact
+milligram per liter,UO:0000273,milligram per liter,preferred
+mg/L,UO:0000273,milligram per liter,exact
+milligram per litre,UO:0000273,milligram per liter,exact
+microgram per milliliter,UO:0000274,microgram per milliliter,preferred
+microgram per millilitre,UO:0000274,microgram per milliliter,exact
+ug/ml,UO:0000274,microgram per milliliter,exact
+nanogram per milliliter,UO:0000275,nanogram per milliliter,preferred
+nanogram per millilitre,UO:0000275,nanogram per milliliter,exact
+ng/ml,UO:0000275,nanogram per milliliter,exact
+amount per container,UO:0000276,amount per container,preferred
+ug/disk,UO:0000277,ug/disk,preferred
+nmole/disk,UO:0000278,nmole/disk,preferred
+milliunits per milliliter,UO:0000279,milliunits per milliliter,preferred
+mU/ml,UO:0000279,milliunits per milliliter,exact
+milliunits per millilitre,UO:0000279,milliunits per milliliter,exact
+rate unit,UO:0000280,rate unit,preferred
+count per nanomolar second,UO:0000281,count per nanomolar second,preferred
+nM^-1 s^-1,UO:0000281,count per nanomolar second,exact
+count per molar second,UO:0000282,count per molar second,preferred
+M^-1 s^-1,UO:0000282,count per molar second,exact
+kilogram per hectare,UO:0000283,kilogram per hectare,preferred
+count per nanomolar,UO:0000284,count per nanomolar,preferred
+1/nM,UO:0000284,count per nanomolar,exact
+nM^-1,UO:0000284,count per nanomolar,exact
+count per molar,UO:0000285,count per molar,preferred
+1/M,UO:0000285,count per molar,exact
+M^-1,UO:0000285,count per molar,exact
+yotta,UO:0000286,yotta,preferred
+Y,UO:0000286,yotta,exact
+10^[24],UO:0000286,yotta,exact
+hecto,UO:0000287,hecto,preferred
+10^[2],UO:0000287,hecto,exact
+h,UO:0000287,hecto,exact
+zetta,UO:0000288,zetta,preferred
+10^[21],UO:0000288,zetta,exact
+Z,UO:0000288,zetta,exact
+exa,UO:0000289,exa,preferred
+10^[18],UO:0000289,exa,exact
+E,UO:0000289,exa,exact
+peta,UO:0000290,peta,preferred
+P,UO:0000290,peta,exact
+10^[15],UO:0000290,peta,exact
+tera,UO:0000291,tera,preferred
+10^[12],UO:0000291,tera,related
+T,UO:0000291,tera,exact
+giga,UO:0000292,giga,preferred
+G,UO:0000292,giga,exact
+10^[9],UO:0000292,giga,exact
+mega,UO:0000293,mega,preferred
+10^[6],UO:0000293,mega,exact
+M,UO:0000293,mega,exact
+kilo,UO:0000294,kilo,preferred
+10^[3],UO:0000294,kilo,exact
+k,UO:0000294,kilo,exact
+deca,UO:0000295,deca,preferred
+da,UO:0000295,deca,exact
+10^[1],UO:0000295,deca,exact
+deci,UO:0000296,deci,preferred
+10^[-1],UO:0000296,deci,exact
+d,UO:0000296,deci,exact
+milli,UO:0000297,milli,preferred
+m,UO:0000297,milli,exact
+10^[-3],UO:0000297,milli,exact
+centi,UO:0000298,centi,preferred
+10^[-2],UO:0000298,centi,exact
+c,UO:0000298,centi,exact
+micro,UO:0000299,micro,preferred
+10^[-6],UO:0000299,micro,exact
+nano,UO:0000300,nano,preferred
+10^[-9],UO:0000300,nano,exact
+n,UO:0000300,nano,exact
+microgram per liter,UO:0000301,microgram per liter,preferred
+microgram per litre,UO:0000301,microgram per liter,exact
+ug/L,UO:0000301,microgram per liter,exact
+pico,UO:0000302,pico,preferred
+10^[-12],UO:0000302,pico,exact
+n,UO:0000302,pico,exact
+femto,UO:0000303,femto,preferred
+10^[-15],UO:0000303,femto,exact
+f,UO:0000303,femto,exact
+atto,UO:0000304,atto,preferred
+a,UO:0000304,atto,exact
+10^[-18],UO:0000304,atto,related
+zepto,UO:0000305,zepto,preferred
+10^[-21],UO:0000305,zepto,related
+z,UO:0000305,zepto,exact
+yocto,UO:0000306,yocto,preferred
+y,UO:0000306,yocto,exact
+10^[-24],UO:0000306,yocto,related
+dose unit,UO:0000307,dose unit,preferred
+milligram per kilogram,UO:0000308,milligram per kilogram,preferred
+milligram per square meter,UO:0000309,milligram per square meter,preferred
+dosage unit,UO:0000310,dosage unit,preferred
+milligram per kilogram per day,UO:0000311,milligram per kilogram per day,preferred
+relative light unit,UO:0000312,relative light unit,preferred
+relative luminescence unit,UO:0000313,relative luminescence unit,preferred
+relative fluorescence unit,UO:0000314,relative fluorescence unit,preferred
+turbidity unit,UO:0000315,turbidity unit,preferred
+cells per microliter,UO:0000316,cells per microliter,preferred
+cells per ul,UO:0000316,cells per microliter,exact
+cells per microlitre,UO:0000316,cells per microliter,exact
+cells per well,UO:0000317,cells per well,preferred
+formazin nephelometric unit,UO:0000318,formazin nephelometric unit,preferred
+FNU,UO:0000318,formazin nephelometric unit,exact
+radioactivity concentration,UO:0000319,radioactivity concentration,preferred
+curie per liter,UO:0000320,curie per liter,preferred
+curie per litre,UO:0000320,curie per liter,exact
+microcurie per milliliter,UO:0000321,microcurie per milliliter,preferred
+microcurie per millilitre,UO:0000321,microcurie per milliliter,exact
+fold dilution,UO:0000322,fold dilution,preferred
+ton per hectare,UO:0000323,ton per hectare,preferred
+square angstrom,UO:0000324,square angstrom,preferred
+A^[2],UO:0000324,square angstrom,related
+megaHertz,UO:0000325,megaHertz,preferred
+megahertz,UO:0000325,megaHertz,related
+mH,UO:0000325,megaHertz,related
+centiMorgan,UO:0000326,centiMorgan,preferred
+cM,UO:0000326,centiMorgan,exact
+centiRay,UO:0000327,centiRay,preferred
+cR,UO:0000327,centiRay,exact
+kilo base pair,UO:0000328,kilo base pair,preferred
+kbp,UO:0000328,kilo base pair,exact
+kilobasepair,UO:0000328,kilo base pair,exact
+mega base pair,UO:0000329,mega base pair,preferred
+Mb,UO:0000329,mega base pair,exact
+megabasepair,UO:0000329,mega base pair,exact
+giga base pair,UO:0000330,giga base pair,preferred
+Gb,UO:0000330,giga base pair,exact
+gigabasepair,UO:0000330,giga base pair,exact
+gigabyte,UO:0000331,gigabyte,preferred
+GB,UO:0000331,gigabyte,exact
+terabyte,UO:0000332,terabyte,preferred
+TB,UO:0000332,terabyte,exact
+square micrometer,UO:0010001,square micrometer,preferred
+square micrometre,UO:0010001,square micrometer,exact
+millisiemens,UO:0010002,millisiemens,preferred
+mS,UO:0010002,millisiemens,related
+micromole per litre,UO:0010003,micromole per litre,preferred
+micromole per kilogram,UO:0010004,micromole per kilogram,preferred
+millimeters per day,UO:0010005,millimeters per day,preferred
+mm/day,UO:0010005,millimeters per day,exact
+ratio,UO:0010006,ratio,preferred
+volt-second per square centimeter,UO:0010007,volt-second per square centimeter,preferred
+volt-second per square centimetre,UO:0010007,volt-second per square centimeter,exact
+Vs/cm^2,UO:0010007,volt-second per square centimeter,exact
+kilometer per hour,UO:0010008,kilometer per hour,preferred
+kilometre per hour,UO:0010008,kilometer per hour,exact
+km/h,UO:0010008,kilometer per hour,exact
+milli,UO:0010009,milli,preferred
+mDa,UO:0010009,milli,exact
+millidalton,UO:0010009,milli,exact
+milli unified atomic mass unit,UO:0010009,milli,exact
+mmu,UO:0010009,milli,exact
+hectare,UO:0010010,hectare,preferred
+HA,UO:0010010,hectare,exact
+inch,UO:0010011,inch,preferred
+in,UO:0010011,inch,exact
+thou,UO:0010012,thou,preferred
+mil,UO:0010012,thou,exact
+th,UO:0010012,thou,exact
+foot,UO:0010013,foot,preferred
+ft,UO:0010013,foot,exact
+yard,UO:0010014,yard,preferred
+yd,UO:0010014,yard,exact
+chain,UO:0010015,chain,preferred
+ch,UO:0010015,chain,exact
+furlong,UO:0010016,furlong,preferred
+fur,UO:0010016,furlong,exact
+mile,UO:0010017,mile,preferred
+mi,UO:0010017,mile,exact
+league,UO:0010018,league,preferred
+lea,UO:0010018,league,exact
+maritime length unit,UO:0010019,maritime length unit,preferred
+fathom,UO:0010020,fathom,preferred
+ftm,UO:0010020,fathom,exact
+cable,UO:0010021,cable,preferred
+nautical mile,UO:0010022,nautical mile,preferred
+perch,UO:0010023,perch,preferred
+rood,UO:0010024,rood,preferred
+acre,UO:0010025,acre,preferred
+fluid ounce,UO:0010026,fluid ounce,preferred
+fl oz,UO:0010026,fluid ounce,exact
+gill,UO:0010027,gill,preferred
+gi,UO:0010027,gill,exact
+pint,UO:0010028,pint,preferred
+pt,UO:0010028,pint,exact
+quart,UO:0010029,quart,preferred
+qt,UO:0010029,quart,exact
+gallon,UO:0010030,gallon,preferred
+gal,UO:0010030,gallon,exact
+grain,UO:0010031,grain,preferred
+gr,UO:0010031,grain,exact
+drachm,UO:0010032,drachm,preferred
+dr,UO:0010032,drachm,exact
+ounce,UO:0010033,ounce,preferred
+oz,UO:0010033,ounce,exact
+pound,UO:0010034,pound,preferred
+lb,UO:0010034,pound,exact
+stone,UO:0010035,stone,preferred
+st,UO:0010035,stone,exact
+quarter,UO:0010036,quarter,preferred
+qtr,UO:0010036,quarter,exact
+qr,UO:0010036,quarter,exact
+hundredweight,UO:0010037,hundredweight,preferred
+cwt,UO:0010037,hundredweight,exact
+ton,UO:0010038,ton,preferred
+t,UO:0010038,ton,exact
+slug,UO:0010039,slug,preferred
+teaspoon,UO:0010040,teaspoon,preferred
+metric teaspoon,UO:0010040,teaspoon,exact
+tsp,UO:0010040,teaspoon,exact
+united states customary teaspoon,UO:0010041,united states customary teaspoon,preferred
+us customary teaspoon,UO:0010041,united states customary teaspoon,exact
+tablespoon,UO:0010042,tablespoon,preferred
+metric tablespoon,UO:0010042,tablespoon,exact
+tbsp,UO:0010042,tablespoon,exact
+australian metric tablespoon,UO:0010043,australian metric tablespoon,preferred
+united states customary tablespoon,UO:0010044,united states customary tablespoon,preferred
+us customary tablespoon,UO:0010044,united states customary tablespoon,exact
+metric cup,UO:0010045,metric cup,preferred
+C,UO:0010045,metric cup,exact
+united states customary cup,UO:0010046,united states customary cup,preferred
+us customary cup,UO:0010046,united states customary cup,exact
+united states fda cup,UO:0010047,united states fda cup,preferred
+us fda cup,UO:0010047,united states fda cup,exact
+gram per square meter,UO:0010049,gram per square meter,preferred
+g/m^[2],UO:0010049,gram per square meter,exact
+gram per square metre,UO:0010049,gram per square meter,exact
+nanogram per microliter,UO:0010050,nanogram per microliter,preferred
+nanogram per microlitre,UO:0010050,nanogram per microliter,exact
+ng/ul,UO:0010050,nanogram per microliter,exact
+large calorie,UO:0010051,large calorie,preferred
+calorie,UO:0010051,large calorie,exact
+kilocalorie,UO:0010051,large calorie,exact
+food calorie,UO:0010051,large calorie,exact
+cal,UO:0010051,large calorie,exact
+big calorie,UO:0010051,large calorie,exact
+kcal,UO:0010051,large calorie,exact
+pounds per square inch,UO:0010052,pounds per square inch,preferred
+lbf/in^[2],UO:0010052,pounds per square inch,exact
+psi,UO:0010052,pounds per square inch,exact
+micrograms per wheaton bottle,UO:0010053,micrograms per wheaton bottle,preferred
+micrograms per bottle,UO:0010053,micrograms per wheaton bottle,exact
+picoampere,UO:0010054,picoampere,preferred
+pA,UO:0010054,picoampere,exact
+centigray,UO:0010055,centigray,preferred
+cGy,UO:0010055,centigray,exact
+gigaelectronvolt,UO:0010056,gigaelectronvolt,preferred
+GeV,UO:0010056,gigaelectronvolt,exact
+gigaelectronvolt per nucleon,UO:0010057,gigaelectronvolt per nucleon,preferred
+GeV/nucleon,UO:0010057,gigaelectronvolt per nucleon,exact
+megaelectronvolt per nucleon,UO:0010058,megaelectronvolt per nucleon,preferred
+MeV/nucleon,UO:0010058,megaelectronvolt per nucleon,exact
+kiloelectronvolt per micron,UO:0010059,kiloelectronvolt per micron,preferred
+keV/micron,UO:0010059,kiloelectronvolt per micron,exact
+gray per minute,UO:0010060,gray per minute,preferred
+Gy/min,UO:0010060,gray per minute,exact
+centigray per minute,UO:0010061,centigray per minute,preferred
+cGy/min,UO:0010061,centigray per minute,exact
+milligray per minute,UO:0010062,milligray per minute,preferred
+mGy/day,UO:0010062,milligray per minute,exact
+milligray per day,UO:0010063,milligray per day,preferred
+mGy/min,UO:0010063,milligray per day,exact
+milligray per hour,UO:0010064,milligray per hour,preferred
+mGy/h,UO:0010064,milligray per hour,exact
+milligray per second,UO:0010065,milligray per second,preferred
+mGy/s,UO:0010065,milligray per second,exact
+kilometer,UO:0010066,kilometer,preferred
+kilometre,UO:0010066,kilometer,exact
+km,UO:0010066,kilometer,exact
+milligram per deciliter,UO:0010067,milligram per deciliter,preferred
+milligram per decilitre,UO:0010067,milligram per deciliter,exact
+mg/dl,UO:0010067,milligram per deciliter,exact
+microgram per deciliter,UO:0010068,microgram per deciliter,preferred
+ug/dl,UO:0010068,microgram per deciliter,exact
+microgram per decilitre,UO:0010068,microgram per deciliter,exact
+bar,UO:0010069,bar,preferred
+picogram per milliliter,UO:0010070,picogram per milliliter,preferred
+pg/mL,UO:0010070,picogram per milliliter,exact
+microgram per square centimeter,UO:0010071,microgram per square centimeter,preferred
+mcg/cm2,UO:0010071,microgram per square centimeter,exact
+µg/cm²,UO:0010071,microgram per square centimeter,exact
+microgram per microliter,UO:0010072,microgram per microliter,preferred
+ug/uL,UO:0010072,microgram per microliter,exact
+mcg/mcL,UO:0010072,microgram per microliter,exact
+µg/µL,UO:0010072,microgram per microliter,exact
+cell count,UO:0010073,cell count,preferred
+heartbeats per minute,UO:0010074,heartbeats per minute,preferred
+BPM,UO:0010074,heartbeats per minute,exact
+multiplicity of infection,UO:0010075,multiplicity of infection,preferred
+MOI,UO:0010075,multiplicity of infection,exact
+breaths per minute,UO:0010076,breaths per minute,preferred
+brpm,UO:0010076,breaths per minute,exact
+br/min,UO:0010076,breaths per minute,exact
+PCR quantification cycle,UO:0010077,PCR quantification cycle,preferred
+Ct,UO:0010077,PCR quantification cycle,exact
+titer,UO:0010080,titer,preferred
+meter based unit,UO:1000008,meter based unit,preferred
+second based unit,UO:1000010,second based unit,preferred
+ampere based unit,UO:1000011,ampere based unit,preferred
+kelvin based unit,UO:1000012,kelvin based unit,preferred
+mole based unit,UO:1000013,mole based unit,preferred
+candela based unit,UO:1000014,candela based unit,preferred
+angstrom based unit,UO:1000019,angstrom based unit,preferred
+gram based unit,UO:1000021,gram based unit,preferred
+degree Celsius based unit,UO:1000027,degree Celsius based unit,preferred
+minute based unit,UO:1000031,minute based unit,preferred
+hour based unit,UO:1000032,hour based unit,preferred
+day based unit,UO:1000033,day based unit,preferred
+week based unit,UO:1000034,week based unit,preferred
+month based unit,UO:1000035,month based unit,preferred
+year based unit,UO:1000036,year based unit,preferred
+molar based unit,UO:1000062,molar based unit,preferred
+molal based unit,UO:1000068,molal based unit,preferred
+normal based unit,UO:1000075,normal based unit,preferred
+mole fraction based unit,UO:1000076,mole fraction based unit,preferred
+meter per second per second based unit,UO:1000077,meter per second per second based unit,preferred
+radian per second per second based unit,UO:1000078,radian per second per second based unit,preferred
+radian per second based unit,UO:1000079,radian per second based unit,preferred
+square meter based unit,UO:1000080,square meter based unit,preferred
+square centimeter based unit,UO:1000081,square centimeter based unit,preferred
+square millimeter based unit,UO:1000082,square millimeter based unit,preferred
+gram per cubic centimeter based unit,UO:1000084,gram per cubic centimeter based unit,preferred
+candela per square meter based unit,UO:1000085,candela per square meter based unit,preferred
+gram per mole based unit,UO:1000088,gram per mole based unit,preferred
+cubic meter per mole based unit,UO:1000089,cubic meter per mole based unit,preferred
+cubic centimeter per mole based unit,UO:1000090,cubic centimeter per mole based unit,preferred
+turns per second based unit,UO:1000092,turns per second based unit,preferred
+cubic meter per kilogram based unit,UO:1000093,cubic meter per kilogram based unit,preferred
+meter per second based unit,UO:1000094,meter per second based unit,preferred
+cubic meter based unit,UO:1000096,cubic meter based unit,preferred
+cubic centimeter based unit,UO:1000097,cubic centimeter based unit,preferred
+liter based unit,UO:1000099,liter based unit,preferred
+cubic decimeter based unit,UO:1000100,cubic decimeter based unit,preferred
+hertz based unit,UO:1000106,hertz based unit,preferred
+newton based unit,UO:1000108,newton based unit,preferred
+pascal based unit,UO:1000110,pascal based unit,preferred
+joule based unit,UO:1000112,joule based unit,preferred
+watt based unit,UO:1000114,watt based unit,preferred
+lux based unit,UO:1000116,lux based unit,preferred
+lumen based unit,UO:1000118,lumen based unit,preferred
+katal based unit,UO:1000120,katal based unit,preferred
+radian based unit,UO:1000123,radian based unit,preferred
+steradian based unit,UO:1000125,steradian based unit,preferred
+becquerel based unit,UO:1000132,becquerel based unit,preferred
+curie based unit,UO:1000133,curie based unit,preferred
+gray based unit,UO:1000134,gray based unit,preferred
+rad based unit,UO:1000135,rad based unit,preferred
+roentgen based unit,UO:1000136,roentgen based unit,preferred
+sievert based unit,UO:1000137,sievert based unit,preferred
+Roentgen equivalent man based unit,UO:1000140,Roentgen equivalent man based unit,preferred
+disintegrations per minute based unit,UO:1000147,disintegrations per minute based unit,preferred
+counts per minute based unit,UO:1000148,counts per minute based unit,preferred
+century based unit,UO:1000151,century based unit,preferred
+half life based unit,UO:1000152,half life based unit,preferred
+foot candle based unit,UO:1000153,foot candle based unit,preferred
+watt per square meter based unit,UO:1000155,watt per square meter based unit,preferred
+einstein per square meter per second based unit,UO:1000156,einstein per square meter per second based unit,preferred
+watt per steradian per square meter based unit,UO:1000158,watt per steradian per square meter based unit,preferred
+watt per steradian based unit,UO:1000162,watt per steradian based unit,preferred
+mass percentage based unit,UO:1000163,mass percentage based unit,preferred
+mass volume percentage based unit,UO:1000164,mass volume percentage based unit,preferred
+volume percentage based unit,UO:1000165,volume percentage based unit,preferred
+parts per hundred based unit,UO:1000167,parts per hundred based unit,preferred
+parts per thousand based unit,UO:1000168,parts per thousand based unit,preferred
+parts per million based unit,UO:1000169,parts per million based unit,preferred
+parts per billion based unit,UO:1000170,parts per billion based unit,preferred
+parts per trillion based unit,UO:1000171,parts per trillion based unit,preferred
+parts per quadrillion based unit,UO:1000172,parts per quadrillion based unit,preferred
+gram per milliliter based unit,UO:1000173,gram per milliliter based unit,preferred
+gram per liter based unit,UO:1000175,gram per liter based unit,preferred
+unit per milliliter based unit,UO:1000178,unit per milliliter based unit,preferred
+unit per liter based unit,UO:1000179,unit per liter based unit,preferred
+mass per unit volume based unit,UO:1000180,mass per unit volume based unit,preferred
+enzyme unit based unit,UO:1000181,enzyme unit based unit,preferred
+degree based unit,UO:1000185,degree based unit,preferred
+pi based unit,UO:1000188,pi based unit,preferred
+molecule count based unit,UO:1000192,molecule count based unit,preferred
+purity percentage based unit,UO:1000193,purity percentage based unit,preferred
+confluence percentage based unit,UO:1000194,confluence percentage based unit,preferred
+degree Fahrenheit based unit,UO:1000195,degree Fahrenheit based unit,preferred
+pH based unit,UO:1000196,pH based unit,preferred
+liter per kilogram based unit,UO:1000197,liter per kilogram based unit,preferred
+cells per milliliter based unit,UO:1000201,cells per milliliter based unit,preferred
+katal per cubic meter based unit,UO:1000203,katal per cubic meter based unit,preferred
+katal per liter based unit,UO:1000204,katal per liter based unit,preferred
+gram per deciliter based unit,UO:1000208,gram per deciliter based unit,preferred
+colony forming unit based unit,UO:1000210,colony forming unit based unit,preferred
+plaque forming unit based unit,UO:1000211,plaque forming unit based unit,preferred
+colony forming unit per milliliter based unit,UO:1000213,colony forming unit per milliliter based unit,preferred
+plaque forming unit per milliliter based unit,UO:1000215,plaque forming unit per milliliter based unit,preferred
+disintegrations per second based unit,UO:1000216,disintegrations per second based unit,preferred
+volt based unit,UO:1000218,volt based unit,preferred
+coulomb based unit,UO:1000220,coulomb based unit,preferred
+dalton based unit,UO:1000221,dalton based unit,preferred
+watt-hour based unit,UO:1000223,watt-hour based unit,preferred
+weber based unit,UO:1000226,weber based unit,preferred
+tesla based unit,UO:1000228,tesla based unit,preferred
+volt-hour based unit,UO:1000229,volt-hour based unit,preferred
+bit based unit,UO:1000232,bit based unit,preferred
+byte based unit,UO:1000233,byte based unit,preferred
+chroma sampling unit based unit,UO:1000237,chroma sampling unit based unit,preferred
+dynamic range unit based unit,UO:1000238,dynamic range unit based unit,preferred
+dots per inch based unit,UO:1000240,dots per inch based unit,preferred
+pixels per inch based unit,UO:1000242,pixels per inch based unit,preferred
+pixels per millimeter based unit,UO:1000243,pixels per millimeter based unit,preferred
+base pair based unit,UO:1000244,base pair based unit,preferred
+kibibyte based unit,UO:1000245,kibibyte based unit,preferred
+mebibyte based unit,UO:1000246,mebibyte based unit,preferred
+newton per meter based unit,UO:1000254,newton per meter based unit,preferred
+dyne per cm based unit,UO:1000255,dyne per cm based unit,preferred
+pascal second based unit,UO:1000257,pascal second based unit,preferred
+poise based unit,UO:1000258,poise based unit,preferred
+effective dose unit based unit,UO:1000260,effective dose unit based unit,preferred
+siemens based unit,UO:1000264,siemens based unit,preferred
+watt per meter kelvin based unit,UO:1000265,watt per meter kelvin based unit,preferred
+electronvolt based unit,UO:1000266,electronvolt based unit,preferred
+volt per meter based unit,UO:1000268,volt per meter based unit,preferred
+absorbance unit based unit,UO:1000269,absorbance unit based unit,preferred
+count per nanomolar second based unit,UO:1000281,count per nanomolar second based unit,preferred
+count per molar second based unit,UO:1000282,count per molar second based unit,preferred
+count per nanomolar based unit,UO:1000284,count per nanomolar based unit,preferred
+count per molar based unit,UO:1000285,count per molar based unit,preferred
+dosage unit based unit,UO:1000310,dosage unit based unit,preferred
+relative light unit based unit,UO:1000312,relative light unit based unit,preferred
+relative luminescence unit based unit,UO:1000313,relative luminescence unit based unit,preferred
+relative fluorescence unit based unit,UO:1000314,relative fluorescence unit based unit,preferred
+square micrometer based unit,UO:1010001,square micrometer based unit,preferred
+hectare based unit,UO:1010010,hectare based unit,preferred
+inch based unit,UO:1010011,inch based unit,preferred
+thou based unit,UO:1010012,thou based unit,preferred
+foot based unit,UO:1010013,foot based unit,preferred
+yard based unit,UO:1010014,yard based unit,preferred
+chain based unit,UO:1010015,chain based unit,preferred
+furlong based unit,UO:1010016,furlong based unit,preferred
+mile based unit,UO:1010017,mile based unit,preferred
+league based unit,UO:1010018,league based unit,preferred
+maritime length unit based unit,UO:1010019,maritime length unit based unit,preferred
+fathom based unit,UO:1010020,fathom based unit,preferred
+cable based unit,UO:1010021,cable based unit,preferred
+nautical mile based unit,UO:1010022,nautical mile based unit,preferred
+perch based unit,UO:1010023,perch based unit,preferred
+rood based unit,UO:1010024,rood based unit,preferred
+acre based unit,UO:1010025,acre based unit,preferred
+fluid ounce based unit,UO:1010026,fluid ounce based unit,preferred
+gill based unit,UO:1010027,gill based unit,preferred
+pint based unit,UO:1010028,pint based unit,preferred
+quart based unit,UO:1010029,quart based unit,preferred
+gallon based unit,UO:1010030,gallon based unit,preferred
+grain based unit,UO:1010031,grain based unit,preferred
+drachm based unit,UO:1010032,drachm based unit,preferred
+ounce based unit,UO:1010033,ounce based unit,preferred
+pound based unit,UO:1010034,pound based unit,preferred
+stone based unit,UO:1010035,stone based unit,preferred
+quarter based unit,UO:1010036,quarter based unit,preferred
+hundredweight based unit,UO:1010037,hundredweight based unit,preferred
+ton based unit,UO:1010038,ton based unit,preferred
+slug based unit,UO:1010039,slug based unit,preferred
+teaspoon based unit,UO:1010040,teaspoon based unit,preferred
+gram per square meter based unit,UO:1010049,gram per square meter based unit,preferred
+large calorie based unit,UO:1010051,large calorie based unit,preferred
+gray per minute based unit,UO:1010060,gray per minute based unit,preferred

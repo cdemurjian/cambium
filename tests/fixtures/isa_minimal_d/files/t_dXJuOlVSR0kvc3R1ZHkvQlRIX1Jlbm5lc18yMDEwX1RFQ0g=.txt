@@ -1,0 +1,5 @@
+Variable ID	Variable Name	Trait	Method	Method Description	Scale
+WIPO:0000070	zel	Zeleny sedimentation	Direct measure	Whole-meal NIRS	ml
+WIPO:0000071	prot	Protein concentration	Direct measure	NIRS calibrated against Kjeldahl	%
+NA	G	Yield	Plot harvest	Mechanical combine	t/ha
+NA	W	Thousand kernel weight	Counter+balance	Manual	g

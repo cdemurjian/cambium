@@ -1,0 +1,4 @@
+Source Name	Characteristics[Organism]	Term Source REF	Term Accession Number	Characteristics[Genus]	Characteristics[Species]	Characteristics[Geographic location]
+sample1	Arabidopsis thaliana	NCBITaxon	3702	Arabidopsis	thaliana	Germany
+sample2	Arabidopsis thaliana	NCBITaxon	3702	Arabidopsis	thaliana	Germany
+sample3	Arabidopsis thaliana	NCBITaxon	3702	Arabidopsis	thaliana	Germany

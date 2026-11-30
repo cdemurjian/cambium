@@ -1,0 +1,21 @@
+{
+  "leaf": "PO:0025034",
+  "vascular leaf": "PO:0009025",
+  "needle": "PO:0020043",
+  "bud": "PO:0000056",
+  "stem": "PO:0009047",
+  "root": "PO:0009005",
+  "wood": "PO:0005848",
+  "secondary xylem": "PO:0005848",
+  "cambium": "PO:0005847",
+  "cambial zone": "PO:0006085",
+  "xylem": "PO:0005352",
+  "shoot": "PO:0009006",
+  "cotyledon": "PO:0020030",
+  "petiole": "PO:0020038",
+  "phloem": "PO:0005417",
+  "fruit": "PO:0009001",
+  "seed": "PO:0009010",
+  "flower": "PO:0009046",
+  "bark": "PO:0004518"
+}

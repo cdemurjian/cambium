@@ -1,0 +1,29 @@
+You are reviewing the quality of a MIAPPE extraction run.
+
+Your task is to assess how well the overall extraction process worked for this one study.
+
+Read these files in order:
+1. Ingest JSON: /home/cdemu/code/ai-metadata-extraction/outputs/v2_baseline/geraldes-2015_260429/geraldes-2015_ingest.json
+2. Skeleton JSON: /home/cdemu/code/ai-metadata-extraction/outputs/v2_baseline/geraldes-2015_260429/geraldes-2015_skeleton.json
+3. Skeleton summary JSON: /home/cdemu/code/ai-metadata-extraction/outputs/v2_baseline/geraldes-2015_260429/skeleton_summary.json
+
+Working directory for this review: /home/cdemu/code/ai-metadata-extraction/outputs/v2_baseline/geraldes-2015_260429
+
+Review goals:
+- Determine what kind of study this is from the ingest evidence.
+- Judge whether the skeleton structure is appropriate for that study type.
+- Distinguish between fields that are correctly empty versus fields that look missing or broken.
+- Focus on MIAPPE object recovery quality, especially biological materials, observation units, samples, observed variables, observations, data files, and analytical summaries.
+- Evaluate linkage quality. Strong linkage means observations are connected to observation units, biological materials, and samples when appropriate.
+- Evaluate whether the extraction result aligns with the evidence in the ingest file.
+
+Important review rules:
+- Do not assume that zero samples is wrong. A study may legitimately have no physical sample layer.
+- Do not assume that zero observations is wrong. A supplement may legitimately contain only summary-level outputs such as GWAS or population-statistics tables.
+- Do not reward raw row counts by themselves. Prefer correct structure and correct linkage over larger counts.
+- If a field is empty but that seems appropriate for the study type, say so explicitly under likely_correct_empties.
+- If a field is filled but looks suspicious, overgeneralized, duplicated, or weakly evidenced, call that out under suspicious_or_broken_patterns.
+- Pay attention to whether analytical summaries are being used appropriately instead of misfiled as MIAPPE observations.
+
+Return valid JSON only, matching the provided schema exactly.
+Be concrete and study-specific. Keep each list item short and direct.

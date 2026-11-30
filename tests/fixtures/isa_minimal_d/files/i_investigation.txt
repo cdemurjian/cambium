@@ -1,0 +1,18 @@
+ONTOLOGY SOURCE REFERENCE
+Term Source Name	NCBITaxon
+INVESTIGATION
+Investigation Identifier	http://dx.doi.org/10.15454/PAPOUT
+Investigation Title	Multi-substudy wheat trial network
+Investigation Description	Test fixture for Variant D.
+Comment[License]	CC BY SA
+Comment[MIAPPE version]	1.1
+INVESTIGATION PUBLICATIONS
+Investigation Publication DOI	NA
+INVESTIGATION CONTACTS
+Investigation Person Last Name	Papoutsoglou
+Investigation Person First Name	Evangelia
+Investigation Person Email	papout@example.org
+STUDY
+Study Identifier	BTH_Site_2010
+Study Title	Network trial 2010
+Comment[Study Country]	France

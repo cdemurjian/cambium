@@ -1,0 +1,301 @@
+{
+  "report_meta": {
+    "schema_version": "handoff/v1",
+    "tool": "handoff",
+    "date": "2026-09-18",
+    "slug": "cambium-question-quality-and-miappe-completeness",
+    "title": "Named the tool CAMBIUM, shipped the question-quality fixes, and audited MIAPPE completeness on six studies",
+    "gist": "Named the tool CAMBIUM and merged it; audited unresolved_questions (63% not clean gaps) and shipped Phase C + a deterministic validator; then six independent MIAPPE-completeness reviews found the records are ~65% complete on metadata with near-exact data, traced to three skeleton bugs that discarded already-extracted values — fixed, re-scored 65%->73%.",
+    "generated_at": "2026-09-18T14:33:03-04:00",
+    "report_path": ".claude/reports/2026-09-18-cambium-question-quality-and-miappe-completeness.json",
+    "indexed_in": "CLAUDE.md"
+  },
+  "annotation_file": {
+    "schema_version": "handoff/v1",
+    "session_id": "handoff-2026-09-18-cambium-question-quality-and-miappe-completeness",
+    "annotations": [
+      {
+        "annotation_id": "ANN-1",
+        "annotation_type": "session_narrative",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "Four threads: named the tool CAMBIUM; audited and fixed unresolved_questions quality; traced the samplesheet blocker to its source; then ran six independent MIAPPE-completeness reviews that exposed three assembly bugs discarding extracted data, fixed them, and re-scored.",
+          "details": "1. NAMING. The tool is CAMBIUM (Curated Annotation of MIAPPE Biological Information from Unstructured Manuscripts). PR #10 merged to main (68f1332). The repo directory stays ai-metadata-extraction; CLAUDE.md records that split so a future agent does not rename the tree.\n\n2. QUESTION QUALITY. An 8-study audit (41 questions) judged each unresolved_question against the PDF, parsed text, supplements and skeleton: 15 GENUINE / 7 PARTIAL / 13 MISSED / 6 MALFORMED = 63% not clean gaps. The no-fabrication claim itself survived (no synthesized values found anywhere). Spec at harness/analysis/QUESTION_QUALITY_SPEC_260814.md; 9-task plan executed via subagent-driven development and merged to main (7c296f9): prompt self-contradiction removed, a 7-rule unresolved_questions contract added, archive caps raised, an HTML summarizer added, GitHub data/ recursion made default-deny, goatools contamination purged from staging, and a new deterministic harness/pipeline/question_quality.py wired into skeleton.py. Eight fix rounds; six defects in my own plan were caught by the review loop.\n\n3. SAMPLESHEET / SRA. A 21-agent trace refuted the working hypothesis: there are ZERO run/experiment/BioSample accessions in any ingest.json for any study - papers do not print them. Only ~10 project-level accessions exist. Honest ceiling is 2 of 23 studies (jordan-2017, geraldes-2011). Root bug: fetch_sra_runinfo uses retmax=1 + ids[0], so every runinfo CSV on disk is header + ONE row.\n\n4. MIAPPE COMPLETENESS. Six independent reviewers scored the example records against what their sources actually support: 57-71% of metadata fields correct, while row/value transcription was near-flawless (0 mismatches across tens of thousands of checked values). Reading the code behind their misses found three bugs where skeleton assembly threw away values earlier stages had extracted correctly. Fixed on branch fix/skeleton-drops; five controlled re-scores moved the pooled score 187/286 (65%) -> 209/286 (73%) with zero regressions.",
+          "agent_guidance": "Read harness/analysis/QUESTION_QUALITY_SPEC_260814.md for the question-quality design. The six completeness reviews and five re-scores are in the session scratchpad (completeness_<slug>.md, rescore_<slug>.md) - they are NOT in git and will be lost; re-request them from the user if needed. Two branches are unmerged (see the handoff_note).",
+          "caveats": "Suite on fix/skeleton-drops is 684 passed / 1 pre-existing unrelated failure (tests/test_build_gold_from_isatab.py). Main is at 7c296f9 with 656 passing."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-1.1",
+            "evidence_type": "commit",
+            "ref": "68f1332..7c296f9"
+          },
+          {
+            "evidence_id": "EV-1.2",
+            "evidence_type": "file",
+            "ref": "harness/analysis/QUESTION_QUALITY_SPEC_260814.md"
+          },
+          {
+            "evidence_id": "EV-1.3",
+            "evidence_type": "command",
+            "ref": "uv run pytest tests/ -q",
+            "excerpt": "1 failed, 684 passed"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-2",
+        "annotation_type": "implementation_note",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "Three skeleton-assembly bugs discarded data the pipeline had already extracted correctly. All three are fixed on branch fix/skeleton-drops (4cff40b), plus a follow-up revert (c004e68).",
+          "details": "Found by six independent MIAPPE-completeness reviews, then confirmed in code and measured corpus-wide:\n\n(a) OBSERVED-VARIABLE MERGE. _aligned_entry/_solo_entry (were nested in build_miappe_skeleton, now module-level _ov_aligned_entry/_ov_solo_entry so they are testable) copied method/scale/traitEntity/traitCharacteristic from the NARRATIVE side only and never emitted traitName at all. traitName - mandatory in MIAPPE - was empty on 471 of 491 corpus observed variables while the value sat in the same record's sources.supplemental. Narrative still wins; supplemental now fills blanks. A traitName that merely copies variableName (the builder's `or name` default; 61 of 471) is deliberately NOT surfaced.\n\n(b) PROVENANCE COORDINATES. build_biological_materials_from_file_enrichment read biologicalMaterialLatitude; the enrichment writes provenance on materialSourceLatitude. 4,179 rows across 9 studies lost coordinates. Now carried as materialSourceLatitude/Longitude/Altitude - NOT copied into latitude, which MIAPPE reserves for the studied material's own location.\n\n(c) OBSUNIT-PATH SAMPLES. build_samples read snake_case keys; SampleRow emits camelCase, so every read missed on all 58 corpus samples from that path. This is the same bug 6d8e0d2 fixed for build_observation_units; build_samples was left behind when the prompt switched to camelCase (238c821). sourceObservationUnit was also never read, so the fallback heuristic attached every wieghill sample to OU_001. New link_samples_by_source_observation_unit matches the model's named unit type, unique-match-only, before the existing heuristic.\n\nFOLLOW-UP REVERT (c004e68): emitting traitAccessionNumber surfaced skeleton's OWN fuzzy ontology guesses as if extracted. 45 of 58 were wrong (screened pulp yield -> a GRAPEVINE yield term CO_356:2000168; trunk diameter -> PATO:0000119 'height'; ENVO 'droplet' from the words 'leaf drop'; mckown-2013 only 8 of 48 right). All 272 corpus values come from _fuzzy_ontology_lookup / NER mention matching on the narrative side; the extraction wrote none. The field now surfaces only an extracted (supplemental) accession; the guess stays in sources.narrative for audit.",
+          "agent_guidance": "The fuzzy ontology matcher itself (_fuzzy_ontology_lookup, skeleton.py:323/857/912) is the underlying bug and is NOT fixed - its output is only hidden now. 45 of 58 sampled values were wrong; treat any accession it produces as unverified.",
+          "caveats": "Each fix was verified by rebuilding the six example skeletons and diffing against pre-fix backups: nothing changed outside the targeted fields."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-2.1",
+            "evidence_type": "commit",
+            "ref": "4cff40b"
+          },
+          {
+            "evidence_id": "EV-2.2",
+            "evidence_type": "commit",
+            "ref": "c004e68"
+          },
+          {
+            "evidence_id": "EV-2.3",
+            "evidence_type": "file",
+            "ref": "tests/test_skeleton_drop_fixes.py"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-3",
+        "annotation_type": "risk",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "The corpus is now INCONSISTENT: 6 of 23 studies have skeletons rebuilt with the drop fixes, 17 do not. Any cross-corpus figure computed today mixes two pipeline versions.",
+          "details": "Rebuilt with the fixes (branch fix/skeleton-drops): mckown-2013, mckown-2018, resende-2017, bezemer-2016, piot-2020, wieghill-2018. The other 17 still carry pre-fix skeletons, i.e. missing traitName, missing provenance coordinates, and (for obsunit-path studies) empty sample fields.\n\nFixing this is cheap and deterministic: `uv run python harness/pipeline/skeleton.py --input outputs/<run> --no-log --no-geocode` per run dir, no LLM spend. --no-geocode is REQUIRED - build_miappe_skeleton and process_directory both default geocode_enabled=True and will make live Nominatim calls without it.\n\nAlso stale: the shareable zip handed to the user (cambium-top6-skeletons.zip) contains the PRE-fix skeletons for all six studies.",
+          "agent_guidance": "Before quoting any corpus-wide number, check whether the run dirs were rebuilt. Rebuild all 23 (and regenerate the zip) before the next round of slide figures.",
+          "caveats": null
+        },
+        "evidence_refs": [],
+        "verification_status": "verified",
+        "must_verify_before_use": true,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-4",
+        "annotation_type": "blocker",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "suarez-gonzalez-2016's local-ancestry species labels are provably inverted across ~2,100 observations. Confirmed, unresolved, and awaiting a user decision on how to handle it.",
+          "details": "Tested inside the pipeline's own output, so no external truth was needed. Correlating each ancestry probability against the same record's ADMIXTURE trichocarpa Q value over 21 individuals:\n  local_ancestry_prob_2_2, labelled 'P. trichocarpa homozygous ancestry'  -> r = -0.761\n  local_ancestry_prob_1_1, labelled 'P. balsamifera homozygous ancestry'  -> r = +0.808\nAn individual with high trichocarpa ancestry scores HIGH on the variable labelled balsamifera. The labels are swapped, on 1,050 + 1,050 = 2,100 observations, in outputs/suarez-gonzalez-2016_260806_o5 - the run the corpus review index points at. This independently reproduces the 2026-08-14 audit's claim (it measured +0.769/-0.752).\n\nOptions put to the user, undecided: (1) swap the two labels in that run; (2) leave it and flag it in the curator handoff artifact with the correlation as evidence; (3) re-run the harness. Note option 3 does not fix it: a test re-run emitted species-NEUTRAL labels and only 68 ancestry observations instead of 2,100, i.e. it sidesteps rather than corrects.\n\nI did not modify the data - rewriting extracted values is the user's call.",
+          "agent_guidance": "Do not present suarez-gonzalez-2016 ancestry data anywhere until this is resolved. My recommendation was option 2 (flag, do not rewrite), consistent with the project's no-fabrication stance.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-4.1",
+            "evidence_type": "artifact",
+            "ref": "outputs/suarez-gonzalez-2016_260806_o5/*_llm_file_enrichment.json"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-5",
+        "annotation_type": "warning",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "Four corpus figures in the existing slide/index docs did not survive checking. Do not reuse them without recomputing.",
+          "details": "1. TAXONOMY 86%. SLIDE_BULLETS_260812.md lists '13,397 / 15,569 materials (86%)' in a table whose every other row is the 23-study corpus. That figure is computed over all 40 run dirs INCLUDING the 13 model-comparison forks, so studies are counted 2-3x. The 23-study figure is 6,986/7,855 = 89.0%, and the deliberate-refusal share is 11%, not 14%.\n\n2. CAPPED STUDIES = 8. SLIDE_BULLETS_260812.md line 21 says 8 studies hit the 10,000-row escape clause; the pipeline's own compute_review says 9. The missing one is evans-2014 (23,262 observations). CORPUS_REVIEW_INDEX_260812.md already has it right.\n\n3. OBSERVED VARIABLES 494. I initially reported this as inflated to 318 'distinct'. That diagnosis was WRONG and the user ruled the count stands. The real defect is naming: 212 of 494 (43%) share a variableName with another row. Only 6 variableIds collide corpus-wide and no observation references them, so referential integrity holds. Worst case is mckown-2017, where 109 variables share one name that is a sentence lifted from the paper.\n\n4. 'sampleType/collectionMethod/storageMethod/altitude are structurally unfillable'. I said this earlier in the session and it was wrong. It is true only of the enrichment path; the obsunits stage DOES extract sampleType (58 rows) and collectionMethod (42), and skeleton.py discarded them (now fixed).",
+          "agent_guidance": "Recompute any corpus figure from the skeletons before putting it on a slide, and state the denominator (23 studies vs 40 run dirs) explicitly.",
+          "caveats": null
+        },
+        "evidence_refs": [],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-6",
+        "annotation_type": "warning",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "The three e2e runs used Sonnet 5 while the corpus runs used Opus 5, so any before/after comparison against corpus numbers is confounded.",
+          "details": "Full e2e runs were done on piot-2020, bezemer-2016 and flores-renteria-2021 (cli.py -i <pdf> --claude-code --yolo). Every *_260806_o5 corpus run used claude-opus-5; the e2e runs used the config default, claude-sonnet-5.\n\nThis nearly produced a false regression report: flores-renteria went from 802 observations (corpus) to 0 (e2e) on byte-identical inputs - a model difference, not a pipeline one. Verified: both runs retrieved the same 4 files and expanded the same archive.\n\nWhat DID hold across the model change: identity extraction is reproducible. bezemer 616/616 biological materials and flores-renteria 268/268, samples identical, observations within 0.8%.",
+          "agent_guidance": "Hold the harness model constant when comparing runs: pass --harness-model claude-opus-5 to match the corpus, or re-run the corpus study on the default. Never compare an _o5 run to a default-model run.",
+          "caveats": null
+        },
+        "evidence_refs": [],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-7",
+        "annotation_type": "open_question",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "Four MIAPPE gaps are structural, not per-study: no Event section exists anywhere, person role/email are never extracted, licence and release date are never populated, and growthFacilityType is always a keyword guess.",
+          "details": "All four were found independently by multiple completeness reviewers and then verified corpus-wide:\n\n1. EVENTS. No skeleton in the corpus has an Event section and skeleton.py never builds one (0 matches for events/eventType). Four of six reviewers flagged missing plantings, irrigation, harvest and collection dates that the papers state plainly.\n\n2. PERSONS. personRole and personEmail are populated 0 times across all 240 person rows; personEmail is hard-coded to None in build_persons. personAffiliation is 142/240 and contactInst 14/23. The study LLM emits no person rows at all - names come from the CrossRef fallback. Every reviewer found the corresponding author's email on page 1 of the PDF.\n\n3. LICENCE / RELEASE DATE. Never populated in any of the 23 skeletons, in either investigation or study_metadata. Dryad landing pages state both (e.g. 'Published Jun 02, 2017', CC0-1.0) and the pipeline now summarizes those pages after the C4 fix.\n\n4. GROWTH FACILITY. The study stage returns None for all 23, so every value comes from infer_growth_facility_type(), which checks 'greenhouse' then 'growth chamber' then 'laboratory' before 'field' and returns the first hit. A supporting facility therefore outranks the primary one: mckown-2013 rooted cuttings in a glasshouse and is labelled 'greenhouse' though all measurement was outdoors; bezemer germinated seeds on agar so a wild stand is 'laboratory'. Reviewers judged it wrong in 3 of 6.",
+          "agent_guidance": "These are the highest-value remaining completeness work. 1 and 3 need extraction + schema work; 2 needs the study prompt to emit persons (or a CrossRef affiliation/email pass); 4 could be improved cheaply by ranking 'field' above supporting facilities, but is better solved by extracting it.",
+          "caveats": null
+        },
+        "evidence_refs": [],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-8",
+        "annotation_type": "risk",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "Carrying extracted values through to MIAPPE fields also surfaces the extraction's errors. Two examples appeared immediately.",
+          "details": "The drop fixes recover correct values at high rates (1,360 coordinates checked, all correct; every sampled traitName correct), but they equally surface wrong ones that the bugs had been hiding:\n\n- piot-2020 sample collectionDate is now 'fall 2017', which is a JGI data-RETRIEVAL date, not a sample collection date. Before the fix the casing bug dropped it, so the field was empty - correct by accident.\n- traitAccessionNumber surfaced 45 wrong ontology IDs before I reverted that part (c004e68).\n\nThis is the general shape: a record that fills more fields is not automatically a better record. Each newly surfaced field needs verification against the source, which is exactly what the five controlled re-scores did.",
+          "agent_guidance": "When wiring any further extracted field into the skeleton, sample-verify the new values against the source before treating the fill rate as an improvement.",
+          "caveats": null
+        },
+        "evidence_refs": [],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-9",
+        "annotation_type": "decision",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "user"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "User named the tool CAMBIUM and ruled that year-specific observed variables are distinct variables, so the corpus figure of 494 stands.",
+          "details": "NAME: CAMBIUM - Curated Annotation of MIAPPE Biological Information from Unstructured Manuscripts. Chosen from five candidates (MAPLE, PHLOEM, CAMBIUM, GRAFT, TRELLIS). Applied to README.md, CLAUDE.md and pyproject.toml; GitHub repo description updated; repo directory deliberately NOT renamed (breaks clone URLs and PR links). PR #10, merged.\n\nOBSERVED VARIABLES: asked whether mckown-2013's 101 observed variables were distinct traits or one trait split across years, the user ruled 'probably should be diff variables as they have diff years'. The 494 corpus figure therefore stands. Checking it properly then showed my '494 -> 318' framing was the wrong diagnosis anyway - see the separate warning annotation.",
+          "agent_guidance": "Use CAMBIUM in docs, slides and user-facing output; the directory stays ai-metadata-extraction. Do not re-open the 494 question.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-9.1",
+            "evidence_type": "commit",
+            "ref": "68f1332"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-10",
+        "annotation_type": "implementation_note",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "Samplesheet (slide 20) is blocked at acquisition, not formatting, and the honest ceiling is 2 of 23 studies. A JATS supplementary-material parser was added but does not help the current corpus.",
+          "details": "A 21-agent trace over code and on-disk data refuted the hypothesis that accessions exist upstream and are lost: there are ZERO run/experiment/BioSample accessions in any *_ingest.json for any corpus study. Papers print a BioProject at most. externalId is populated broadly but holds study-LOCAL ids (PTRI_118, EWN01, 'Dryad Sample ID:1').\n\nConfirmed root bug: fetch_sra_runinfo (artifact.py:1569) does esearch with retmax=1 then efetches ids[0] - one SRA UID, i.e. one experiment package - so all 14 runinfo CSVs on disk are header + ONE row, though the docstring claims 'one runinfo covers all runs'. Removing retmax alone does not fix it (esearch defaults to 20 and ids[0] still wins).\n\nHonest ceiling after all fixes: jordan-2017 (~580 runs vs 580 materials, but exactly ONE mapping ever confirmed) and geraldes-2011 (20 libraries, 20 materials). 12 of 23 studies can never produce one - they deposited microsatellites, SNP-array genotypes or phenotype tables.\n\nSEPARATE, on branch fix/manifest-and-contract: added extract_supplementary_material_hrefs + is_link_scannable_content_type (the second pass gated on content_type == 'text/html' exactly, so Europe PMC fullTextXML was downloaded and never scanned). 8 of 19 distinct studies have a PMCID. BUT measured effect on the corpus is ZERO: Europe PMC serves supplements only as a bundled /supplementaryFiles zip that the pipeline already fetches, and per-file URLs 404 (verified live). Its value is publisher-hosted JATS, i.e. the unbuilt Wiley TDM channel.",
+          "agent_guidance": "Descope slide 20 to jordan-2017 as a worked example rather than a general capability. Fix fetch_sra_runinfo paging before any samplesheet work.",
+          "caveats": "The JATS parser was written twice: the first version matched invented markup (href on <supplementary-material>) and found 0 of 2 supplements in the real Europe PMC document, where the href is on a nested <media>. Fixed with the real document's markup as the fixture."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-10.1",
+            "evidence_type": "file",
+            "ref": "harness/pipeline/artifact.py:1569"
+          },
+          {
+            "evidence_id": "EV-10.2",
+            "evidence_type": "commit",
+            "ref": "c395588..e8f225a"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-11",
+        "annotation_type": "handoff_note",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-09-18T14:33:03-04:00",
+        "blocks": {
+          "summary": "Resume here: two branches are unmerged and awaiting a go-ahead, the corpus is half-rebuilt, and the suarez polarity decision is open.",
+          "details": "GIT STATE. main = 7c296f9 (CAMBIUM + question-quality, both merged). Two unmerged branches, both off main, both green:\n  fix/manifest-and-contract - 3 commits (c395588, ee71a94, e8f225a): JATS supplementary-material parser, scannable-content-type fix, and the rule-6/7 loophole fix in the unresolved_questions contract. 671 passed.\n  fix/skeleton-drops - 2 commits (4cff40b, c004e68): the three drop fixes + the traitAccessionNumber revert. 684 passed.\nThe four June handoff docs remain intentionally untracked. Test forks exist on disk and can be deleted: outputs/*_c1test, outputs/*_e2e, outputs/jordan-2017_c6test.\n\nTHE OPEN ASK (user has not answered): merge both branches, rebuild the shareable zip, and apply the drop fixes to the remaining 17 corpus studies.\n\nNEXT WORK, in rough priority:\n  1. Resolve the suarez polarity (see the blocker annotation) - it is a correctness bug in data the user may present.\n  2. Rebuild all 23 skeletons so the corpus is internally consistent.\n  3. Curator handoff artifact (slide 19) - still unbuilt, still the highest-value new code. Raw material is proven: 86 unresolved_questions and 988 linkage_notes, each carrying source_file, source_sheet, evidence and confidence. 293 of the 988 notes lack both scope and confidence and should be fixed first.\n  4. The four structural MIAPPE gaps (see the open_question annotation).\n  5. Gold-standard decision for slide 18 - unchanged from the previous handoff, still the reputational risk.",
+          "agent_guidance": "Use `uv run pytest tests/ -q`, never bare `uv run pytest`. Do not run the pipeline or any paid stage without explicit user go-ahead. When rebuilding skeletons, --no-geocode is mandatory or the stage makes live Nominatim calls.",
+          "caveats": "The six completeness reports and five re-score reports live only in the session scratchpad and are not in git."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-11.1",
+            "evidence_type": "commit",
+            "ref": "7c296f9"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "biological_materials": [
+    {
+      "biologicalMaterialId": null,
+      "biologicalMaterialExtId": [],
+      "organism": null,
+      "genus": null,
+      "species": null,
+      "infraspecificName": null,
+      "biologicalMaterialLatitude": null,
+      "biologicalMaterialLongitude": null,
+      "biologicalMaterialAltitude": null,
+      "biologicalMaterialPreprocessing": null,
+      "materialSourceId": null,
+      "materialSourceDoi": null,
+      "materialSourceAccNumber": null,
+      "materialSourceAccName": null,
+      "materialSourceInstCode": null,
+      "materialSourceInstName": null,
+      "materialSourceOtherIds": [],
+      "materialSourceLatitude": null,
+      "materialSourceLongitude": null,
+      "materialSourceAltitude": null,
+      "materialSourceDesc": null,
+      "linkedObservationUnitIds": [],
+      "linkedSampleIds": [],
+      "source_file": null,
+      "source_sheet": null,
+      "row_number": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "observation_units": [
+    {
+      "obsUnitId": null,
+      "obsUnitType": null,
+      "externalId": [],
+      "spatialDistribution": [],
+      "obsUnitFactorValue": [],
+      "linkedBiologicalMaterialIds": [],
+      "linkedSampleIds": [],
+      "linkedDataFiles": [],
+      "source_file": null,
+      "source_sheet": null,
+      "row_number": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "samples": [
+    {
+      "sampleId": null,
+      "developmentStage": null,
+      "anatomicalEntity": null,
+      "sampleDesc": null,
+      "collectionDate": null,
+      "externalId": [],
+      "linkedObservationUnitIds": [],
+      "linkedBiologicalMaterialIds": [],
+      "linkedDataFiles": [],
+      "source_file": null,
+      "source_sheet": null,
+      "row_number": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "observed_variables": [
+    {
+      "narrative_variableId": null,
+      "variableId": null,
+      "variableName": null,
+      "variableAccNumber": null,
+      "traitName": null,
+      "traitEntity": null,
+      "traitEntityAccessionNumber": null,
+      "traitCharacteristic": null,
+      "traitCharacteristicAccessionNumber": null,
+      "traitAccNumber": null,
+      "methodName": null,
+      "methodAccNumber": null,
+      "methodDesc": null,
+      "methodRef": null,
+      "scaleName": null,
+      "scaleAccNumber": null,
+      "timeScale": null,
+      "source_columns": [],
+      "linkedObservationUnitIds": [],
+      "linkedSampleIds": [],
+      "source_file": null,
+      "source_sheet": null,
+      "row_number": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "data_files": [
+    {
+      "dataFileLink": null,
+      "dataFileDesc": null,
+      "dataFileVersion": null,
+      "file_name": null,
+      "file_type": null,
+      "sheet_names": [],
+      "identifier_columns": [],
+      "grouping_columns": [],
+      "variable_columns": [],
+      "observation_count_estimate": null,
+      "source_file": null,
+      "source_sheet": null,
+      "row_number": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "observations": [
+    {
+      "observationId": null,
+      "obsUnitId": null,
+      "sampleId": null,
+      "biologicalMaterialId": null,
+      "variableId": null,
+      "variableName": null,
+      "value": null,
+      "valueUnit": null,
+      "valueType": null,
+      "timepoint": null,
+      "raw_row_excerpt": null,
+      "source_file": null,
+      "source_sheet": null,
+      "row_number": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "analytical_summaries": [
+    {
+      "summaryType": null,
+      "variableId": null,
+      "variableName": null,
+      "statisticName": null,
+      "entityType": null,
+      "entityId": null,
+      "context": null,
+      "value": null,
+      "valueUnit": null,
+      "valueType": null,
+      "raw_row_excerpt": null,
+      "source_file": null,
+      "source_sheet": null,
+      "row_number": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "linkage_notes": [
+    {
+      "source_file": null,
+      "source_sheet": null,
+      "note": null,
+      "confidence": null,
+      "scope": null,
+      "narrative_anchor": null,
+      "supplemental_variableId": null
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "source_file": null,
+      "source_sheet": null,
+      "question": null,
+      "evidence_text": null,
+      "confidence": null
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MIAPPE Run Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doc_id",
+    "run_dir",
+    "overall_rating",
+    "overall_verdict",
+    "coverage_assessment",
+    "entity_linkage_assessment",
+    "evidence_alignment_assessment",
+    "filled_keys_interpretation",
+    "empty_keys_interpretation",
+    "strengths",
+    "weaknesses",
+    "likely_correct_empties",
+    "suspicious_or_broken_patterns",
+    "next_steps"
+  ],
+  "properties": {
+    "doc_id": {
+      "type": "string"
+    },
+    "run_dir": {
+      "type": "string"
+    },
+    "overall_rating": {
+      "type": "string",
+      "enum": ["strong", "usable", "partial", "weak"]
+    },
+    "overall_verdict": {
+      "type": "string"
+    },
+    "coverage_assessment": {
+      "type": "string"
+    },
+    "entity_linkage_assessment": {
+      "type": "string"
+    },
+    "evidence_alignment_assessment": {
+      "type": "string"
+    },
+    "filled_keys_interpretation": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "empty_keys_interpretation": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "strengths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "likely_correct_empties": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "suspicious_or_broken_patterns": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "next_steps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

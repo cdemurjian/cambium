@@ -1,0 +1,658 @@
+#!/usr/bin/env python3
+"""llm_study.py — Study-level LLM metadata extraction (Stage 2).
+
+Reads *_ingest.json, calls OpenAI with MIAPPE/curated field catalog,
+writes *_llm_study.json.
+
+Usage:
+    uv run python refactor/llm_study.py --input outputs/<run>/<doc_dir> --model gpt-4.1
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from textwrap import dedent
+from typing import Dict, List, Optional, Sequence, Tuple, Type, TypeVar
+
+import requests  # type: ignore
+import tiktoken  # type: ignore
+from dotenv import load_dotenv
+load_dotenv()
+from openai import OpenAI  # type: ignore
+from pydantic import BaseModel, field_validator, model_validator
+from typing import Literal
+
+
+# ---------------------------------------------------------------------------
+# Constants
+# ---------------------------------------------------------------------------
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+CODE_DIR = SCRIPT_DIR.parent
+MIAPPE_TSV_PATH = CODE_DIR / "MIAPPE_Checklist_Data_Model.tsv"
+MIAPPE_JSON_PATH = CODE_DIR / "miappe_fields.json"
+STAGE2_PROMPT_PATH = CODE_DIR / "prompts" / "miappe_prompt.txt"
+
+# pipeline_stage values sent to the study-level LLM
+STUDY_STAGES = {"study"}
+
+try:
+    ENCODING = tiktoken.encoding_for_model("gpt-4.1")
+except Exception:
+    ENCODING = tiktoken.get_encoding("cl100k_base")
+
+PROMPT_TEMPLATES: Dict[str, str] = {
+    "Scientific Name": "Extract the scientific name(s) of the species studied in the text. Use binomial nomenclature (e.g., Quercus robur), and include full names only, avoiding abbreviations unless unambiguous.",
+    "Genetic Traits": "Extract the names of genes explicitly mentioned in the study. Include gene symbols (e.g., FT, AP1, WRKY70), gene identifiers (e.g., Potri.001G045600), and any standard gene or locus names. Exclude descriptions of methods, markers, or general genetic processes. Focus only on named genes.",
+    "Phenotypic Traits": "Extract all phenotypic traits that were measured or evaluated in the study. Include quantitative (e.g., tree height, bud set timing) and qualitative traits (e.g., susceptibility to pathogens, leaf shape). Use full descriptive terms, and avoid duplicating genetic or environmental terms unless the study itself conflates them. Clarify units or measurement context where available. Whenever possible, include the units of measurement (e.g., cm, mm, mmol m⁻² s⁻¹, °C) and a brief description of how or where the sample was taken (e.g., upper canopy sun-exposed leaves, terminal shoot, current-year foliage).",
+    "Environmental Traits": "Extract all abiotic environmental variables that were measured, modeled, or analyzed in the study (e.g., precipitation, altitude, temperature, drought). Focus on variables, not locations or habitats. Exclude vague mentions unless they are tied to quantitative analysis. Mention units or data sources (e.g., annual mean temperature from WorldClim).",
+    "Traits with Associations": "Identify all traits (genetic, phenotypic, or environmental) that are explicitly reported to have statistically significant associations with other factors, such as SNPs, QTLs, environmental variables, or phenotypes. Include the associated trait and the context (e.g., DBH associated with SNP locus X on chr3). Avoid generic repetitions or vague associations—prefer structured, specific findings.",
+    "Genotyping Technology": "Extract all genotyping or sequencing technology details mentioned in the text. This includes platforms (e.g., Illumina HiSeq, PacBio, Oxford Nanopore), sequencing methods (e.g., GBS, RAD-seq, WGS), library preparation protocols (e.g., exome capture, bisulfite conversion), and any associated instruments or machines used. Be comprehensive, and include version numbers or model names where available.",
+    "Geolocation": "Extract the geographic location(s) where the study was conducted or samples collected. Include named locations (e.g., states, provinces, countries), specific sites (e.g., rivers, forests, research stations), and coordinates (latitude/longitude) if available. Ensure place names are complete, and use context to infer missing hierarchy when needed (e.g., Oregon → Oregon, USA).",
+    "Environment Description": "Extract descriptions of the environment or ecosystem where the study took place. Include habitat types (e.g., boreal forest, riparian zone), land use (e.g., agricultural plot, managed plantation), and climatic or ecological context (e.g., drought-prone, temperate, high-elevation). Clarify temporal/spatial setup if provided (e.g., common garden at Totem Field, 2008–2012).",
+    "Genome Assembly": "Extract the reference genome or genome assembly used, if any. Include version numbers or identifiers (e.g., Populus trichocarpa v4.1, TAIR10) and database references if available.",
+    "Data Origin": "Determine the source of data used in the study: whether it was generated by the authors (primary data), obtained from repositories or prior studies (referenced data), or both. Use textual clues (e.g., we sampled, data from NCBI, from previous study) to infer the origin. If unclear, state Ambiguous and briefly explain why.",
+    "Data Types": "Extract and categorize the types of data used: genotypic (e.g., SNPs, gene sequences), phenotypic (e.g., height, disease resistance), and/or environmental (e.g., soil moisture, climate). Include all that apply.",
+    "Experimental Design": "Extract a short description of the experimental design used in the study, including any statistical design where applicable. When possible, map the design to one or more of the following controlled labels: agronomic experimental design, completely randomized design, demonstration strip design, factorial design, lattice design, alpha lattice design, square lattice design, randomized complete block design, latin square design, replicated control design, rotation layout, non-serial layout, serial layout, split plot design, strip plot design, disease state design, intervention design, strain comparison design. If multiple designs are clearly described, return a list. If the design is explicitly stated as unknown, aggregated/reduced data, or none, reflect that. If the design cannot be determined from the text, set the value to null and briefly explain why in the notes field.",
+    "Growth Facility": "Determine the primary growth facility or environment where plants or experimental subjects were grown or maintained. Choose exactly one of the following controlled options when supported by the text: field study (PECO_0007256), greenhouse study (PECO_0007248), growth chamber study (PECO_0007269), laboratory study (PECO_0007255). If multiple environments are described, select the one most central to the main results and explain your choice in the notes. If the growth facility cannot be confidently determined, set the value to null and use the notes field to describe the ambiguity.",
+    "Cultural Practices": "Extract any cultural or management practices applied in the study, including irrigation, fertilization, thinning, pruning, planting density, mowing, soil amendments, pest control, or other husbandry procedures. Provide a short free-text description. If the text specifies a rationale (e.g., irrigated to avoid water stress), include it. If no cultural practices are described, return null."
+    ,
+    "analysisMethods": "Extract the primary analysis methods used in the study. Capture terms such as GWAS, QTL mapping, association study, linkage analysis, mixed models, genomic selection, and related statistical/analytical approaches. Return a list if multiple methods are used; otherwise a single value."
+}
+ModelT = TypeVar("ModelT", bound=BaseModel)
+
+
+# ---------------------------------------------------------------------------
+# Helpers: token counting
+# ---------------------------------------------------------------------------
+
+def token_count(text: str) -> int:
+    """Count tokens in a string using the configured encoding."""
+    if not text:
+        return 0
+    return len(ENCODING.encode(text))
+
+
+def truncate_to_tokens(text: str, max_tokens: int) -> str:
+    """Truncate text to a maximum number of tokens."""
+    if max_tokens <= 0 or not text:
+        return ""
+    tokens = ENCODING.encode(text)
+    if len(tokens) <= max_tokens:
+        return text
+    return ENCODING.decode(tokens[:max_tokens])
+
+
+def ensure_directory(path: Path) -> None:
+    """Ensure a directory exists, creating parents as needed."""
+    path.mkdir(parents=True, exist_ok=True)
+
+
+def extract_primary_binomial(value: object) -> Optional[str]:
+    """Extract the first valid Genus species binomial from a value."""
+    # Accept strings or lists; ignore abbreviated genus (e.g., P. trichocarpa)
+    candidates: List[str] = []
+    if isinstance(value, str):
+        candidates = [value]
+    elif isinstance(value, list):
+        candidates = [str(v) for v in value if v]
+    else:
+        return None
+    pattern = re.compile(r"\b([A-Z][a-z]+)\s+([a-z][a-z\-]{1,})\b")
+    for item in candidates:
+        match = pattern.search(item)
+        if match:
+            genus, species = match.group(1), match.group(2)
+            return f"{genus} {species}"
+    return None
+
+
+def fetch_ncbi_taxonomy_id(scientific_name: str) -> Optional[str]:
+    """Lookup NCBI Taxonomy ID for a genus+species scientific name."""
+    # Query NCBI E-utilities taxonomy search for a Taxonomy ID
+    if not scientific_name:
+        return None
+    url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+    params = {
+        "db": "taxonomy",
+        "term": scientific_name,
+        "retmode": "json",
+    }
+    try:
+        resp = requests.get(url, params=params, timeout=10)
+        if resp.status_code != 200:
+            return None
+        data = resp.json()
+        id_list = data.get("esearchresult", {}).get("idlist", []) or []
+        return id_list[0] if id_list else None
+    except Exception as e:
+        print(f"❌ Error fetching NCBI Taxonomy ID: {e}")
+        return None
+
+
+# ---------------------------------------------------------------------------
+# Stage 2 helpers: MIAPPE loader + template wiring
+# ---------------------------------------------------------------------------
+
+@dataclass
+class MiappeField:
+    """Container for a MIAPPE field definition from the TSV."""
+    section: str
+    label: str
+    codename: str
+    definition: str
+    example: str
+    value_format: str
+    cardinality: str
+
+
+def load_miappe_fields_from_json(
+    path: Path | str,
+    stages: set[str] | None = None,
+) -> List[MiappeField]:
+    """Load MIAPPE fields from annotated JSON, optionally filtered by pipeline_stage.
+
+    Args:
+        path: Path to miappe_fields.json
+        stages: Set of pipeline_stage values to include. None = all extractable fields.
+    """
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(f"MIAPPE fields JSON not found: {path}")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    fields: List[MiappeField] = []
+    for entry in raw:
+        if not entry.get("extractable", False):
+            continue
+        if stages is not None and entry.get("pipeline_stage") not in stages:
+            continue
+        fields.append(
+            MiappeField(
+                section=entry.get("miappe_section", "GENERAL"),
+                label=entry.get("label", ""),
+                codename=entry.get("codename", ""),
+                definition=entry.get("definition", ""),
+                example=entry.get("example", ""),
+                value_format=entry.get("format", ""),
+                cardinality=entry.get("cardinality", ""),
+            )
+        )
+    return fields
+
+
+def load_miappe_fields(path: Path | str) -> List[MiappeField]:
+    """Load MIAPPE fields from a TSV checklist file (legacy fallback)."""
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(f"MIAPPE checklist not found: {path}")
+    fields: List[MiappeField] = []
+    current_section = "GENERAL"
+    with open(path, "r", encoding="utf-8", errors="ignore") as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        for row in reader:
+            label = (row.get("MIAPPE Check list") or "").strip()
+            codename = (row.get("Codename") or "").strip()
+            definition = (row.get("Definition") or "").strip()
+            example = (row.get("Example") or "").strip()
+            fmt = (row.get("Format") or "").strip()
+            cardinality = (row.get("Cardinality") or "").strip()
+            if not codename and label:
+                if label.isupper():
+                    current_section = label
+                    continue
+                if not any([definition, example, fmt]):
+                    continue
+            if not label or not codename:
+                continue
+            fields.append(
+                MiappeField(
+                    section=current_section,
+                    label=label,
+                    codename=codename,
+                    definition=definition,
+                    example=example,
+                    value_format=fmt,
+                    cardinality=cardinality,
+                )
+            )
+    return fields
+
+
+def format_miappe_catalog(fields: Sequence[MiappeField]) -> str:
+    """Format MIAPPE fields as a human-readable catalog string."""
+    # Render MIAPPE field definitions into a plain-text catalog for the prompt
+    lines: List[str] = []
+    for field in fields:
+        line = f"[{field.section}] {field.label} ({field.codename}) — {field.definition}"
+        if field.value_format:
+            line += f" | Format: {field.value_format}"
+        if field.cardinality:
+            line += f" | Cardinality: {field.cardinality}"
+        if field.example:
+            line += f" | Example: {field.example}"
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def format_template_catalog(templates: Dict[str, str]) -> str:
+    """Format PROMPT_TEMPLATES as a field template catalog."""
+    # Render field templates dict into a plain-text catalog for the prompt
+    lines: List[str] = []
+    for name, instr in templates.items():
+        lines.append(f"Field: {name}")
+        lines.append(f"Instruction: {instr}")
+        lines.append("---")
+    return "\n".join(lines)
+
+
+def format_sections_for_prompt(parsed_doc: Dict[str, object]) -> str:
+    """Format the best available section text for the LLM, omitting References."""
+    sections = (
+        parsed_doc.get("section_text_markdown")
+        or parsed_doc.get("section_text_plain")
+        or parsed_doc.get("section_text")
+        or {}
+    )
+    return format_sections_with_budget(sections, max_tokens=60000)
+
+
+def format_sections_with_budget(sections: Dict[str, str], max_tokens: int) -> str:
+    """Prioritize sections and truncate if total tokens exceed the budget."""
+    # Prioritize key sections and truncate to stay under LLM token limits
+    priority_order = ["Methods", "Results", "Abstract", "Discussion"]
+    filtered_sections: List[Tuple[str, str]] = []
+    for name, text in sections.items():
+        if name.strip().lower().startswith("references"):
+            continue
+        filtered_sections.append((name, text))
+    if not filtered_sections:
+        return ""
+
+    def section_key(item: Tuple[str, str]) -> Tuple[int, int]:
+        name = item[0]
+        try:
+            priority_idx = priority_order.index(name)
+        except ValueError:
+            priority_idx = len(priority_order)
+        return (priority_idx, 0)
+
+    # Keep original order for non-priority sections while elevating priority ones
+    priority_set = set(priority_order)
+    ordered: List[Tuple[str, str]] = []
+    for name, text in filtered_sections:
+        if name in priority_set:
+            continue
+        ordered.append((name, text))
+    prioritized = [(name, text) for name, text in filtered_sections if name in priority_set]
+    # Preserve the priority order explicitly
+    prioritized.sort(key=section_key)
+    ordered_sections = prioritized + ordered
+
+    total_tokens = sum(token_count(text) for _, text in ordered_sections)
+    if total_tokens <= max_tokens:
+        lines = [f"### {name}\n{text}" for name, text in ordered_sections]
+        return "\n\n".join(lines)
+
+    remaining = max_tokens
+    lines: List[str] = []
+    for name, text in ordered_sections:
+        if remaining <= 0:
+            break
+        section_tokens = token_count(text)
+        if section_tokens <= remaining:
+            lines.append(f"### {name}\n{text}")
+            remaining -= section_tokens
+            continue
+        truncated = truncate_to_tokens(text, remaining)
+        if truncated:
+            lines.append(f"### {name}\n{truncated}")
+        break
+    return "\n\n".join(lines)
+
+
+def load_stage2_prompt_template(prompt_path: Optional[Path] = None) -> str:
+    """Load the Stage-2 base prompt template from disk."""
+    # Read the configured or overridden Stage-2 prompt template file
+    path = Path(prompt_path) if prompt_path else STAGE2_PROMPT_PATH
+    if not path.exists():
+        raise FileNotFoundError(f"Stage 2 prompt template not found: {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def build_stage2_messages(
+    parsed_doc: Dict[str, object],
+    miappe_fields: Sequence[MiappeField],
+    prompt_style: str = "v3.2",
+    prompt_path: Optional[Path] = None,
+    catalog_mode: str = "miappe",
+) -> List[Dict[str, str]]:
+    """Build ChatCompletion messages for Stage 2 based on catalog mode."""
+    # Construct system/user messages combining catalog, metadata, and section text
+    doc_meta = parsed_doc.get("metadata", {}) or {}
+    if catalog_mode == "curated":
+        catalog_text = format_template_catalog(PROMPT_TEMPLATES)
+        catalog_label = "Metadata Field Template Catalog"
+    else:
+        # Append analysisMethods as a properly-formatted MIAPPE catalog entry so
+        # the LLM sees a consistent format and doesn't treat "Instruction:" as
+        # a meta-command that overrides the rest of the catalog.
+        analysis_field = MiappeField(
+            section="ADDITIONAL",
+            label="Primary analysis methods",
+            codename="analysisMethods",
+            definition=PROMPT_TEMPLATES.get("analysisMethods", "Extract the primary analysis methods used in the study (e.g., GWAS, QTL mapping, mixed models). Return a list."),
+            example="GWAS, QTL mapping, mixed linear model",
+            value_format="list of strings",
+            cardinality="0-many",
+        )
+        augmented_fields = list(miappe_fields) + [analysis_field]
+        catalog_text = format_miappe_catalog(augmented_fields)
+        catalog_label = "MIAPPE/TPPS Field Catalog"
+    sections_text = format_sections_for_prompt(parsed_doc)
+    base_template = load_stage2_prompt_template(prompt_path)
+    input_block = dedent(
+        f"""
+        ---
+        ### Input 1 — {catalog_label}
+
+        {catalog_text}
+
+        ---
+        ### Input 2 — Parsed Document (summary)
+
+        Document metadata:
+        - document_id: {parsed_doc.get("document_id")}
+        - Title: {doc_meta.get("title")}
+        - CrossRef title: {doc_meta.get("crossref_title")}
+        - CrossRef authors: {doc_meta.get("crossref_authors")}
+        - DOI: {doc_meta.get("doi")}
+        - Links: {doc_meta.get("links")}
+        - Detected sections: {doc_meta.get("detected_sections")}
+        - Page count: {doc_meta.get("page_count")}
+
+        Document content grouped by section (preferring section_text_markdown; "References" omitted):
+        {sections_text}
+        """
+    ).strip()
+    user_message = base_template.rstrip() + "\n\n" + input_block
+    system_message = (
+        "You are an applied metadata scientist specializing in MIAPPE/TPPS study-level and trait-focused metadata extraction. "
+        "Follow the user's instructions exactly. Think step-by-step internally but "
+        "respond ONLY with the final JSON object. Do not use markdown or backticks."
+    )
+    return [
+        {"role": "system", "content": system_message},
+        {"role": "user", "content": user_message},
+    ]
+
+
+def call_openai(messages: List[Dict[str, str]], model: str) -> str:
+    """Call the OpenAI Chat Completions API and return raw content."""
+    # Send messages to the configured chat model and return its text response
+    client = OpenAI()
+    # Some models (e.g. gpt-5-mini) only support temperature=1 (the default)
+    kwargs = {"model": model, "messages": messages}
+    if not model.startswith("gpt-5"):
+        kwargs["temperature"] = 0
+    response = client.chat.completions.create(**kwargs)
+    return response.choices[0].message.content if response and response.choices else ""
+
+
+def call_openai_structured(
+    messages: List[Dict[str, str]],
+    model: str,
+    schema: Type[ModelT],
+) -> ModelT:
+    """Call the OpenAI API using Structured Outputs and parse into a Pydantic model."""
+    client = OpenAI()
+    kwargs = {"model": model, "messages": messages, "response_format": schema}
+    if not model.startswith("gpt-5"):
+        kwargs["temperature"] = 0
+    response = client.beta.chat.completions.parse(**kwargs)
+    parsed = response.choices[0].message.parsed if response and response.choices else None
+    if parsed is None:
+        raise ValueError("Structured output parsing returned no parsed message")
+    return parsed
+
+
+# ---------------------------------------------------------------------------
+# Pydantic output schemas
+# ---------------------------------------------------------------------------
+
+class MiappeFieldValue(BaseModel):
+    """Schema for a single MIAPPE field entry in study_metadata."""
+    field_label: Optional[str] = None
+    value: object = None  # str, list, or None
+    evidence_sections: Optional[List[str]] = None
+    evidence_text: Optional[str] = None
+    confidence: Optional[Literal["High", "Medium", "Low"]] = None
+    notes: Optional[str] = None
+
+    @field_validator("confidence", mode="before")
+    @classmethod
+    def normalise_confidence(cls, v):
+        if isinstance(v, str):
+            return v.capitalize()
+        return v
+
+
+class StudyLLMOutput(BaseModel):
+    """Schema for the full llm_study.py LLM response."""
+    document_id: str
+    study_metadata: Dict[str, MiappeFieldValue]
+
+    @model_validator(mode="after")
+    def check_key_fields_present(self):
+        recommended = {"studyTitle", "organism", "genus", "species", "locationCountry"}
+        missing = recommended - self.study_metadata.keys()
+        if missing:
+            print(f"⚠️ [validate] study_metadata missing recommended fields: {sorted(missing)}")
+        null_required = [
+            k for k in ("studyTitle", "organism")
+            if k in self.study_metadata and self.study_metadata[k].value is None
+        ]
+        if null_required:
+            print(f"⚠️ [validate] Null value for important fields: {null_required}")
+        return self
+
+
+def validate_stage2_output(data: Dict[str, object]) -> None:
+    """Validate Stage 2 LLM output against Pydantic schema; log warnings, don't raise."""
+    # Wrap the raw dict in the Pydantic model — catches type errors and missing fields
+    try:
+        # The LLM response may be the full doc (with document_id + study_metadata)
+        # or just the study_metadata dict directly — handle both
+        if "study_metadata" not in data:
+            print("⚠️ [validate] LLM response missing 'study_metadata' key")
+            return
+        StudyLLMOutput.model_validate(data)
+        print("✅ [validate] study_metadata schema OK")
+    except Exception as exc:
+        for err in getattr(exc, "errors", lambda: [{"msg": str(exc)}])():
+            loc = " → ".join(str(l) for l in err.get("loc", []))
+            print(f"⚠️ [validate] {loc}: {err.get('msg', err)}")
+
+
+def clean_llm_json_text(raw: str) -> str:
+    """Apply lightweight local JSON cleanup before parsing."""
+    clean = raw.strip()
+    if clean.startswith("```"):
+        clean = clean.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+    clean = re.sub(r"(?m)^\s*//.*$", "", clean)
+    clean = clean.replace('\n"', ' "')
+    clean = re.sub(r",(\s*[}\]])", r"\1", clean)
+    clean = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", clean)
+    return clean
+
+
+def format_validation_errors(exc: Exception) -> str:
+    """Render validation errors into a compact repair-oriented string."""
+    lines: List[str] = []
+    for err in getattr(exc, "errors", lambda: [{"msg": str(exc)}])():
+        loc = " → ".join(str(l) for l in err.get("loc", []))
+        msg = err.get("msg", str(err))
+        lines.append(f"- {loc or '<root>'}: {msg}")
+    return "\n".join(lines) if lines else f"- {exc}"
+
+
+def parse_and_validate_stage2_output(raw: str) -> Dict[str, object]:
+    """Clean, parse, and validate a raw LLM response."""
+    clean = clean_llm_json_text(raw)
+    data = json.loads(clean)
+    model = StudyLLMOutput.model_validate(data)
+    return model.model_dump(mode="json", exclude_none=False)
+
+
+def build_repair_messages(
+    messages: List[Dict[str, str]],
+    raw: str,
+    error_text: str,
+) -> List[Dict[str, str]]:
+    """Append a repair turn that asks the model to correct invalid JSON/schema output."""
+    return [
+        *messages,
+        {"role": "assistant", "content": raw},
+        {
+            "role": "user",
+            "content": (
+                "Your previous response was not valid for the required JSON schema.\n"
+                "Fix it and return ONLY corrected JSON. Do not add markdown, comments, or explanation.\n"
+                "Preserve the same meaning where possible.\n\n"
+                f"Validation / parsing issues:\n{error_text}"
+            ),
+        },
+    ]
+
+
+def run_stage2(
+    parsed_doc: Dict[str, object],
+    miappe_fields: Sequence[MiappeField],
+    model: str,
+    prompt_only: bool,
+    out_path: Path,
+    prompt_path: Optional[Path] = None,
+    catalog_mode: str = "miappe",
+) -> Optional[Dict[str, object]]:
+    """Run Stage 2: LLM-based metadata extraction and JSON saving."""
+    # Build messages, optionally only save the prompt, or call OpenAI and save JSON
+    messages = build_stage2_messages(parsed_doc, miappe_fields, prompt_path=prompt_path, catalog_mode=catalog_mode)
+    if prompt_only:
+        ensure_directory(out_path.parent)
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump({"messages": messages}, f, indent=2, ensure_ascii=False)
+        print(f"💡 Prompt saved for inspection: {out_path}")
+        return None
+    raw = call_openai(messages, model=model)
+    ensure_directory(out_path.parent)
+    fallback = out_path.with_suffix(".raw.txt")
+    try:
+        data = parse_and_validate_stage2_output(raw)
+    except Exception as exc:
+        error_text = format_validation_errors(exc)
+        print(f"⚠️ [stage2] First-pass JSON/schema validation failed:\n{error_text}")
+        repair_messages = build_repair_messages(messages, raw, error_text)
+        try:
+            repaired = call_openai_structured(repair_messages, model=model, schema=StudyLLMOutput)
+            data = repaired.model_dump(mode="json", exclude_none=False)
+            print("✅ [stage2] Structured-output repair succeeded")
+        except Exception as repair_exc:
+            with open(fallback, "w", encoding="utf-8") as f:
+                f.write(raw)
+            raise ValueError(
+                f"Stage 2 output was not valid JSON/schema. Saved raw text to {fallback}"
+            ) from repair_exc
+    # Enrich with NCBI Taxonomy ID using genus+species from extracted species field
+    if isinstance(data, dict) and "taxonomyId" not in data:
+        species_value = None
+        species_field = data.get("species")
+        if isinstance(species_field, dict):
+            species_value = species_field.get("value")
+        scientific_name = extract_primary_binomial(species_value)
+        taxonomy_id = fetch_ncbi_taxonomy_id(scientific_name) if scientific_name else None
+        data["taxonomyId"] = {
+            "value": taxonomy_id,
+            "evidence_text": f"NCBI Taxonomy lookup for '{scientific_name}'" if scientific_name else None,
+            "source_section": "NCBI Taxonomy API",
+            "confidence": "medium" if taxonomy_id else "low",
+        }
+    validate_stage2_output(data)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+    print(f"✅ LLM study JSON saved: {out_path}")
+    return data
+
+
+# ---------------------------------------------------------------------------
+# CLI glue
+# ---------------------------------------------------------------------------
+
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments for llm_study."""
+    parser = argparse.ArgumentParser(
+        description="llm_study.py — Study-level LLM metadata extraction (Stage 2)"
+    )
+    parser.add_argument("--input", required=True, help="Document directory containing *_ingest.json")
+    parser.add_argument("--model", help="OpenAI chat completion model")
+    parser.add_argument("--prompt-only", action="store_true", help="Only generate and save prompts (no OpenAI call)")
+    parser.add_argument("--prompt", dest="prompt_path", help="Optional alternate Stage 2 prompt template file")
+    parser.add_argument("--mode", choices=["miappe", "curated"], default="miappe", help="Field catalog mode: 'miappe' uses MIAPPE TSV; 'curated' uses built-in PROMPT_TEMPLATES.")
+    return parser.parse_args()
+
+
+def main() -> None:
+    """Main CLI entrypoint for llm_study."""
+    args = parse_args()
+    if not args.model and not args.prompt_only:
+        raise SystemExit("--model is required unless --prompt-only is set")
+
+    doc_dir = Path(args.input).expanduser().resolve()
+    if not doc_dir.is_dir():
+        raise SystemExit(f"Input must be a directory: {doc_dir}")
+
+    prompt_path = Path(args.prompt_path) if getattr(args, "prompt_path", None) else None
+    catalog_mode = args.mode
+
+    miappe_fields: Sequence[MiappeField] = []
+    if catalog_mode == "miappe":
+        if MIAPPE_JSON_PATH.exists():
+            miappe_fields = load_miappe_fields_from_json(MIAPPE_JSON_PATH, stages=STUDY_STAGES)
+            print(f"[stage2] Loaded {len(miappe_fields)} study-stage MIAPPE fields from JSON")
+        else:
+            miappe_fields = load_miappe_fields(MIAPPE_TSV_PATH)
+            print(f"[stage2] Loaded {len(miappe_fields)} MIAPPE fields from TSV (JSON not found)")
+
+    # Find all ingest JSON files in this directory
+    ingest_files = sorted(doc_dir.glob("*_ingest.json"))
+    if not ingest_files:
+        raise SystemExit(f"No *_ingest.json files found in {doc_dir}")
+
+    for ingest_path in ingest_files:
+        doc_slug = ingest_path.name.replace("_ingest.json", "")
+        print(f"📄 Running LLM study extraction for {doc_slug}")
+
+        with open(ingest_path, "r", encoding="utf-8") as f:
+            parsed_doc = json.load(f)
+
+        llm_study_path = doc_dir / f"{doc_slug}_llm_study.json"
+        run_stage2(
+            parsed_doc,
+            miappe_fields,
+            args.model,
+            args.prompt_only,
+            llm_study_path,
+            prompt_path=prompt_path,
+            catalog_mode=catalog_mode,
+        )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)

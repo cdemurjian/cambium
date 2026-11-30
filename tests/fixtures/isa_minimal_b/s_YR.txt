@@ -1,0 +1,3 @@
+Source Name	Characteristics[Material]	Characteristics[Panel]	Characteristics[Scientific_name]	Characteristics[GENEBANK_PARENT_DOI]	Sample Name	Factor Value[Experiment]	Factor Value[Location]	Factor Value[Year]
+panel1_sample1	IPK_001	YR_panel	Triticum aestivum	10.5447/IPK/2022/X	sample1	EXP1	GAT	2020
+panel1_sample2	IPK_002	YR_panel	Triticum aestivum	10.5447/IPK/2022/Y	sample2	EXP1	GAT	2020

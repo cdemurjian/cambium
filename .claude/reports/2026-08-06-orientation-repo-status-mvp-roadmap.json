@@ -1,0 +1,529 @@
+{
+  "report_meta": {
+    "schema_version": "handoff/v1",
+    "tool": "handoff",
+    "date": "2026-08-06",
+    "slug": "orientation-repo-status-mvp-roadmap",
+    "title": "Re-orientation after a two-month gap: verified repo status, corrected handoff errors, MVP/talk roadmap",
+    "gist": "Re-oriented after a 2-month gap: ran a 9-agent verification pass over the whole repo, found and corrected five factual errors in the June handoffs, mapped the MVP/talk deliverables, and wrote four reference docs onto branch docs/reference-260806",
+    "generated_at": "2026-08-06T13:21:30-04:00",
+    "report_path": ".claude/reports/2026-08-06-orientation-repo-status-mvp-roadmap.json",
+    "indexed_in": "CLAUDE.md"
+  },
+  "annotation_file": {
+    "schema_version": "handoff/v1",
+    "session_id": "a0389bdb-beb2-4f18-a406-c841ae2486a6",
+    "annotations": [
+      {
+        "annotation_id": "ANN-1",
+        "annotation_type": "session_narrative",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "Re-orientation session after a two-month gap (last dev 2026-06-03). Verified the live repo state against the four June handoff docs, ran a 9-agent Fable 5 workflow to produce a canonical status document, recovered assessment results from a transcript that was nearly lost to retention pruning, reframed the work around the user's actual goal (MVP + conference talk), and committed four reference documents to a new branch.",
+          "details": "Arc of the session:\n\n1. ORIENTATION. Read the four untracked handoff docs in harness/analysis/ (CLI_RUNNER_STUDIES_HANDOFF_260603, SESSION_HANDOFF_260601, WILEY_UNLOCK_HANDOFF, ingest_acquisition_HANDOFF) and verified their claims against the working tree. Confirmed: main = 6f47d4f in sync with origin; `uv run pytest tests/ -q` = 482 passed / 1 known-unrelated failure; stash@{0} still unpopped; `_field_value` absent from skeleton.py; guerra-2019_260603/_pipeline_status.log shows skeleton rc=1.\n\n2. TRANSCRIPT LOSS. Mid-session, 22 of 25 project transcripts were deleted by Claude Code's default 30-day retention sweep (cleanupPeriodDays unset). One substantive transcript survived (b7c57204, the Jun 1-3 session) because it had been resumed that day. Mined it to recover the 7-study assessment results, which existed nowhere on disk.\n\n3. VERIFICATION WORKFLOW. Ran a user-requested Fable 5 workflow: 7 parallel subsystem surveyors -> 1 adversarial reconciler -> 1 synthesizer. It died mid-synthesis when the parent process exited; resumed from runId wf_35be6b23-a50 with 8 of 9 agents replayed from cache. Output: harness/analysis/REPO_STATUS_260806.md (455 lines, 69-item ledger). The reconciler overturned several survey findings and one claim I had relayed to the user from the handoffs.\n\n4. STRATEGIC REFRAME. User stated the real goal: production-level MVP plus a 20-slide talk/paper. Mapped the deck slide-by-slide against what exists. Found four slides gated on work that does not exist, and one (gold-standard evaluation) that cannot currently be presented honestly.\n\n5. DELIVERABLES. Wrote four reference docs and committed them to branch docs/reference-260806 (commit 5046f2d). Archived two transcripts outside the retention path. Verified superpowers installation provenance and installed a user-supplied handoff skill.",
+          "agent_guidance": "Read harness/analysis/REPO_STATUS_260806.md and MVP_TALK_ROADMAP_260806.md before doing anything else. Do NOT trust the four June handoff docs without checking them against harness/analysis/README.md, which lists each doc's known errors. The immediate next work is Phase 0 in the roadmap (§8): land the stash, add --until, cap the NER term harvest, fix four resume-path bugs. All local, no LLM spend.",
+          "caveats": "Findings in this session came from three sources with different reliability: commands I ran directly (highest), the adversarial reconciler agent which reproduced claims with its own scripts (high, but I did not personally re-run its scripts), and the seven survey agents (mixed - the reconciler overturned several of their findings). Per-annotation verification_status below reflects which applies."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-1.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/REPO_STATUS_260806.md"
+          },
+          {
+            "evidence_id": "EV-1.2",
+            "evidence_type": "commit",
+            "ref": "5046f2d"
+          },
+          {
+            "evidence_id": "EV-1.3",
+            "evidence_type": "command",
+            "ref": "uv run pytest tests/ -q",
+            "excerpt": "1 failed, 482 passed in 18.43s"
+          }
+        ],
+        "verification_status": "partially_verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-2",
+        "annotation_type": "blocker",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "The only copy of the skeleton-hardening fix is git stash@{0}; main's skeleton.py crashes on honest-zero studies without it. This blocks every corpus run.",
+          "details": "skeleton.py on main raises TypeError: expected string or bytes-like object, got 'dict' in relink_observations_from_excerpt, for any study whose biological_materials come from the narrative fallback. Verified directly: `grep -c '_field_value' harness/pipeline/skeleton.py` returns 0; `git stash list` shows the single entry (object 880d471); `git stash show --stat` = skeleton.py +35/-8 plus tests/test_skeleton_hardening.py +141. Production proof: outputs/guerra-2019_260603/_pipeline_status.log reads 'harness | rc=0 | 331.3s / ner | rc=0 | 48.8s / skeleton | rc=1 | 0.5s' and that run dir has no *_skeleton.json - a paid 331s claude -p call was thrown away.\n\nThe crash path (read on main): skeleton.py:469 copies curated.get('materialSourceInstName') into materialSourceId; skeleton.py:1941-1942 does `val = bm.get(field) or \"\"` then _ACCESSION_TOKEN_RE.search(val) - a non-empty dict is truthy so the `or \"\"` does not rescue it.\n\nThe stash does NOT fix the root cause: load_stage2 writes materialSourceInstName unwrapped at skeleton.py:321-327, then the pass-through loop at :344-364 overwrites it wrapped. Field name appears at both :323 and :358.",
+          "agent_guidance": "Recover with `git stash branch skeleton-hardening stash@{0}` - branch, do NOT pop. It is the only copy and one `git stash drop` or reflog expiry from permanent loss. The reconciler verified `git stash show -p stash@{0} | git apply --check --3way` applies cleanly to main. Add the load_stage2 double-write fix on top before merging. Then recover the wasted guerra run with `cli.py -i outputs/guerra-2019_260603 --from skeleton --yolo` (no LLM spend - upstream stages are complete).",
+          "caveats": "Blast radius is 2 of 7 studies, not the 6 of 7 the handoff claims - see the separate warning annotation."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-2.1",
+            "evidence_type": "command",
+            "ref": "git stash list",
+            "excerpt": "stash@{0}: On m3-paid-rounds: assessment skeleton-hardening (OU-casing + materialSourceId)"
+          },
+          {
+            "evidence_id": "EV-2.2",
+            "evidence_type": "file",
+            "ref": "harness/pipeline/skeleton.py:469,1941-1942,321-327,344-364"
+          },
+          {
+            "evidence_id": "EV-2.3",
+            "evidence_type": "file",
+            "ref": "outputs/guerra-2019_260603/_pipeline_status.log"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": [
+          {
+            "claim_id": "CLM-2.1",
+            "subject": "git stash@{0}",
+            "predicate": "is the only copy of",
+            "object": "the skeleton-hardening fix (OU casing + materialSourceId unwrap)",
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "annotation_id": "ANN-3",
+        "annotation_type": "blocker",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "No --until flag exists, so a non-TTY caller cannot stop at a checkpoint - this blocks the phased shell runner the user asked for in June.",
+          "details": "`grep -n 'until' harness/pipeline/cli.py harness/pipeline/runner.py` returns no match. cli.py gates two confirmation checkpoints (C1 before study, C2 before harness). For an interactive TTY these stop cleanly, but a non-TTY caller's only lever is --yolo, which skips BOTH. --only is not a substitute: cli.py:154-158 forces run_dir == input_path for --only/--from, so --only ingest would receive the run directory, and ingest accepts any .txt in a directory (ingest.py:1160-1167 + config.py:73) - a real run dir contains three, so --from ingest --force would parse the NER dump as the paper.",
+          "agent_guidance": "Four edits, TDD'd in runner.py: (1) add `until: Optional[str] = None` to Opts at runner.py:9-18; (2) in build_stage_plan, slice the chain AFTER the --from slice at :65-68 so the index is relative to the already-sliced chain, validate against `chain` not `_BASE_CHAIN`, and raise explicitly when --until precedes --from (the slice would otherwise silently yield an empty plan); (3) add the argparse flag at cli.py:59 and widen the guard at :65-66; (4) pass it through in opts_from_args at cli.py:72-74. Note opts.only short-circuits at runner.py:53 before any of this.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-3.1",
+            "evidence_type": "command",
+            "ref": "grep -n 'until' harness/pipeline/cli.py harness/pipeline/runner.py",
+            "excerpt": "(no matches)"
+          },
+          {
+            "evidence_id": "EV-3.2",
+            "evidence_type": "file",
+            "ref": "harness/pipeline/runner.py:9-18,53,65-68"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-4",
+        "annotation_type": "warning",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "All four June handoff docs contain verified factual errors. Five specific corrections found this session; one of them I had already relayed to the user before it was caught.",
+          "details": "1. CRASH SCOPE. CLI_RUNNER_STUDIES_HANDOFF_260603.md:15 says the skeleton crash hits 6 of 7 assessment studies. It hits 2 of 7 - guerra-2019 and nagle-2023-regeneration only. build_biological_materials_from_file_enrichment runs first (skeleton.py:2811); the dict-producing narrative fallback (:2813) is reached only when it yields zero BMs. evans and geraldes resolve materialSourceId to NoneType; le_floch, mckown, suarez to str. geraldes-2013, named explicitly as a crasher, provably cannot crash. I relayed the 6-of-7 figure to the user before the reconciler caught it.\n\n2. OBSUNITS. SESSION_HANDOFF_260601.md calls '--task obsunits silently fails at runtime' THE ONE OPEN PROBLEM. It was never a bug - it is llm.py:1434-1437's deliberate skip-if-output-exists, hidden by a grep filter in scripts/test_pipeline_changes.sh:72-73. `git log -3 -- harness/pipeline/llm.py` shows the newest commit is 09ac989 (2026-06-01), predating the handoff, so no fix was ever applied. The live consequence nobody flagged: cli.py --force and --only obsunits silently no-op, because llm.py skips independently of cli.py's force flag (same asymmetry at llm.py:1473-1476 for file-evidence).\n\n3. JORDAN-2017. CLI_RUNNER_STUDIES_HANDOFF_260603.md:127 picks it as the discovery e2e 'because non-Wiley'. It IS Wiley - Molecular Ecology 10.1111/mec.14341, unpaywall is_oa=False, 3 pulled / 3 manual-pull / 6 blocked. Use tuskan-2018 or wieghill-2018 instead.\n\n4. NER EXCLUSIONS. The handoff names only knoch-2024 and le_floch_2026 as pathological. Five more runs exceed 50MB vector files (heuermann_2024_codex 458MB, mckown-2018_codex 313MB, evans-2014_codex 145MB, mckown-2017_cc 101MB, geraldes-2014_cc 71MB). le_floch's FINAL ner_vectors.json is timestamped 10:05, hours BEFORE its own inputs (entities 12:58, ner_text 15:20) - a stale artifact, so its status is unknown, not clean.\n\n5. COUNTS. '34 input PDFs' is 35 PDFs / 32 unique papers (three duplicate DOI pairs). '29 runner tests' is 27.\n\nAlso: commit 099fd7d ('fix(cli): slugify merge stem') fixed only half the bug - it changed one line in the fresh-run branch (cli.py:164); the --only/--from branch at cli.py:158 still reads run_dir.name.replace('_cc','') with no slugify and no date-strip.",
+          "agent_guidance": "Read harness/analysis/README.md first - it indexes every doc in that directory with its known errors. REPO_STATUS_260806.md §8 has the full stale-doc table including five lines of CLAUDE.md that are also wrong.",
+          "caveats": "These corrections came from the reconciler agent, which reproduced each one with its own scripts (e.g. scratchpad/rec3.py driving skeleton.load_stage2 over each outputs/FINAL/*_cc). I verified the stash/grep/pytest facts myself but did not personally re-run the per-study crash reproduction."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-4.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/REPO_STATUS_260806.md#8"
+          },
+          {
+            "evidence_id": "EV-4.2",
+            "evidence_type": "file",
+            "ref": "harness/pipeline/llm.py:1434-1437,1473-1476"
+          },
+          {
+            "evidence_id": "EV-4.3",
+            "evidence_type": "command",
+            "ref": "git show 099fd7d -- harness/pipeline/cli.py"
+          }
+        ],
+        "verification_status": "partially_verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-5",
+        "annotation_type": "risk",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "22 of 25 project transcripts were deleted mid-session by the default 30-day retention sweep. Data was recovered from the one survivor and archived, but cleanupPeriodDays is still unset.",
+          "details": "At session start, ~/.claude/projects/-home-cdemu-code-ai-metadata-extraction/ held 25 .jsonl transcripts (~80MB, back to mid-May) and 17 session subdirectories. Roughly 30 minutes later it held 3 .jsonl files and 2 subdirectories. Cause: Claude Code's cleanupPeriodDays default of 30 days; last activity was 2026-06-03, i.e. 64 days prior. Checked ~/.local/share/Trash and ~/backups - nothing recoverable (backups holds only openclaw tarballs from Feb/Mar).\n\nThe surviving substantive transcript (b7c57204, 3.97MB, 477 assistant turns, Jun 1 -> Jun 3) survived only because it had been resumed that morning, refreshing its mtime. It contained the entire 7-study assessment comparison - verdicts, per-study before/after tables, and six follow-ups - which existed nowhere on disk. That content is now written to harness/analysis/ASSESSMENT_RESULTS_260601.md.\n\nMitigation applied: copied both surviving transcripts to /home/cdemu/backups/claude-transcripts/ (260806-this-session.jsonl, 260601-260603-runner-rebuild.jsonl), which is outside ~/.claude entirely so no sweep reaches it.",
+          "agent_guidance": "The root cause is UNFIXED. Setting cleanupPeriodDays (e.g. 365) in ~/.claude/settings.json was offered twice and the user has not yet said yes - do not set it without asking. Until then, any transcript not touched for 30 days will be deleted.",
+          "caveats": "The archive is a point-in-time copy, not a sync. Future sessions are not covered by it."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-5.1",
+            "evidence_type": "file",
+            "ref": "/home/cdemu/backups/claude-transcripts/"
+          },
+          {
+            "evidence_id": "EV-5.2",
+            "evidence_type": "file",
+            "ref": "harness/analysis/ASSESSMENT_RESULTS_260601.md"
+          },
+          {
+            "evidence_id": "EV-5.3",
+            "evidence_type": "command",
+            "ref": "ls ~/.claude/projects/-home-cdemu-code-ai-metadata-extraction/*.jsonl | wc -l",
+            "excerpt": "3 (was 25 at session start)"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": [
+          {
+            "claim_id": "CLM-5.1",
+            "subject": "cleanupPeriodDays",
+            "predicate": "is still unset in",
+            "object": "~/.claude/settings.json",
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "annotation_id": "ANN-6",
+        "annotation_type": "risk",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "Slide 18 of the planned talk (gold-standard precision/recall) cannot be presented honestly today - two evaluator/gold defects floor specific sections at 0.000 regardless of extraction quality, and no gold file has curator sign-off.",
+          "details": "The plan is to present precision/recall against manually curated MIAPPE studies, to an audience that knows MIAPPE. Three problems:\n\n1. observation_units can NEVER score. harness/analysis/evaluate.py:43-50 sets CONTENT_KEYS['observation_units'] = ('observationUnitName','observationUnitType'). Those keys exist in no gold row - heuermann_2024 rows carry ['factorValues','observationUnitId'], knoch_2024 and hobby_2025 carry ['observationUnitId'] only. With ROW_ALIGN_THRESHOLD = 0.5 (evaluate.py:53) no row can ever align. The 0.000 is an evaluator bug, not a result.\n\n2. The gold observed_variables are ISA-Tab PROTOCOL PARAMETERS, not traits, and are identical across four unrelated studies - heuermann_2024, knoch_2024, hobby_2025 and shi_2025 all yield nOV=5 with ['Imaging time','Camera configuration','Camera sensor','Camera view'], all annotator='isa_tab_derived'. 0.000 by construction; a gold-derivation defect, not an extraction defect.\n\n3. All 7 gold files are annotator='isa_tab_derived' - machine-generated, zero curator sign-off. The gold corpus and evaluation/ are also gitignored (.gitignore:22,43), so the only quality metric is unversioned local data.\n\nSeparately: the stored memory note claiming evaluate.py scores 'uniform 0.00' is STALE - F11 fixed the global breakage and non-zero scores reproduce (persons f1=0.516, investigation f1=0.250, study_metadata f1=0.186). That memory has been rewritten this session rather than deleted.",
+          "agent_guidance": "Two honest paths, and the user has not picked one. (A) Fix it: correct CONTENT_KEYS for observation_units, re-derive gold observed_variables from the right ISA-Tab column family, and get a curator to sign off on even 2-3 studies. (B) Reframe the slide as 'agreement analysis against auto-derived reference data' with the limitations stated on the slide. Do NOT generate and present raw numbers from evaluate.py as 'pipeline vs ground truth' without doing one of these.",
+          "caveats": "must_verify_before_use is set because the specific f1 figures quoted were reproduced by a survey agent, not re-run by me this session."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-6.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/evaluate.py:43-53"
+          },
+          {
+            "evidence_id": "EV-6.2",
+            "evidence_type": "file",
+            "ref": "harness/analysis/MVP_TALK_ROADMAP_260806.md#5"
+          },
+          {
+            "evidence_id": "EV-6.3",
+            "evidence_type": "file",
+            "ref": ".gitignore:22,43"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": true,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-7",
+        "annotation_type": "warning",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "The pipeline has no export path. It terminates at *_skeleton.json; nothing converts that into anything a consumer (TPPS, ISA-Tab, nf-core) can use.",
+          "details": "Checked specifically. TPPS spreadsheet export was specced as TASK_12 (status: pending, never built); ISA-Tab/ISA-JSON export as TASK_14 (status: pending, never built). Both specs live in an abandoned worktree (.claude/worktrees/agent-a58836ef/PLANS/tasks/) and reference the code/ tree retired 2026-05-25.\n\nIn the live codebase, grep for TPPS finds only a prompt label (llm.py:437,466) and a code comment (skeleton.py:111). ISA-Tab appears only on the INPUT side, where harness/analysis/build_gold_from_isatab.py reads ISA-Tab to construct gold standards. There is no writer - grep for 'i_investigation|s_study|a_assay|to_excel|xlsxwriter' over harness/pipeline/ and scripts/ returns nothing relevant.\n\nWhat exists is scripts/export_skeleton_summary_xlsx.py, a STATISTICS report (percent-of-fields-populated), hardcoded to April-era run dirs outputs/260426 and outputs/260427-gold - it reports on a pipeline two generations old.\n\nThis matters because the talk's strongest slide (20, meta-analysis demo: PDFs -> samplesheet -> nf-core) and slide 19 (curator handoff artifact) both need an exporter that does not exist.",
+          "agent_guidance": "Build the samplesheet exporter and the curator handoff artifact in Phase 2 of the roadmap. Both are pure post-processing over *_skeleton.json, so they do NOT need to precede the corpus run and nothing gets reprocessed. The SRA runinfo threading already in artifact.py (fetch_sra_runinfo, run<->BioProject<->BioSample) is most of the accession plumbing a samplesheet needs.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-7.1",
+            "evidence_type": "command",
+            "ref": "grep -rn 'i_investigation|s_study|a_assay|to_excel|xlsxwriter' --include='*.py' harness/pipeline/ scripts/",
+            "excerpt": "(no export writer found)"
+          },
+          {
+            "evidence_id": "EV-7.2",
+            "evidence_type": "file",
+            "ref": ".claude/worktrees/agent-a58836ef/PLANS/tasks/TASK_12_tpps_spreadsheet_export.md"
+          },
+          {
+            "evidence_id": "EV-7.3",
+            "evidence_type": "file",
+            "ref": "scripts/export_skeleton_summary_xlsx.py:11-13"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-8",
+        "annotation_type": "decision",
+        "interpretation_source": "user_stated",
+        "created_by": {
+          "actor_type": "user"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "User approved the four-phase MVP/talk plan ('looks good to me') but explicitly deferred execution to write reference documents first.",
+          "details": "Verbatim: 'looks good to me -> before we continue with any of this: can you turn a lot of this conversation into reference documents?'\n\nThe approved plan (harness/analysis/MVP_TALK_ROADMAP_260806.md §8):\n- Phase 0 (local, zero spend, ~1 day): land the stash + fix the load_stage2 root cause; add --until; cap the NER term harvest and hoist term_docs out of the per-chunk call; fix four resume-path bugs; fix the truncation caps.\n- Phase 1: run the 24 staged studies via claude -p.\n- Phase 2: build the samplesheet exporter (slide 20) and curator handoff artifact (slide 19).\n- Phase 3: the gold-standard evaluation path.\n\nNo phase has been started. Phase 0 is the prerequisite for everything else.",
+          "agent_guidance": "Confirm with the user before starting Phase 0 - they approved the plan in principle but the last instruction was to document first, which is now done. Phase 0 items are all local and free, so the cost of asking is low and the cost of an unrequested paid run is not.",
+          "caveats": "'Approved' means the user assented to the plan as described. Nothing has been executed or verified in practice."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-8.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/MVP_TALK_ROADMAP_260806.md#8"
+          }
+        ],
+        "verification_status": "unverified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-9",
+        "annotation_type": "decision",
+        "interpretation_source": "agent_suggested",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "Recommended Sonnet 5 for the corpus batch with a 3-study Opus 5 spot-check; the harness currently defaults to the stale claude-sonnet-4-6.",
+          "details": "harness/pipeline/config.py:46 sets 'default_model': 'claude-sonnet-4-6'. Current lineup: Opus 5 (claude-opus-5) $5/$25 per MTok; Sonnet 5 (claude-sonnet-5) $2/$10 introductory through 2026-08-31 then $3/$15; Haiku 4.5 (claude-haiku-4-5) $1/$5. All 1M context except Haiku at 200K.\n\nRationale: Sonnet 5 is the direct successor to what the harness already used and is near-Opus on agentic work; the introductory pricing window closes 2026-08-31, which coincides with the run. The Opus 5 spot-check on 3 studies doubles as a model-comparison data point for talk slide 17.\n\nSizing reference: the guerra-2019 file-enrichment call took 331.3s (outputs/guerra-2019_260603/_pipeline_status.log).",
+          "agent_guidance": "Update config.py:46 before the batch. The user has not explicitly confirmed the model choice - it was part of the plan they approved in general terms. Confirm before spending.",
+          "caveats": "Pricing figures are from the claude-api skill's cached table (2026-06-24) and were not re-verified against a live pricing endpoint this session. The introductory Sonnet 5 rate has a hard expiry that should be re-checked before relying on it."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-9.1",
+            "evidence_type": "file",
+            "ref": "harness/pipeline/config.py:46"
+          },
+          {
+            "evidence_id": "EV-9.2",
+            "evidence_type": "file",
+            "ref": "outputs/guerra-2019_260603/_pipeline_status.log",
+            "excerpt": "harness | rc=0 | 331.3s"
+          }
+        ],
+        "verification_status": "unverified",
+        "must_verify_before_use": true,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-10",
+        "annotation_type": "open_question",
+        "interpretation_source": "agent_suggested",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "The tool has no name. Slide 11 of the deck is literally '{final name of the tool}' and the name blocks every diagram and reference in the talk.",
+          "details": "The user's slide outline has slide 11 titled '{final name of the tool}' - the slide that introduces the pipeline at a high level. Every subsequent architecture slide (12-16) refers back to it, as do slides 19 and 20. The repo has no product name either; it is referred to internally as 'the pipeline' or by the repo name ai-metadata-extraction.",
+          "agent_guidance": "Raise this early - it is cheap to decide and expensive to defer, because it propagates through every diagram. This is a user decision, not one to make for them.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-10.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/MVP_TALK_ROADMAP_260806.md#9"
+          }
+        ],
+        "verification_status": "unverified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-11",
+        "annotation_type": "open_question",
+        "interpretation_source": "agent_suggested",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "Three unresolved scoping decisions: which gold-standard path to take, whether to run all 24 studies or a curated subset, and who actually consumes the output.",
+          "details": "1. GOLD STANDARD: fix the evaluator and get curator sign-off, or reframe slide 18 as agreement analysis? (See the slide-18 risk annotation.)\n\n2. CORPUS SCOPE: all 24 staged studies, or a curated ~10 done well? 32 mediocre extractions may be worth less than 10 verified ones, and 11 studies pull zero files and would need manual staging regardless.\n\n3. CONSUMER FORMAT: TPPS submission spreadsheet, ISA-Tab, or the nf-core samplesheet only? This determines what Phase 2 actually builds. TreeGenes/TPPS is the stated downstream consumer but nothing in the pipeline targets its format today.\n\nAlso unresolved from this session: whether to commit the four untracked handoff docs (note SESSION_HANDOFF_260601.md §6 records a prior user instruction NOT to commit ingest_acquisition_HANDOFF.md), and whether to set cleanupPeriodDays.",
+          "agent_guidance": "Question 3 has the most leverage - it determines whether Phase 2 builds one exporter or three. Ask it before starting Phase 2, not during.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-11.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/MVP_TALK_ROADMAP_260806.md#9"
+          },
+          {
+            "evidence_id": "EV-11.2",
+            "evidence_type": "file",
+            "ref": "harness/analysis/SESSION_HANDOFF_260601.md#6"
+          }
+        ],
+        "verification_status": "unverified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-12",
+        "annotation_type": "implementation_note",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "Four reference documents written and committed to branch docs/reference-260806 (commit 5046f2d). Not pushed; main untouched at 6f47d4f.",
+          "details": "harness/analysis/README.md - index of the directory with per-doc currency and the known errors in each handoff. Written because the directory now holds ~14 markdown files, several of which contradict each other.\n\nharness/analysis/REPO_STATUS_260806.md - canonical current state, produced by the 9-agent workflow. Architecture as it actually exists, ranked blockers with exact unblock commands, a 69-item severity-ranked ledger, corpus/data state, and a stale-doc table (§8).\n\nharness/analysis/MVP_TALK_ROADMAP_260806.md - slide-by-slide gap analysis for the 20-slide deck, the four gated slides, the phased plan, the 24 runnable studies with sizes, batch model choice, and factual corrections needed for the deck.\n\nharness/analysis/ASSESSMENT_RESULTS_260601.md - the 7-study comparison results recovered from the surviving transcript, with a provenance note explaining why they were nearly lost.\n\nAlso this session: two transcripts archived to /home/cdemu/backups/claude-transcripts/; the stale memory note pipeline-audit-260531-verdicts rewritten (not deleted) with a STALE banner; a new memory repo-status-260806 added pointing future sessions at REPO_STATUS_260806.md first.",
+          "agent_guidance": "The branch is local only - not pushed. Decide whether to merge to main or keep as a reference branch. The four handoff docs are still untracked, so a fresh clone would get an index (README.md) pointing at files that are not there.",
+          "caveats": "Two corrections needed for the deck are recorded in the roadmap but not yet applied to any slide: the ontology term count is 30,183 (not 39k), and the crop-trait source is to.obo = Trait Ontology (TO), likely not Crop Ontology (CO) as the outline says."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-12.1",
+            "evidence_type": "commit",
+            "ref": "5046f2d"
+          },
+          {
+            "evidence_id": "EV-12.2",
+            "evidence_type": "command",
+            "ref": "git log --oneline -1",
+            "excerpt": "5046f2d docs(analysis): reference set for current state, MVP/talk roadmap, and recovered assessment results"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-13",
+        "annotation_type": "implementation_note",
+        "interpretation_source": "tool_derived",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "Verified superpowers is installed and IS obra/superpowers (v6.2.0 via the official marketplace); installed and smoke-tested the user-supplied handoff skill.",
+          "details": "SUPERPOWERS: the user asked to ensure https://github.com/obra/superpowers was installed. It already is - plugin.json at ~/.claude/plugins/cache/claude-plugins-official/superpowers/6.2.0/.claude-plugin/plugin.json shows author Jesse Vincent and both homepage and repository = https://github.com/obra/superpowers. Same project, distributed through anthropics/claude-plugins-official rather than a direct git clone. Installed 2026-05-13, last updated 2026-08-06, 14 skills. Recommended against adding a second direct marketplace, which would collide on the superpowers: namespace.\n\nHANDOFF SKILL: installed from a user-supplied zip to ~/.claude/skills/handoff/ (SKILL.md, references/annotation-form.md, examples/example-form.json, scripts/handoff_report.py). Reviewed the 515-line script before installing since it writes files and edits CLAUDE.md: no network calls, no subprocess, no eval/exec; stdlib plus pydantic only; writes only to <root>/.claude/reports/, the target CLAUDE.md, tempfiles, and a lockfile in /tmp. Safety guards confirmed present - refuses $HOME as auto-detected root (main:451-453) and refuses to auto-index into global ~/.claude/CLAUDE.md (main:467-470). Smoke-tested in an isolated scratch root with the bundled example form: exit 0, report written, CLAUDE.md section created, index line printed.",
+          "agent_guidance": "Two behaviors to know: the script edits the PROJECT CLAUDE.md (tracked here, so /handoff produces a git diff), and it deletes the input form on success unless --keep-form is passed.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-13.1",
+            "evidence_type": "file",
+            "ref": "~/.claude/plugins/cache/claude-plugins-official/superpowers/6.2.0/.claude-plugin/plugin.json",
+            "excerpt": "\"repository\": \"https://github.com/obra/superpowers\""
+          },
+          {
+            "evidence_id": "EV-13.2",
+            "evidence_type": "file",
+            "ref": "~/.claude/skills/handoff/scripts/handoff_report.py:451-453,467-470"
+          },
+          {
+            "evidence_id": "EV-13.3",
+            "evidence_type": "command",
+            "ref": "uv run handoff_report.py --form form.json --root <scratch> --keep-form",
+            "excerpt": "OK: wrote .../2026-08-06-auth-token-refresh-fix.json (4 annotation(s))"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-14",
+        "annotation_type": "user_preference",
+        "interpretation_source": "user_stated",
+        "created_by": {
+          "actor_type": "user"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "User wants durable reference documents and branch-based save points, and wants conversation state preserved rather than living only in transcripts.",
+          "details": "Expressed twice this session. First: 'can you turn a lot of this conversation into reference documents? can you also branch this / fork this so that we keep a version of this chat right here?' Then immediately after: installing a /handoff skill whose entire purpose is durable structured session reports.\n\nThe pattern across this project is consistent - the four June handoff docs were written for the same reason, and the user's June 3 request was 'summarize the current status ... into a markdown ... so i can tackle this in a new chat'. They work across sessions and expect state to survive between them.\n\nThis session demonstrated why that instinct is right: 22 transcripts were lost to retention pruning, and the only reason the 7-study assessment results survived is that one transcript happened to have been resumed.",
+          "agent_guidance": "Default to writing findings to disk rather than leaving them in conversation. Prefer harness/analysis/ with a date-stamped filename, and add a pointer to the directory README. Use /handoff for session-level reports now that it is installed.",
+          "caveats": null
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-14.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/README.md"
+          }
+        ],
+        "verification_status": "verified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      },
+      {
+        "annotation_id": "ANN-15",
+        "annotation_type": "handoff_note",
+        "interpretation_source": "mixed",
+        "created_by": {
+          "actor_type": "agent"
+        },
+        "created_at": "2026-08-06T13:21:30-04:00",
+        "blocks": {
+          "summary": "Resume here: confirm with the user, then execute Phase 0 (all local, zero LLM spend). Nothing has been started.",
+          "details": "State at handoff: on branch docs/reference-260806 (commit 5046f2d, local only). main = 6f47d4f, in sync with origin, untouched. Working tree otherwise clean except four untracked handoff docs. Test baseline: `uv run pytest tests/ -q` = 482 passed / 1 known-unrelated failure (tests/test_build_gold_from_isatab.py - a stale test asserting a contract abandoned in 71d5d38, not a product defect).\n\nPhase 0, in order:\n1. `git stash branch skeleton-hardening stash@{0}` - branch, do not pop. Add the load_stage2 double-write fix (skeleton.py:321-327 vs :344-364). Run tests. Merge to main.\n2. Recover the wasted guerra run: `uv run python harness/pipeline/cli.py -i outputs/guerra-2019_260603 --from skeleton --yolo` - free, upstream stages complete.\n3. Add --until (4 edits + tests, locations in the blocker annotation).\n4. Cap the NER term harvest at ner.py:1202-1204 and hoist term_docs out of the per-chunk call at ner.py:1590-1610. Baselines to beat: knoch 51,272 terms, guerra-260603 447, mckown-2013 368.\n5. Fix four resume-path bugs in one pass: cli.py:158 stem slugify/date-strip, --only harness silently defaulting to paid claude -p (cli.py:94-96), --from ingest re-ingesting the run's own ner_text.txt, file_merge.py:40 category derivation.\n6. Fix the round-number truncation caps (le_floch 9999, mckown 10000) that the skeleton passes through as if real - this undercuts the talk's anti-hallucination claim.\n\nThen stop and confirm before Phase 1, which costs money.",
+          "agent_guidance": "Use `uv run pytest tests/ -q` (NOT bare `uv run pytest`, which collects harness/archive/old/ and inflates the count to 508). Do not run the pipeline or any paid stage without explicit user go-ahead.",
+          "caveats": "Phase 0 item 6 (truncation caps) has no diagnosis yet - the cap's origin in the file-enrichment stage was identified but the fix was not designed."
+        },
+        "evidence_refs": [
+          {
+            "evidence_id": "EV-15.1",
+            "evidence_type": "file",
+            "ref": "harness/analysis/MVP_TALK_ROADMAP_260806.md#8"
+          },
+          {
+            "evidence_id": "EV-15.2",
+            "evidence_type": "command",
+            "ref": "git status --short"
+          }
+        ],
+        "verification_status": "unverified",
+        "must_verify_before_use": false,
+        "supersedes_annotation_ids": [],
+        "claims": []
+      }
+    ]
+  }
+}

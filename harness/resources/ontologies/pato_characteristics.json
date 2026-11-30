@@ -1,0 +1,21 @@
+{
+  "area": "PATO:0001323",
+  "size": "PATO:0000117",
+  "height": "PATO:0000119",
+  "count": "PATO:0000070",
+  "date": "PATO:0000165",
+  "concentration": "PATO:0000033",
+  "mass": "PATO:0000125",
+  "length": "PATO:0000122",
+  "width": "PATO:0000921",
+  "diameter": "PATO:0001334",
+  "rate": "PATO:0000161",
+  "ratio": "PATO:0000086",
+  "thickness": "PATO:0000915",
+  "density": "PATO:0001019",
+  "volume": "PATO:0000918",
+  "temperature": "PATO:0000146",
+  "color": "PATO:0000014",
+  "shape": "PATO:0000052",
+  "growth rate": "PATO:0000661"
+}

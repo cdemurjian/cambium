@@ -1,0 +1,2805 @@
+Label,ID,PreferredLabel,Scope
+quality,PATO:0000001,quality,preferred
+mobility,PATO:0000004,mobility,preferred
+speed,PATO:0000008,speed,preferred
+velocity,PATO:0000008,speed,related
+age,PATO:0000011,age,preferred
+color,PATO:0000014,color,preferred
+relative color,PATO:0000014,color,exact
+colour,PATO:0000014,color,exact
+color hue,PATO:0000015,color hue,preferred
+color brightness,PATO:0000016,color brightness,preferred
+color intensity,PATO:0000016,color brightness,exact
+color value,PATO:0000016,color brightness,exact
+color lightness,PATO:0000016,color brightness,exact
+color saturation,PATO:0000017,color saturation,preferred
+fluorescence,PATO:0000018,fluorescence,preferred
+color pattern,PATO:0000019,color pattern,preferred
+compatibility,PATO:0000021,compatibility,preferred
+composition,PATO:0000025,composition,preferred
+compositionality,PATO:0000025,composition,exact
+composed of,PATO:0000025,composition,exact
+"structure, composition",PATO:0000025,composition,exact
+content,PATO:0000025,composition,exact
+concentration of,PATO:0000033,concentration of,preferred
+concentration,PATO:0000033,concentration of,exact
+consistency,PATO:0000037,consistency,preferred
+firmness,PATO:0000037,consistency,related
+direction,PATO:0000039,direction,preferred
+distance,PATO:0000040,distance,preferred
+flavor,PATO:0000043,flavor,preferred
+frequency,PATO:0000044,frequency,preferred
+biological sex,PATO:0000047,biological sex,preferred
+hardness,PATO:0000048,hardness,preferred
+impenetrability,PATO:0000048,hardness,related
+toughness,PATO:0000048,hardness,related
+intensity,PATO:0000049,intensity,preferred
+life span,PATO:0000050,life span,preferred
+morphology,PATO:0000051,morphology,preferred
+shape,PATO:0000052,shape,preferred
+relational shape quality,PATO:0000052,shape,exact
+trophic quality,PATO:0000056,trophic quality,preferred
+nutritional quality,PATO:0000056,trophic quality,related
+occurrence,PATO:0000057,occurrence,preferred
+incidence,PATO:0000057,occurrence,exact
+temporal,PATO:0000057,occurrence,broad
+odor,PATO:0000058,odor,preferred
+spatial pattern,PATO:0000060,spatial pattern,preferred
+pattern,PATO:0000060,spatial pattern,related
+distribution,PATO:0000060,spatial pattern,exact
+sleep pattern,PATO:0000062,sleep pattern,preferred
+pilosity,PATO:0000066,pilosity,preferred
+qualitative,PATO:0000068,qualitative,preferred
+deviation (from_normal),PATO:0000069,deviation (from_normal),preferred
+amount,PATO:0000070,amount,preferred
+presence or absence in organism,PATO:0000070,amount,exact
+count in organism,PATO:0000070,amount,related
+quantitative,PATO:0000070,amount,exact
+number,PATO:0000070,amount,related
+presence,PATO:0000070,amount,related
+response to,PATO:0000077,response to,preferred
+reactivity,PATO:0000077,response to,related
+response,PATO:0000077,response to,related
+responsivity,PATO:0000077,response to,related
+rhythm quality,PATO:0000078,rhythm quality,preferred
+amplitude,PATO:0000080,amplitude,preferred
+persistence,PATO:0000082,persistence,preferred
+phase,PATO:0000083,phase,preferred
+sensitivity toward,PATO:0000085,sensitivity toward,preferred
+sensitivity,PATO:0000085,sensitivity toward,exact
+size,PATO:0000117,size,preferred
+height,PATO:0000119,height,preferred
+length,PATO:0000122,length,preferred
+mass,PATO:0000125,mass,preferred
+weight,PATO:0000128,weight,preferred
+orientation,PATO:0000133,orientation,preferred
+angle,PATO:0000133,orientation,related
+amount of rotation,PATO:0000133,orientation,related
+angular placement,PATO:0000133,orientation,exact
+plane angle,PATO:0000133,orientation,related
+angular magnitude,PATO:0000133,orientation,related
+closure,PATO:0000136,closure,preferred
+position,PATO:0000140,position,preferred
+placement,PATO:0000140,position,exact
+location,PATO:0000140,position,exact
+relational spatial quality,PATO:0000140,position,exact
+structure,PATO:0000141,structure,preferred
+relational structural quality,PATO:0000141,structure,exact
+conformation,PATO:0000141,structure,broad
+temperature,PATO:0000146,temperature,preferred
+texture,PATO:0000150,texture,preferred
+threshold,PATO:0000152,threshold,preferred
+rate,PATO:0000161,rate,preferred
+time,PATO:0000165,time,preferred
+viability,PATO:0000169,viability,preferred
+balance,PATO:0000185,balance,preferred
+behavioral quality,PATO:0000186,behavioral quality,preferred
+behavioural quality,PATO:0000186,behavioral quality,exact
+coordination,PATO:0000188,coordination,preferred
+discrimination,PATO:0000189,discrimination,preferred
+maturity,PATO:0000261,maturity,preferred
+fecundity,PATO:0000273,fecundity,preferred
+fertility,PATO:0000274,fertility,preferred
+brood size,PATO:0000276,brood size,preferred
+litter size,PATO:0000276,brood size,related
+female fertility,PATO:0000277,female fertility,preferred
+male fertility,PATO:0000279,male fertility,preferred
+arrested,PATO:0000297,arrested,preferred
+abolished,PATO:0000297,arrested,exact
+incomplete,PATO:0000297,arrested,related
+mobile,PATO:0000299,mobile,preferred
+immobile,PATO:0000300,immobile,preferred
+fixed,PATO:0000300,immobile,related
+increased speed,PATO:0000303,increased speed,preferred
+high speed,PATO:0000303,increased speed,exact
+fast speed,PATO:0000303,increased speed,related
+decreased speed,PATO:0000304,decreased speed,preferred
+slow speed,PATO:0000304,decreased speed,exact
+slow,PATO:0000304,decreased speed,exact
+old,PATO:0000308,old,preferred
+young,PATO:0000309,young,preferred
+black,PATO:0000317,black,preferred
+blue,PATO:0000318,blue,preferred
+cyan,PATO:0000319,cyan,preferred
+green,PATO:0000320,green,preferred
+magenta,PATO:0000321,magenta,preferred
+red,PATO:0000322,red,preferred
+white,PATO:0000323,white,preferred
+whitish,PATO:0000323,white,related
+yellow,PATO:0000324,yellow,preferred
+low brightness,PATO:0000327,low brightness,preferred
+dark,PATO:0000327,low brightness,exact
+low saturation,PATO:0000328,low saturation,preferred
+pale,PATO:0000328,low saturation,exact
+dull,PATO:0000328,low saturation,related
+blotchy,PATO:0000329,blotchy,preferred
+blotched,PATO:0000329,blotchy,exact
+irregular spatial pattern,PATO:0000330,irregular spatial pattern,preferred
+discolored,PATO:0000331,discolored,preferred
+spotted,PATO:0000333,spotted,preferred
+colored,PATO:0000336,colored,preferred
+pigmented,PATO:0000336,colored,related
+colorless,PATO:0000337,colorless,preferred
+unpigmented,PATO:0000337,colorless,related
+compatible,PATO:0000344,compatible,preferred
+incompatible,PATO:0000345,incompatible,preferred
+down,PATO:0000365,down,preferred
+left,PATO:0000366,left,preferred
+right,PATO:0000367,right,preferred
+up,PATO:0000370,up,preferred
+increased distance,PATO:0000374,increased distance,preferred
+long distance,PATO:0000374,increased distance,related
+decreased distance,PATO:0000375,decreased distance,preferred
+short distance,PATO:0000375,decreased distance,related
+increased frequency,PATO:0000380,increased frequency,preferred
+high frequency,PATO:0000380,increased frequency,exact
+frequent,PATO:0000380,increased frequency,related
+decreased frequency,PATO:0000381,decreased frequency,preferred
+infrequent,PATO:0000381,decreased frequency,related
+low frequency,PATO:0000381,decreased frequency,exact
+female,PATO:0000383,female,preferred
+male,PATO:0000384,male,preferred
+hard,PATO:0000386,hard,preferred
+tough,PATO:0000386,hard,related
+firm,PATO:0000386,hard,related
+impenetrable,PATO:0000386,hard,related
+soft,PATO:0000387,soft,preferred
+acute,PATO:0000389,acute,preferred
+mild intensity,PATO:0000394,mild intensity,preferred
+moderate intensity,PATO:0000395,moderate intensity,preferred
+severe intensity,PATO:0000396,severe intensity,preferred
+branched,PATO:0000402,branched,preferred
+ramiform,PATO:0000402,branched,exact
+ramified,PATO:0000402,branched,exact
+cleft,PATO:0000403,cleft,preferred
+coiled,PATO:0000404,coiled,preferred
+spiral,PATO:0000404,coiled,exact
+helicoid,PATO:0000404,coiled,related
+helical,PATO:0000404,coiled,related
+helix-shaped,PATO:0000404,coiled,related
+helicoidal,PATO:0000404,coiled,related
+curled,PATO:0000405,curled,preferred
+curved,PATO:0000406,curved,preferred
+curled,PATO:0000406,curved,related
+bowing,PATO:0000406,curved,narrow
+flat,PATO:0000407,flat,preferred
+plate-like,PATO:0000407,flat,related
+oblate,PATO:0000409,oblate,preferred
+oblate spheroid,PATO:0000409,oblate,exact
+pinnate,PATO:0000410,pinnate,preferred
+feather-like,PATO:0000410,pinnate,related
+of a leaf shape,PATO:0000410,pinnate,related
+circular,PATO:0000411,circular,preferred
+round,PATO:0000411,circular,related
+rounded,PATO:0000411,circular,related
+square,PATO:0000413,square,preferred
+unbranched,PATO:0000414,unbranched,preferred
+uncoiled,PATO:0000415,uncoiled,preferred
+auxotrophic,PATO:0000422,auxotrophic,preferred
+prototrophic,PATO:0000423,prototrophic,preferred
+recurrent,PATO:0000427,recurrent,preferred
+sporadic,PATO:0000428,sporadic,preferred
+invariant,PATO:0000438,invariant,preferred
+uniform,PATO:0000438,invariant,exact
+constant,PATO:0000438,invariant,related
+regular spatial pattern,PATO:0000440,regular spatial pattern,preferred
+repetitive,PATO:0000441,repetitive,preferred
+glabrous,PATO:0000453,glabrous,preferred
+hairless,PATO:0000453,glabrous,related
+hairy,PATO:0000454,hairy,preferred
+pubescent,PATO:0000455,pubescent,preferred
+abnormal,PATO:0000460,abnormal,preferred
+aberrant,PATO:0000460,abnormal,related
+atypical,PATO:0000460,abnormal,related
+atypia,PATO:0000460,abnormal,related
+defective,PATO:0000460,abnormal,related
+normal,PATO:0000461,normal,preferred
+average,PATO:0000461,normal,related
+absent,PATO:0000462,absent,preferred
+absence,PATO:0000462,absent,exact
+absent from organism,PATO:0000462,absent,exact
+conspicuous,PATO:0000463,conspicuous,preferred
+distinct,PATO:0000463,conspicuous,related
+inconspicuous,PATO:0000464,inconspicuous,preferred
+faint,PATO:0000464,inconspicuous,related
+present,PATO:0000467,present,preferred
+present in organism,PATO:0000467,present,related
+increased amount,PATO:0000470,increased amount,preferred
+increased,PATO:0000470,increased amount,related
+supernumerary,PATO:0000470,increased amount,exact
+present in greater numbers in organism,PATO:0000470,increased amount,exact
+accessory,PATO:0000470,increased amount,related
+increased number,PATO:0000470,increased amount,exact
+responsive to,PATO:0000487,responsive to,preferred
+responsive,PATO:0000487,responsive to,exact
+unresponsive to,PATO:0000488,unresponsive to,preferred
+unresponsive,PATO:0000488,unresponsive to,exact
+increased duration,PATO:0000498,increased duration,preferred
+high time,PATO:0000498,increased duration,exact
+increased time,PATO:0000498,increased duration,exact
+slow time,PATO:0000498,increased duration,related
+prolonged period,PATO:0000498,increased duration,related
+chronic,PATO:0000498,increased duration,related
+increased period,PATO:0000498,increased duration,exact
+decreased duration,PATO:0000499,decreased duration,preferred
+fast time,PATO:0000499,decreased duration,related
+low period,PATO:0000499,decreased duration,exact
+decreased time,PATO:0000499,decreased duration,exact
+decreased period,PATO:0000499,decreased duration,exact
+shortened period,PATO:0000499,decreased duration,exact
+advanced phase,PATO:0000500,advanced phase,preferred
+dark phase,PATO:0000501,dark phase,preferred
+delayed,PATO:0000502,delayed,preferred
+late,PATO:0000502,delayed,related
+light phase,PATO:0000503,light phase,preferred
+arrhythmic,PATO:0000504,arrhythmic,preferred
+rhythmic,PATO:0000505,rhythmic,preferred
+insensitive toward,PATO:0000513,insensitive toward,preferred
+resistant,PATO:0000513,insensitive toward,related
+insensitive,PATO:0000513,insensitive toward,exact
+tolerant to,PATO:0000515,tolerant to,preferred
+tolerant,PATO:0000515,tolerant to,exact
+sensitive toward,PATO:0000516,sensitive toward,preferred
+sensitive,PATO:0000516,sensitive toward,exact
+photoinsensitive,PATO:0000546,photoinsensitive,preferred
+photoresistant,PATO:0000546,photoinsensitive,related
+photosensitive,PATO:0000547,photosensitive,preferred
+decreased height,PATO:0000569,decreased height,preferred
+short,PATO:0000569,decreased height,related
+increased height,PATO:0000570,increased height,preferred
+tall,PATO:0000570,increased height,related
+increased length,PATO:0000573,increased length,preferred
+long,PATO:0000573,increased length,exact
+decreased length,PATO:0000574,decreased length,preferred
+shortened,PATO:0000574,decreased length,related
+short,PATO:0000574,decreased length,exact
+stubby,PATO:0000574,decreased length,related
+increased weight,PATO:0000582,increased weight,preferred
+heavy,PATO:0000582,increased weight,exact
+high weight,PATO:0000582,increased weight,exact
+decreased weight,PATO:0000583,decreased weight,preferred
+light weight,PATO:0000583,decreased weight,exact
+low weight,PATO:0000583,decreased weight,exact
+hypertrophic,PATO:0000584,hypertrophic,preferred
+hypertrophy,PATO:0000584,hypertrophic,narrow
+hypotrophic,PATO:0000585,hypotrophic,preferred
+shrunken,PATO:0000585,hypotrophic,exact
+increased size,PATO:0000586,increased size,preferred
+enlarged,PATO:0000586,increased size,related
+large,PATO:0000586,increased size,related
+big,PATO:0000586,increased size,related
+great,PATO:0000586,increased size,related
+expanded,PATO:0000586,increased size,related
+decreased size,PATO:0000587,decreased size,preferred
+small,PATO:0000587,decreased size,related
+hypoplasia,PATO:0000587,decreased size,narrow
+tiny,PATO:0000587,decreased size,related
+reduced,PATO:0000587,decreased size,related
+underdeveloped,PATO:0000587,decreased size,narrow
+vestigial,PATO:0000588,vestigial,preferred
+increased thickness,PATO:0000591,increased thickness,preferred
+thick,PATO:0000591,increased thickness,related
+thickened,PATO:0000591,increased thickness,exact
+high thickness,PATO:0000591,increased thickness,exact
+stout,PATO:0000591,increased thickness,exact
+decreased thickness,PATO:0000592,decreased thickness,preferred
+low thickness,PATO:0000592,decreased thickness,exact
+slender,PATO:0000592,decreased thickness,related
+thin,PATO:0000592,decreased thickness,related
+increased volume,PATO:0000595,increased volume,preferred
+high volume,PATO:0000595,increased volume,exact
+large volume,PATO:0000595,increased volume,related
+decreased volume,PATO:0000596,decreased volume,preferred
+small volume,PATO:0000596,decreased volume,related
+low volume,PATO:0000596,decreased volume,exact
+decreased width,PATO:0000599,decreased width,preferred
+narrow,PATO:0000599,decreased width,related
+increased width,PATO:0000600,increased width,preferred
+wide/broad,PATO:0000600,increased width,related
+broad,PATO:0000600,increased width,related
+wide,PATO:0000600,increased width,related
+closed,PATO:0000608,closed,preferred
+blocked,PATO:0000608,closed,related
+closure incomplete,PATO:0000609,closure incomplete,preferred
+open,PATO:0000610,open,preferred
+disoriented,PATO:0000613,disoriented,preferred
+oriented,PATO:0000614,oriented,preferred
+wholly anteriorized,PATO:0000615,wholly anteriorized,preferred
+anterioralized,PATO:0000615,wholly anteriorized,related
+wholly anterioralized,PATO:0000615,wholly anteriorized,exact
+anteriorized,PATO:0000615,wholly anteriorized,related
+asymmetrical,PATO:0000616,asymmetrical,preferred
+asymmetric,PATO:0000616,asymmetrical,exact
+asymmetry,PATO:0000616,asymmetrical,exact
+bent,PATO:0000617,bent,preferred
+flexed,PATO:0000617,bent,exact
+angled,PATO:0000617,bent,exact
+bilateral,PATO:0000618,bilateral,preferred
+crowded,PATO:0000619,crowded,preferred
+wholly dorsalized,PATO:0000620,wholly dorsalized,preferred
+dorsalized,PATO:0000620,wholly dorsalized,related
+erect,PATO:0000622,erect,preferred
+upright,PATO:0000622,erect,exact
+exserted,PATO:0000623,exserted,preferred
+prolapse,PATO:0000623,exserted,related
+prolapsed,PATO:0000623,exserted,related
+inserted into,PATO:0000624,inserted into,preferred
+introduced into,PATO:0000624,inserted into,related
+inserted,PATO:0000624,inserted into,exact
+inverted,PATO:0000625,inverted,preferred
+backward,PATO:0000625,inverted,related
+reversed,PATO:0000625,inverted,related
+lateralized,PATO:0000626,lateralized,preferred
+localized,PATO:0000627,localized,preferred
+localised,PATO:0000627,localized,exact
+focal,PATO:0000627,localized,exact
+mislocalised,PATO:0000628,mislocalised,preferred
+mislocalized,PATO:0000628,mislocalised,exact
+ectopic,PATO:0000628,mislocalised,exact
+misrouted,PATO:0000629,misrouted,preferred
+wholly posteriorized,PATO:0000630,wholly posteriorized,preferred
+wholly posterioralized,PATO:0000630,wholly posteriorized,exact
+posterioralized,PATO:0000630,wholly posteriorized,related
+posteriorized,PATO:0000630,wholly posteriorized,related
+prostrate,PATO:0000631,prostrate,preferred
+symmetrical,PATO:0000632,symmetrical,preferred
+symmetric,PATO:0000632,symmetrical,exact
+uncrowded,PATO:0000633,uncrowded,preferred
+unilateral,PATO:0000634,unilateral,preferred
+unlocalised,PATO:0000635,unlocalised,preferred
+wholly ventralized,PATO:0000636,wholly ventralized,preferred
+ventralized,PATO:0000636,wholly ventralized,related
+apoptotic,PATO:0000638,apoptotic,preferred
+degenerate,PATO:0000639,degenerate,preferred
+degeneration,PATO:0000639,degenerate,narrow
+dysplastic,PATO:0000640,dysplastic,preferred
+dysplasia,PATO:0000640,dysplastic,narrow
+fused with,PATO:0000642,fused with,preferred
+coalesced,PATO:0000642,fused with,related
+merged with,PATO:0000642,fused with,related
+joined with,PATO:0000642,fused with,related
+fused,PATO:0000642,fused with,exact
+fused to,PATO:0000642,fused with,exact
+herniated,PATO:0000643,herniated,preferred
+hyperplastic,PATO:0000644,hyperplastic,preferred
+hyperplasia,PATO:0000644,hyperplastic,exact
+overdeveloped,PATO:0000644,hyperplastic,related
+hypoplastic,PATO:0000645,hypoplastic,preferred
+hypoplasia,PATO:0000645,hypoplastic,exact
+underdeveloped,PATO:0000645,hypoplastic,related
+malformed,PATO:0000646,malformed,preferred
+malformation,PATO:0000646,malformed,narrow
+necrotic,PATO:0000647,necrotic,preferred
+obstructed,PATO:0000648,obstructed,preferred
+unfused from,PATO:0000651,unfused from,preferred
+unfused,PATO:0000651,unfused from,exact
+high brightness,PATO:0000665,high brightness,preferred
+light,PATO:0000665,high brightness,exact
+asynchronous,PATO:0000688,asynchronous,preferred
+continuous,PATO:0000689,continuous,preferred
+uninterrupted,PATO:0000689,continuous,exact
+discontinuous,PATO:0000690,discontinuous,preferred
+intermittent,PATO:0000690,discontinuous,related
+interrupted,PATO:0000690,discontinuous,exact
+heterochronic,PATO:0000692,heterochronic,preferred
+premature,PATO:0000694,premature,preferred
+early,PATO:0000694,premature,related
+precocious,PATO:0000694,premature,related
+advanced,PATO:0000694,premature,exact
+synchronous,PATO:0000695,synchronous,preferred
+rough,PATO:0000700,rough,preferred
+coarse,PATO:0000700,rough,exact
+smooth,PATO:0000701,smooth,preferred
+increased threshold,PATO:0000706,increased threshold,preferred
+high threshold,PATO:0000706,increased threshold,exact
+decreased threshold,PATO:0000708,decreased threshold,preferred
+low threshold,PATO:0000708,decreased threshold,exact
+lethal (sensu genetics),PATO:0000718,lethal (sensu genetics),preferred
+viable,PATO:0000719,viable,preferred
+balanced,PATO:0000757,balanced,preferred
+unbalanced,PATO:0000758,unbalanced,preferred
+bang sensitive,PATO:0000759,bang sensitive,preferred
+increased behavioural activity,PATO:0000760,increased behavioural activity,preferred
+hyperactive,PATO:0000760,increased behavioural activity,exact
+decreased behavioural activity,PATO:0000761,decreased behavioural activity,preferred
+hypoactive,PATO:0000761,decreased behavioural activity,exact
+paralysed,PATO:0000763,paralysed,preferred
+palsy,PATO:0000763,paralysed,narrow
+passive,PATO:0000764,passive,preferred
+coordinated,PATO:0000769,coordinated,preferred
+uncoordinated,PATO:0000770,uncoordinated,preferred
+aversion,PATO:0000771,aversion,preferred
+indifference,PATO:0000772,indifference,preferred
+preference,PATO:0000773,preference,preferred
+female fertile,PATO:0000888,female fertile,preferred
+male sterile,PATO:0000890,male sterile,preferred
+male infertile,PATO:0000890,male sterile,related
+male fertile,PATO:0000891,male fertile,preferred
+female sterile,PATO:0000892,female sterile,preferred
+female infertile,PATO:0000892,female sterile,related
+decreased rate,PATO:0000911,decreased rate,preferred
+slow rate,PATO:0000911,decreased rate,exact
+increased rate,PATO:0000912,increased rate,preferred
+fast rate,PATO:0000912,increased rate,exact
+high rate,PATO:0000912,increased rate,exact
+thickness,PATO:0000915,thickness,preferred
+volume,PATO:0000918,volume,preferred
+width,PATO:0000921,width,preferred
+breadth,PATO:0000921,width,related
+photosensitivity,PATO:0000927,photosensitivity,preferred
+truncated,PATO:0000936,truncated,preferred
+truncate,PATO:0000936,truncated,exact
+disorganized,PATO:0000937,disorganized,preferred
+organized,PATO:0000938,organized,preferred
+vacuolated,PATO:0000941,vacuolated,preferred
+sharpness,PATO:0000944,sharpness,preferred
+apiculate,PATO:0000944,sharpness,exact
+epinastic,PATO:0000945,epinastic,preferred
+oblong,PATO:0000946,oblong,preferred
+elliptic,PATO:0000947,elliptic,preferred
+elliptical,PATO:0000947,elliptic,exact
+ellipsoid,PATO:0000947,elliptic,exact
+oval,PATO:0000947,elliptic,related
+ellipse-shaped,PATO:0000947,elliptic,exact
+ovoid,PATO:0000947,elliptic,related
+heart shaped,PATO:0000948,heart shaped,preferred
+cordiform,PATO:0000948,heart shaped,exact
+cordate,PATO:0000948,heart shaped,exact
+fasciated,PATO:0000949,fasciated,preferred
+grey,PATO:0000950,grey,preferred
+plumbeous,PATO:0000950,grey,related
+purple,PATO:0000951,purple,preferred
+brown,PATO:0000952,brown,preferred
+orange,PATO:0000953,orange,preferred
+pink,PATO:0000954,pink,preferred
+fertile,PATO:0000955,fertile,preferred
+sterile,PATO:0000956,sterile,preferred
+opacity,PATO:0000957,opacity,preferred
+opaque,PATO:0000963,opaque,preferred
+cloudy,PATO:0000963,opaque,related
+non-transparent,PATO:0000963,opaque,exact
+clouding,PATO:0000963,opaque,related
+transparent,PATO:0000964,transparent,preferred
+hyaline,PATO:0000964,transparent,exact
+clear,PATO:0000964,transparent,exact
+symmetry,PATO:0000965,symmetry,preferred
+undulate,PATO:0000967,undulate,preferred
+waved,PATO:0000967,undulate,exact
+rippled,PATO:0000967,undulate,related
+sinuate,PATO:0000967,undulate,related
+undulated,PATO:0000967,undulate,exact
+undulating,PATO:0000967,undulate,exact
+wavy,PATO:0000967,undulate,exact
+dwarf-like,PATO:0000969,dwarf-like,preferred
+dwarfed,PATO:0000969,dwarf-like,exact
+permeability,PATO:0000970,permeability,preferred
+porosity,PATO:0000973,porosity,preferred
+permeable,PATO:0000982,permeable,preferred
+porous,PATO:0000982,permeable,related
+impermeable,PATO:0000983,impermeable,preferred
+porous,PATO:0000984,porous,preferred
+non-porous,PATO:0000985,non-porous,preferred
+viscosity,PATO:0000992,viscosity,preferred
+viscous,PATO:0000998,viscous,preferred
+alternation,PATO:0000999,alternation,preferred
+latency,PATO:0001005,latency,preferred
+physical quality,PATO:0001018,physical quality,preferred
+relational physical quality,PATO:0001018,physical quality,exact
+mass density,PATO:0001019,mass density,preferred
+density,PATO:0001019,mass density,related
+damage,PATO:0001020,damage,preferred
+energy,PATO:0001021,energy,preferred
+impulse,PATO:0001022,impulse,preferred
+momentum,PATO:0001023,momentum,preferred
+power,PATO:0001024,power,preferred
+pressure,PATO:0001025,pressure,preferred
+work,PATO:0001026,work,preferred
+W,PATO:0001026,work,exact
+acceleration,PATO:0001028,acceleration,preferred
+efficiency,PATO:0001029,efficiency,preferred
+flux,PATO:0001030,flux,preferred
+elasticity,PATO:0001031,elasticity,preferred
+strain,PATO:0001034,strain,preferred
+force,PATO:0001035,force,preferred
+force amplitude,PATO:0001035,force,exact
+susceptibility toward,PATO:0001043,susceptibility toward,preferred
+susceptibility,PATO:0001043,susceptibility toward,exact
+resistance to,PATO:0001046,resistance to,preferred
+resistance,PATO:0001046,resistance to,exact
+acute angle to,PATO:0001051,acute angle to,preferred
+obtuse angle to,PATO:0001052,obtuse angle to,preferred
+convex angle to,PATO:0001053,convex angle to,preferred
+internal angle,PATO:0001054,internal angle,preferred
+reflex angle to,PATO:0001055,reflex angle to,preferred
+susceptible toward,PATO:0001152,susceptible toward,preferred
+susceptible,PATO:0001152,susceptible toward,exact
+insusceptible toward,PATO:0001153,insusceptible toward,preferred
+insusceptible,PATO:0001153,insusceptible toward,exact
+elongated,PATO:0001154,elongated,preferred
+concentrated,PATO:0001159,concentrated,preferred
+diluted,PATO:0001161,diluted,preferred
+increased concentration,PATO:0001162,increased concentration,preferred
+high concentration,PATO:0001162,increased concentration,exact
+decreased concentration,PATO:0001163,decreased concentration,preferred
+low concentration,PATO:0001163,decreased concentration,exact
+dense,PATO:0001164,dense,preferred
+damaged,PATO:0001167,damaged,preferred
+undamaged,PATO:0001168,undamaged,preferred
+elastic,PATO:0001171,elastic,preferred
+inelastic,PATO:0001172,inelastic,preferred
+resistant to,PATO:0001178,resistant to,preferred
+resistant,PATO:0001178,resistant to,exact
+larval,PATO:0001185,larval,preferred
+prepubescent,PATO:0001186,prepubescent,preferred
+pupal,PATO:0001187,pupal,preferred
+prepupal,PATO:0001188,prepupal,preferred
+adolescent,PATO:0001189,adolescent,preferred
+juvenile,PATO:0001190,juvenile,preferred
+medial to,PATO:0001191,medial to,preferred
+hyperresponsive to,PATO:0001192,hyperresponsive to,preferred
+increased responsivity,PATO:0001192,hyperresponsive to,exact
+hyperresponsive,PATO:0001192,hyperresponsive to,exact
+lateral to,PATO:0001193,lateral to,preferred
+lateral,PATO:0001193,lateral to,exact
+hyporesponsive to,PATO:0001194,hyporesponsive to,preferred
+decreased responsivity,PATO:0001194,hyporesponsive to,exact
+hyporesponsive,PATO:0001194,hyporesponsive to,exact
+proximal to,PATO:0001195,proximal to,preferred
+ventral to,PATO:0001196,ventral to,preferred
+linear,PATO:0001199,linear,preferred
+T-shaped,PATO:0001200,T-shaped,preferred
+Y-shaped,PATO:0001201,Y-shaped,preferred
+dentated,PATO:0001205,dentated,preferred
+toothed,PATO:0001205,dentated,exact
+dentate,PATO:0001205,dentated,exact
+serrated,PATO:0001206,serrated,preferred
+serrate,PATO:0001206,serrated,exact
+odorless,PATO:0001208,odorless,preferred
+variant,PATO:0001227,variant,preferred
+variable,PATO:0001227,variant,exact
+high saturation,PATO:0001229,high saturation,preferred
+bright,PATO:0001229,high saturation,exact
+vivid,PATO:0001229,high saturation,related
+strength,PATO:0001230,strength,preferred
+dorsal to,PATO:0001233,dorsal to,preferred
+dorsal,PATO:0001233,dorsal to,exact
+superior_to (human head),PATO:0001233,dorsal to,exact
+posterior_to (human torso),PATO:0001233,dorsal to,exact
+distal to,PATO:0001234,distal to,preferred
+distal,PATO:0001234,distal to,exact
+process quality,PATO:0001236,process quality,preferred
+quality of a process,PATO:0001236,process quality,exact
+quality of occurrent,PATO:0001236,process quality,exact
+quality of process,PATO:0001236,process quality,exact
+relational quality of occurrent,PATO:0001236,process quality,exact
+physical object quality,PATO:0001241,physical object quality,preferred
+monadic quality of an object,PATO:0001241,physical object quality,narrow
+quality of continuant,PATO:0001241,physical object quality,exact
+monadic quality of a continuant,PATO:0001241,physical object quality,exact
+quality of a continuant,PATO:0001241,physical object quality,exact
+quality of a single physical entity,PATO:0001241,physical object quality,exact
+multiply inhering quality of a physical entity,PATO:0001241,physical object quality,exact
+monadic quality of continuant,PATO:0001241,physical object quality,narrow
+quality of an object,PATO:0001241,physical object quality,exact
+wavelength,PATO:0001242,wavelength,preferred
+light blue,PATO:0001243,light blue,preferred
+dark blue,PATO:0001244,dark blue,preferred
+dark brown,PATO:0001245,dark brown,preferred
+light brown,PATO:0001246,light brown,preferred
+light cyan,PATO:0001247,light cyan,preferred
+dark cyan,PATO:0001248,dark cyan,preferred
+dark green,PATO:0001249,dark green,preferred
+light green,PATO:0001250,light green,preferred
+dark grey,PATO:0001251,dark grey,preferred
+light grey,PATO:0001252,light grey,preferred
+light magenta,PATO:0001253,light magenta,preferred
+dark magenta,PATO:0001254,dark magenta,preferred
+light orange,PATO:0001255,light orange,preferred
+dark orange,PATO:0001256,dark orange,preferred
+light deep pink,PATO:0001257,light deep pink,preferred
+deep pink,PATO:0001258,deep pink,preferred
+dark purple,PATO:0001259,dark purple,preferred
+light purple,PATO:0001260,light purple,preferred
+dark red,PATO:0001261,dark red,preferred
+light red,PATO:0001262,light red,preferred
+dark yellow,PATO:0001263,dark yellow,preferred
+light yellow,PATO:0001264,light yellow,preferred
+blond,PATO:0001264,light yellow,related
+saturated blue,PATO:0001265,saturated blue,preferred
+bright blue,PATO:0001265,saturated blue,related
+desaturated blue,PATO:0001266,desaturated blue,preferred
+pale blue,PATO:0001266,desaturated blue,exact
+saturated brown,PATO:0001267,saturated brown,preferred
+bright brown,PATO:0001267,saturated brown,related
+desaturated brown,PATO:0001268,desaturated brown,preferred
+pale brown,PATO:0001268,desaturated brown,exact
+saturated cyan,PATO:0001269,saturated cyan,preferred
+bright cyan,PATO:0001269,saturated cyan,related
+desaturated cyan,PATO:0001270,desaturated cyan,preferred
+pale cyan,PATO:0001270,desaturated cyan,exact
+saturated green,PATO:0001271,saturated green,preferred
+bright green,PATO:0001271,saturated green,related
+desaturated green,PATO:0001272,desaturated green,preferred
+pale green,PATO:0001272,desaturated green,exact
+saturated magenta,PATO:0001275,saturated magenta,preferred
+bright magenta,PATO:0001275,saturated magenta,related
+desaturated magenta,PATO:0001276,desaturated magenta,preferred
+pale magenta,PATO:0001276,desaturated magenta,exact
+saturated orange,PATO:0001277,saturated orange,preferred
+bright orange,PATO:0001277,saturated orange,related
+desaturated orange,PATO:0001278,desaturated orange,preferred
+pale orange,PATO:0001278,desaturated orange,exact
+dark pale pink,PATO:0001280,dark pale pink,preferred
+bright pink,PATO:0001280,dark pale pink,related
+saturated purple,PATO:0001281,saturated purple,preferred
+bright purple,PATO:0001281,saturated purple,related
+desaturated purple,PATO:0001282,desaturated purple,preferred
+pale purple,PATO:0001282,desaturated purple,exact
+saturated red,PATO:0001283,saturated red,preferred
+bright red,PATO:0001283,saturated red,related
+desaturated red,PATO:0001284,desaturated red,preferred
+pale red,PATO:0001284,desaturated red,exact
+saturated yellow,PATO:0001285,saturated yellow,preferred
+bright yellow,PATO:0001285,saturated yellow,related
+desaturated yellow,PATO:0001286,desaturated yellow,preferred
+pale yellow,PATO:0001286,desaturated yellow,exact
+red brown,PATO:0001287,red brown,preferred
+dark red brown,PATO:0001288,dark red brown,preferred
+light red brown,PATO:0001289,light red brown,preferred
+fluorescent,PATO:0001290,fluorescent,preferred
+full-spectrum EM radiation quality,PATO:0001292,full-spectrum EM radiation quality,preferred
+absorption quality,PATO:0001293,absorption quality,preferred
+radiation reflective quality,PATO:0001294,radiation reflective quality,preferred
+albedo,PATO:0001295,albedo,preferred
+luminous flux,PATO:0001296,luminous flux,preferred
+reflectivity,PATO:0001297,reflectivity,preferred
+phosphorescence,PATO:0001298,phosphorescence,preferred
+radiation emitting quality,PATO:0001299,radiation emitting quality,preferred
+optical quality,PATO:0001300,optical quality,preferred
+chromatic property,PATO:0001301,chromatic property,preferred
+vermilion,PATO:0001302,vermilion,preferred
+variability,PATO:0001303,variability,preferred
+variability of a physical quality,PATO:0001303,variability,related
+variability of temperature,PATO:0001304,variability of temperature,preferred
+increased temperature,PATO:0001305,increased temperature,preferred
+hot,PATO:0001305,increased temperature,exact
+high temperature,PATO:0001305,increased temperature,exact
+decreased temperature,PATO:0001306,decreased temperature,preferred
+low temperature,PATO:0001306,decreased temperature,exact
+cold,PATO:0001306,decreased temperature,exact
+decreased variability of temperature,PATO:0001307,decreased variability of temperature,preferred
+low variability of temperature,PATO:0001307,decreased variability of temperature,exact
+increased variability of temperature,PATO:0001308,increased variability of temperature,preferred
+high variability of temperature,PATO:0001308,increased variability of temperature,exact
+duration,PATO:0001309,duration,preferred
+period,PATO:0001309,duration,exact
+time,PATO:0001309,duration,related
+duration of temperature,PATO:0001310,duration of temperature,preferred
+decreased duration of temperature,PATO:0001311,decreased duration of temperature,preferred
+increased duration of temperature,PATO:0001312,increased duration of temperature,preferred
+high duration of temperature,PATO:0001312,increased duration of temperature,exact
+invariant temperature,PATO:0001313,invariant temperature,preferred
+variant temperature,PATO:0001314,variant temperature,preferred
+mild increased temperature,PATO:0001315,mild increased temperature,preferred
+moderate increased temperature,PATO:0001316,moderate increased temperature,preferred
+severe increased temperature,PATO:0001317,severe increased temperature,preferred
+indiscriminate,PATO:0001318,indiscriminate,preferred
+discriminate,PATO:0001319,discriminate,preferred
+pubescent hair,PATO:0001320,pubescent hair,preferred
+right angle to,PATO:0001321,right angle to,preferred
+straight angle to,PATO:0001322,straight angle to,preferred
+area,PATO:0001323,area,preferred
+bilateral symmetry,PATO:0001324,bilateral symmetry,preferred
+pennate,PATO:0001324,bilateral symmetry,related
+left-right symmetry,PATO:0001324,bilateral symmetry,exact
+radial symmetry,PATO:0001325,radial symmetry,preferred
+centric,PATO:0001325,radial symmetry,exact
+zygomorphic,PATO:0001327,zygomorphic,preferred
+actinomorphic,PATO:0001328,actinomorphic,preferred
+flavourful,PATO:0001329,flavourful,preferred
+flavourless,PATO:0001330,flavourless,preferred
+odorous,PATO:0001331,odorous,preferred
+amorphous,PATO:0001332,amorphous,preferred
+temporally extended,PATO:0001333,temporally extended,preferred
+diameter,PATO:0001334,diameter,preferred
+bacterial mating type,PATO:0001335,bacterial mating type,preferred
+yeast mating type,PATO:0001337,yeast mating type,preferred
+mixed sex,PATO:0001338,mixed sex,preferred
+biomaterial purity,PATO:0001339,biomaterial purity,preferred
+hermaphrodite,PATO:0001340,hermaphrodite,preferred
+intersex,PATO:0001340,hermaphrodite,exact
+hermaphroditic,PATO:0001340,hermaphrodite,exact
+a mating type (yeast),PATO:0001341,a mating type (yeast),preferred
+a,PATO:0001341,a mating type (yeast),broad
+Saccharomyces cerevisiae mating type,PATO:0001342,Saccharomyces cerevisiae mating type,preferred
+Schizosaccharomyces pombe mating type,PATO:0001343,Schizosaccharomyces pombe mating type,preferred
+alpha mating type (yeast),PATO:0001344,alpha mating type (yeast),preferred
+alpha,PATO:0001344,alpha mating type (yeast),broad
+h minus,PATO:0001345,h minus,preferred
+h -,PATO:0001345,h minus,exact
+M,PATO:0001345,h minus,exact
+h plus,PATO:0001346,h plus,preferred
+h+,PATO:0001346,h plus,exact
+P,PATO:0001346,h plus,exact
+F mating type,PATO:0001347,F mating type,preferred
+F minus mating type,PATO:0001348,F minus mating type,preferred
+F-,PATO:0001348,F minus mating type,exact
+high frequency recombinant,PATO:0001349,high frequency recombinant,preferred
+Hfr,PATO:0001349,high frequency recombinant,exact
+angular acceleration,PATO:0001350,angular acceleration,preferred
+area density,PATO:0001351,area density,preferred
+linear density,PATO:0001352,linear density,preferred
+volumetric density,PATO:0001353,volumetric density,preferred
+translucent,PATO:0001354,translucent,preferred
+convex,PATO:0001355,convex,preferred
+pleomorphic,PATO:0001356,pleomorphic,preferred
+pulvinate,PATO:0001357,pulvinate,preferred
+umbonate,PATO:0001358,umbonate,preferred
+rugose,PATO:0001359,rugose,preferred
+filamentous,PATO:0001360,filamentous,preferred
+warty,PATO:0001361,warty,preferred
+fragile,PATO:0001362,fragile,preferred
+rhizoidal,PATO:0001364,rhizoidal,preferred
+spiny,PATO:0001365,spiny,preferred
+punctiform,PATO:0001366,punctiform,preferred
+lobate,PATO:0001367,lobate,preferred
+erose,PATO:0001368,erose,preferred
+jagged,PATO:0001368,erose,related
+raised,PATO:0001369,raised,preferred
+viscid,PATO:0001370,viscid,preferred
+mucoid,PATO:0001371,mucoid,preferred
+mucous,PATO:0001371,mucoid,related
+mucinous,PATO:0001371,mucoid,related
+refractivity,PATO:0001372,refractivity,preferred
+glistening,PATO:0001373,glistening,preferred
+shiny,PATO:0001373,glistening,exact
+glossy,PATO:0001373,glistening,exact
+ploidy,PATO:0001374,ploidy,preferred
+haploid,PATO:0001375,haploid,preferred
+monoploid,PATO:0001376,monoploid,preferred
+polyploid,PATO:0001377,polyploid,preferred
+autopolyploid,PATO:0001378,autopolyploid,preferred
+allopolyploidy,PATO:0001379,allopolyploidy,preferred
+paleopolyploid,PATO:0001380,paleopolyploid,preferred
+triploid,PATO:0001381,triploid,preferred
+tetraploid,PATO:0001382,tetraploid,preferred
+pentaploid,PATO:0001383,pentaploid,preferred
+hexaploid,PATO:0001384,hexaploid,preferred
+aneuploid,PATO:0001385,aneuploid,preferred
+monosomy,PATO:0001386,monosomy,preferred
+disomy,PATO:0001387,disomy,preferred
+uniparental disomy,PATO:0001388,uniparental disomy,preferred
+trisomy,PATO:0001389,trisomy,preferred
+partial trisomy,PATO:0001390,partial trisomy,preferred
+mosaic trisomy,PATO:0001391,mosaic trisomy,preferred
+endopolyploid,PATO:0001392,endopolyploid,preferred
+euploid,PATO:0001393,euploid,preferred
+diploid,PATO:0001394,diploid,preferred
+haplodiploid,PATO:0001395,haplodiploid,preferred
+cellular quality,PATO:0001396,cellular quality,preferred
+cellular potency,PATO:0001397,cellular potency,preferred
+self-renewal,PATO:0001398,self-renewal,preferred
+totipotent,PATO:0001399,totipotent,preferred
+unipotent,PATO:0001400,unipotent,preferred
+oligopotent,PATO:0001401,oligopotent,preferred
+multipotent,PATO:0001402,multipotent,preferred
+pluripotent,PATO:0001403,pluripotent,preferred
+nucleate quality,PATO:0001404,nucleate quality,preferred
+anucleate,PATO:0001405,anucleate,preferred
+binucleate,PATO:0001406,binucleate,preferred
+mononucleate,PATO:0001407,mononucleate,preferred
+ciliated,PATO:0001408,ciliated,preferred
+spindle-shaped,PATO:0001409,spindle-shaped,preferred
+striated,PATO:0001410,striated,preferred
+structured,PATO:0001411,structured,preferred
+unstructured,PATO:0001412,unstructured,preferred
+angular velocity,PATO:0001413,angular velocity,preferred
+catalytic activity,PATO:0001414,catalytic activity,preferred
+morbidity,PATO:0001415,morbidity,preferred
+regular duration,PATO:0001416,regular duration,preferred
+irregular duration,PATO:0001417,irregular duration,preferred
+lethargic,PATO:0001418,lethargic,preferred
+sharp,PATO:0001419,sharp,preferred
+buoyancy,PATO:0001420,buoyancy,preferred
+alive,PATO:0001421,alive,preferred
+dead,PATO:0001422,dead,preferred
+refractile,PATO:0001423,refractile,preferred
+violet,PATO:0001424,violet,preferred
+rosy,PATO:0001425,rosy,preferred
+maroon,PATO:0001426,maroon,preferred
+compound acidity,PATO:0001427,compound acidity,preferred
+medium acidity,PATO:0001428,medium acidity,preferred
+acidic,PATO:0001429,acidic,preferred
+alkaline,PATO:0001430,alkaline,preferred
+adhesivity,PATO:0001431,adhesivity,preferred
+adhesiveness,PATO:0001431,adhesivity,exact
+stickiness,PATO:0001431,adhesivity,related
+decayed,PATO:0001432,decayed,preferred
+growth quality of occurrent,PATO:0001433,growth quality of occurrent,preferred
+growth timing quality,PATO:0001433,growth quality of occurrent,related
+growth quality of a process,PATO:0001433,growth quality of occurrent,related
+reproductive quality,PATO:0001434,reproductive quality,preferred
+attachment quality,PATO:0001435,attachment quality,preferred
+sessile (sensu botany),PATO:0001436,sessile (sensu botany),preferred
+sessile (sensu zoology),PATO:0001437,sessile (sensu zoology),preferred
+pedicellate,PATO:0001438,pedicellate,preferred
+tonicity,PATO:0001439,tonicity,preferred
+tone,PATO:0001439,tonicity,exact
+homophilic,PATO:0001440,homophilic,preferred
+heterophilic,PATO:0001441,heterophilic,preferred
+wholeness,PATO:0001442,wholeness,preferred
+broken,PATO:0001444,broken,preferred
+fractured,PATO:0001444,broken,narrow
+split,PATO:0001444,broken,related
+fragmented,PATO:0001444,broken,exact
+cracked,PATO:0001444,broken,related
+torn,PATO:0001444,broken,related
+hemorrhaged,PATO:0001444,broken,related
+disassembled,PATO:0001445,disassembled,preferred
+whole,PATO:0001446,whole,preferred
+calcified,PATO:0001447,calcified,preferred
+calcareous,PATO:0001447,calcified,exact
+calcification,PATO:0001447,calcified,narrow
+ossified,PATO:0001448,ossified,preferred
+cartilaginous,PATO:0001449,cartilaginous,preferred
+edematous,PATO:0001450,edematous,preferred
+oedema,PATO:0001450,edematous,narrow
+oedematous,PATO:0001450,edematous,exact
+edema,PATO:0001450,edematous,narrow
+oedemic,PATO:0001450,edematous,exact
+edemic,PATO:0001450,edematous,exact
+detached from,PATO:0001453,detached from,preferred
+detached,PATO:0001453,detached from,exact
+sensitivity to oxygen,PATO:0001454,sensitivity to oxygen,preferred
+aerobic,PATO:0001455,aerobic,preferred
+anaerobic,PATO:0001456,anaerobic,preferred
+sensitivity of a process,PATO:0001457,sensitivity of a process,preferred
+sensitivity of occurrent,PATO:0001457,sensitivity of a process,exact
+sensitivity of a process to oxygen,PATO:0001458,sensitivity of a process to oxygen,preferred
+sensitivity of occurrent to oxygen,PATO:0001458,sensitivity of a process to oxygen,exact
+aerobic (for occurrence),PATO:0001459,aerobic (for occurrence),preferred
+anaerobic (for occurrence),PATO:0001460,anaerobic (for occurrence),preferred
+surface tension,PATO:0001461,surface tension,preferred
+membrane potential,PATO:0001462,membrane potential,preferred
+action potential,PATO:0001463,action potential,preferred
+electric potential,PATO:0001464,electric potential,preferred
+monstrous,PATO:0001465,monstrous,preferred
+curved rostral,PATO:0001466,curved rostral,preferred
+curved anterior,PATO:0001466,curved rostral,exact
+curved superior (human torso),PATO:0001466,curved rostral,exact
+curved caudal,PATO:0001467,curved caudal,preferred
+curved posterior,PATO:0001467,curved caudal,exact
+curved inferior (human torso),PATO:0001467,curved caudal,exact
+curved dorsal,PATO:0001468,curved dorsal,preferred
+curved posterior (human torso),PATO:0001468,curved dorsal,exact
+curved superior (human head),PATO:0001468,curved dorsal,exact
+curved ventral,PATO:0001469,curved ventral,preferred
+curved inferior (human head),PATO:0001469,curved ventral,exact
+curved anterior (human torso),PATO:0001469,curved ventral,exact
+ratio,PATO:0001470,ratio,preferred
+proportionality,PATO:0001470,ratio,exact
+proportionality to,PATO:0001470,ratio,exact
+rate,PATO:0001470,ratio,related
+quotient,PATO:0001470,ratio,exact
+proportion,PATO:0001470,ratio,exact
+decreased depth,PATO:0001472,decreased depth,preferred
+shallow,PATO:0001472,decreased depth,exact
+low depth,PATO:0001472,decreased depth,exact
+duplicated,PATO:0001473,duplicated,preferred
+doubled,PATO:0001473,duplicated,exact
+anteverted,PATO:0001474,anteverted,preferred
+increased position,PATO:0001475,increased position,preferred
+high position,PATO:0001475,increased position,related
+decreased position,PATO:0001476,decreased position,preferred
+low position,PATO:0001476,decreased position,related
+retracted,PATO:0001477,retracted,preferred
+retruded,PATO:0001477,retracted,related
+moved,PATO:0001477,retracted,broad
+collapsed,PATO:0001478,collapsed,preferred
+spongy,PATO:0001480,spongy,preferred
+sloped,PATO:0001481,sloped,preferred
+prominent,PATO:0001482,prominent,preferred
+aplastic,PATO:0001483,aplastic,preferred
+aplasia,PATO:0001483,aplastic,exact
+undeveloped,PATO:0001483,aplastic,exact
+recent,PATO:0001484,recent,preferred
+condensed,PATO:0001485,condensed,preferred
+compact,PATO:0001485,condensed,broad
+squashed,PATO:0001485,condensed,exact
+compressed,PATO:0001485,condensed,exact
+dense,PATO:0001485,condensed,related
+chronological age,PATO:0001486,chronological age,preferred
+senescent,PATO:0001487,senescent,preferred
+cellular motility,PATO:0001488,cellular motility,preferred
+heterochronic growth,PATO:0001490,heterochronic growth,preferred
+neotenous growth,PATO:0001491,neotenous growth,preferred
+neotenic growth,PATO:0001491,neotenous growth,exact
+growth rate,PATO:0001492,growth rate,preferred
+hypertrophic growth,PATO:0001493,hypertrophic growth,preferred
+hypotrophic growth,PATO:0001494,hypotrophic growth,preferred
+notched,PATO:0001495,notched,preferred
+indented,PATO:0001495,notched,related
+brood quality,PATO:0001496,brood quality,preferred
+brood viability,PATO:0001497,brood viability,preferred
+spherical,PATO:0001499,spherical,preferred
+globular,PATO:0001499,spherical,exact
+rotund,PATO:0001499,spherical,related
+tapered,PATO:0001500,tapered,preferred
+taper,PATO:0001500,tapered,exact
+immature,PATO:0001501,immature,preferred
+underdeveloped,PATO:0001501,immature,related
+complexity,PATO:0001502,complexity,preferred
+simple,PATO:0001503,simple,preferred
+complex,PATO:0001504,complex,preferred
+separated from,PATO:0001505,separated from,preferred
+discontiguous,PATO:0001505,separated from,related
+divided_from,PATO:0001505,separated from,related
+splitted from,PATO:0001505,separated from,related
+diastatic,PATO:0001506,diastatic,preferred
+disrupted,PATO:0001507,disrupted,preferred
+functionality,PATO:0001509,functionality,preferred
+functional,PATO:0001510,functional,preferred
+non-functional,PATO:0001511,non-functional,preferred
+functional failure,PATO:0001511,non-functional,exact
+failure,PATO:0001511,non-functional,related
+defective,PATO:0001511,non-functional,related
+disfunctional,PATO:0001511,non-functional,exact
+punctate,PATO:0001512,punctate,preferred
+spotted,PATO:0001512,punctate,related
+dotted,PATO:0001512,punctate,related
+stippled,PATO:0001512,punctate,related
+delaminated,PATO:0001514,delaminated,preferred
+variable color,PATO:0001515,variable color,preferred
+murky,PATO:0001515,variable color,related
+focus,PATO:0001516,focus,preferred
+focused,PATO:0001517,focused,preferred
+blurry,PATO:0001518,blurry,preferred
+sound quality,PATO:0001519,sound quality,preferred
+sound frequency,PATO:0001520,sound frequency,preferred
+sound amplitude,PATO:0001521,sound amplitude,preferred
+loudness,PATO:0001521,sound amplitude,broad
+sound speed,PATO:0001522,sound speed,preferred
+sound wavelength,PATO:0001523,sound wavelength,preferred
+intrasonic,PATO:0001524,intrasonic,preferred
+sonic,PATO:0001525,sonic,preferred
+ultrasonic,PATO:0001526,ultrasonic,preferred
+quiet,PATO:0001527,quiet,preferred
+loud,PATO:0001528,loud,preferred
+cellular spatiotemporal quality,PATO:0001529,cellular spatiotemporal quality,preferred
+behavioral quality of a process,PATO:0001530,behavioral quality of a process,preferred
+behavioral quality of occurrent,PATO:0001530,behavioral quality of a process,exact
+cellular adhesivity,PATO:0001531,cellular adhesivity,preferred
+mono-colored,PATO:0001532,mono-colored,preferred
+evenly colored,PATO:0001532,mono-colored,exact
+homogeneously colored,PATO:0001532,mono-colored,exact
+homogenously pigmented,PATO:0001532,mono-colored,related
+uniformly colored,PATO:0001532,mono-colored,exact
+multi-colored,PATO:0001533,multi-colored,preferred
+variegated,PATO:0001533,multi-colored,exact
+motley,PATO:0001534,motley,preferred
+dappled,PATO:0001535,dappled,preferred
+speckled,PATO:0001535,dappled,related
+solubility,PATO:0001536,solubility,preferred
+soluble in,PATO:0001537,soluble in,preferred
+soluble,PATO:0001537,soluble in,exact
+insoluble in,PATO:0001538,insoluble in,preferred
+insoluble,PATO:0001538,insoluble in,exact
+amylose composition,PATO:0001539,amylose composition,preferred
+amylose compositionality,PATO:0001539,amylose composition,exact
+glutinous,PATO:0001540,glutinous,preferred
+non-glutinous,PATO:0001541,non-glutinous,preferred
+delayed phase,PATO:0001542,delayed phase,preferred
+flexibility,PATO:0001543,flexibility,preferred
+flexible,PATO:0001544,flexible,preferred
+bendy,PATO:0001544,flexible,exact
+inflexible,PATO:0001545,inflexible,preferred
+stiff,PATO:0001545,inflexible,exact
+stiffness,PATO:0001545,inflexible,related
+quality of a solid,PATO:0001546,quality of a solid,preferred
+solidity,PATO:0001546,quality of a solid,exact
+quality of a gas,PATO:0001547,quality of a gas,preferred
+gaseous,PATO:0001547,quality of a gas,exact
+quality of a liquid,PATO:0001548,quality of a liquid,preferred
+liquidity,PATO:0001548,quality of a liquid,exact
+increased sensitivity toward,PATO:0001549,increased sensitivity toward,preferred
+increased sensitivity,PATO:0001549,increased sensitivity toward,exact
+high sensitivity toward,PATO:0001549,increased sensitivity toward,exact
+decreased sensitivity toward,PATO:0001550,decreased sensitivity toward,preferred
+decreased sensitivity,PATO:0001550,decreased sensitivity toward,exact
+low sensitivity toward,PATO:0001550,decreased sensitivity toward,exact
+increased sensitivity of a process,PATO:0001551,increased sensitivity of a process,preferred
+increased sensitivity of occurrent,PATO:0001551,increased sensitivity of a process,exact
+high sensitivity of occurrent,PATO:0001551,increased sensitivity of a process,exact
+decreased sensitivity of a process,PATO:0001552,decreased sensitivity of a process,preferred
+decreased sensitivity of occurrent,PATO:0001552,decreased sensitivity of a process,exact
+low sensitivity of occurrent,PATO:0001552,decreased sensitivity of a process,exact
+increased sensitivity of a process to oxygen,PATO:0001553,increased sensitivity of a process to oxygen,preferred
+high sensitivity of occurrent to oxygen,PATO:0001553,increased sensitivity of a process to oxygen,exact
+decreased sensitivity of a process to oxygen,PATO:0001554,decreased sensitivity of a process to oxygen,preferred
+low sensitivity of occurrent to oxygen,PATO:0001554,decreased sensitivity of a process to oxygen,exact
+has number of,PATO:0001555,has number of,preferred
+has or lacks parts of type,PATO:0001555,has number of,exact
+extra or missing physical or functional parts,PATO:0001555,has number of,exact
+cardinality,PATO:0001555,has number of,related
+mereological quality,PATO:0001555,has number of,exact
+number of,PATO:0001555,has number of,exact
+number,PATO:0001555,has number of,related
+lacking processual parts,PATO:0001558,lacking processual parts,preferred
+having extra function,PATO:0001559,having extra function,preferred
+having supernumerary functions,PATO:0001559,having extra function,exact
+having extra processual parts,PATO:0001561,having extra processual parts,preferred
+having supernumerary processual parts,PATO:0001561,having extra processual parts,exact
+decreased mass,PATO:0001562,decreased mass,preferred
+small mass,PATO:0001562,decreased mass,exact
+low mass,PATO:0001562,decreased mass,exact
+increased mass,PATO:0001563,increased mass,preferred
+large mass,PATO:0001563,increased mass,exact
+high mass,PATO:0001563,increased mass,exact
+extra or missing processual parts,PATO:0001564,extra or missing processual parts,preferred
+distributed,PATO:0001566,distributed,preferred
+scattered,PATO:0001566,distributed,exact
+diffuse,PATO:0001566,distributed,exact
+undistributed,PATO:0001567,undistributed,preferred
+having decreased processual parts,PATO:0001570,having decreased processual parts,preferred
+dilated,PATO:0001571,dilated,preferred
+isometrical,PATO:0001573,isometrical,preferred
+flow rate,PATO:0001574,flow rate,preferred
+decreased pressure,PATO:0001575,decreased pressure,preferred
+low pressure,PATO:0001575,decreased pressure,exact
+increased pressure,PATO:0001576,increased pressure,preferred
+high pressure,PATO:0001576,increased pressure,exact
+increased permeability,PATO:0001577,increased permeability,preferred
+high permeability,PATO:0001577,increased permeability,exact
+decreased permeability,PATO:0001578,decreased permeability,preferred
+low permeability,PATO:0001578,decreased permeability,exact
+contractility,PATO:0001579,contractility,preferred
+increased contractility,PATO:0001580,increased contractility,preferred
+high contractility,PATO:0001580,increased contractility,exact
+decreased contractility,PATO:0001581,decreased contractility,preferred
+low contractility,PATO:0001581,decreased contractility,exact
+decreased variability,PATO:0001583,decreased variability,preferred
+low variability,PATO:0001583,decreased variability,exact
+increased variability,PATO:0001584,increased variability,preferred
+high variability,PATO:0001584,increased variability,exact
+conductivity,PATO:0001585,conductivity,preferred
+variability of rate,PATO:0001586,variability of rate,preferred
+increased variability of rate,PATO:0001587,increased variability of rate,preferred
+high variability of rate,PATO:0001587,increased variability of rate,exact
+decreased variability of rate,PATO:0001588,decreased variability of rate,preferred
+low variability of rate,PATO:0001588,decreased variability of rate,exact
+overlap with,PATO:0001590,overlap with,preferred
+overlap,PATO:0001590,overlap with,exact
+curvature,PATO:0001591,curvature,preferred
+increased curvature,PATO:0001592,increased curvature,preferred
+decreased curvature,PATO:0001593,decreased curvature,preferred
+arched,PATO:0001594,arched,preferred
+depth,PATO:0001595,depth,preferred
+increased depth,PATO:0001596,increased depth,preferred
+deep,PATO:0001596,increased depth,exact
+everted,PATO:0001597,everted,preferred
+protruding,PATO:0001598,protruding,preferred
+relational protruding quality,PATO:0001598,protruding,exact
+protruding,PATO:0001598,protruding,exact
+rotated,PATO:0001599,rotated,preferred
+rotation,PATO:0001599,rotated,exact
+posteriorly rotated,PATO:0001600,posteriorly rotated,preferred
+anteriorly rotated,PATO:0001601,anteriorly rotated,preferred
+distended,PATO:0001602,distended,preferred
+expanded,PATO:0001602,distended,related
+increased life span,PATO:0001603,increased life span,preferred
+high life span,PATO:0001603,increased life span,exact
+decreased life span,PATO:0001604,decreased life span,preferred
+low life span,PATO:0001604,decreased life span,exact
+disheveled,PATO:0001605,disheveled,preferred
+greasy,PATO:0001606,greasy,preferred
+matted,PATO:0001607,matted,preferred
+patchy,PATO:0001608,patchy,preferred
+sparse,PATO:0001609,sparse,preferred
+variability of color,PATO:0001611,variability of color,preferred
+increased variability of color,PATO:0001612,increased variability of color,preferred
+high variability of color,PATO:0001612,increased variability of color,exact
+decreased variability of color,PATO:0001613,decreased variability of color,preferred
+low variability of color,PATO:0001613,decreased variability of color,exact
+invariant color,PATO:0001614,invariant color,preferred
+variant color,PATO:0001615,variant color,preferred
+deformed,PATO:0001617,deformed,preferred
+disfigured,PATO:0001617,deformed,related
+distorted,PATO:0001617,deformed,related
+increased tonicity,PATO:0001618,increased tonicity,preferred
+high tonicity,PATO:0001618,increased tonicity,exact
+decreased tonicity,PATO:0001619,decreased tonicity,preferred
+low tonicity,PATO:0001619,decreased tonicity,exact
+turgor,PATO:0001620,turgor,preferred
+decreased turgor,PATO:0001621,decreased turgor,preferred
+low turgor,PATO:0001621,decreased turgor,exact
+increased turgor,PATO:0001622,increased turgor,preferred
+high turgor,PATO:0001622,increased turgor,exact
+atrophied,PATO:0001623,atrophied,preferred
+atrophic,PATO:0001623,atrophied,exact
+decreased functionality,PATO:0001624,decreased functionality,preferred
+dysfunctional,PATO:0001624,decreased functionality,broad
+having decreased function,PATO:0001624,decreased functionality,exact
+lacks function of type,PATO:0001624,decreased functionality,exact
+low functionality,PATO:0001624,decreased functionality,exact
+partial functionality,PATO:0001624,decreased functionality,exact
+impaired,PATO:0001624,decreased functionality,related
+dysfunction,PATO:0001624,decreased functionality,broad
+increased functionality,PATO:0001625,increased functionality,preferred
+high functionality,PATO:0001625,increased functionality,exact
+sufficiency,PATO:0001626,sufficiency,preferred
+adequacy,PATO:0001626,sufficiency,related
+sufficient,PATO:0001627,sufficient,preferred
+adequate,PATO:0001627,sufficient,related
+insufficient,PATO:0001628,insufficient,preferred
+inadequate,PATO:0001628,insufficient,related
+aggregated,PATO:0001629,aggregated,preferred
+clumped,PATO:0001629,aggregated,exact
+clustered,PATO:0001629,aggregated,exact
+dispersed,PATO:0001630,dispersed,preferred
+anterior to,PATO:0001632,anterior to,preferred
+preceding,PATO:0001632,anterior to,exact
+posterior to,PATO:0001633,posterior to,preferred
+posterior (human torso),PATO:0001633,posterior to,exact
+superior (human head),PATO:0001633,posterior to,exact
+necessity (continuant),PATO:0001634,necessity (continuant),preferred
+necessary (continuant),PATO:0001635,necessary (continuant),preferred
+unnecessary (continuant),PATO:0001636,unnecessary (continuant),preferred
+necessity of occurrent,PATO:0001637,necessity of occurrent,preferred
+necessary (occurrent),PATO:0001638,necessary (occurrent),preferred
+unnecessary (occurrent),PATO:0001639,unnecessary (occurrent),preferred
+stubby,PATO:0001643,stubby,preferred
+protruding into,PATO:0001645,protruding into,preferred
+protruding out of,PATO:0001646,protruding out of,preferred
+exits through,PATO:0001646,protruding out of,related
+extruding from,PATO:0001646,protruding out of,exact
+exposed,PATO:0001646,protruding out of,related
+circumference,PATO:0001648,circumference,preferred
+curved lateral,PATO:0001649,curved lateral,preferred
+increased resistance to,PATO:0001650,increased resistance to,preferred
+increased resistance,PATO:0001650,increased resistance to,exact
+high resistance to,PATO:0001650,increased resistance to,exact
+decreased resistance to,PATO:0001651,decreased resistance to,preferred
+low resistance to,PATO:0001651,decreased resistance to,exact
+decreased resistance,PATO:0001651,decreased resistance to,exact
+alignment,PATO:0001652,alignment,preferred
+aligned with,PATO:0001653,aligned with,preferred
+aligned,PATO:0001653,aligned with,exact
+aligned to,PATO:0001653,aligned with,related
+misaligned with,PATO:0001654,misaligned with,preferred
+unaligned with,PATO:0001654,misaligned with,exact
+misaligned,PATO:0001654,misaligned with,exact
+osmolarity,PATO:0001655,osmolarity,preferred
+decreased osmolarity,PATO:0001656,decreased osmolarity,preferred
+low osmolarity,PATO:0001656,decreased osmolarity,exact
+increased osmolarity,PATO:0001657,increased osmolarity,preferred
+high osmolarity,PATO:0001657,increased osmolarity,exact
+dorsally rotated,PATO:0001658,dorsally rotated,preferred
+ventrally rotated,PATO:0001659,ventrally rotated,preferred
+fragility,PATO:0001662,fragility,preferred
+increased solubility,PATO:0001663,increased solubility,preferred
+high solubility,PATO:0001663,increased solubility,exact
+decreased solubility,PATO:0001664,decreased solubility,preferred
+low solubility,PATO:0001664,decreased solubility,exact
+superficial,PATO:0001665,superficial,preferred
+superficial to,PATO:0001665,superficial,exact
+attached to,PATO:0001667,attached to,preferred
+attached,PATO:0001667,attached to,exact
+affixed to,PATO:0001667,attached to,related
+associated with,PATO:0001668,associated with,preferred
+associated,PATO:0001668,associated with,exact
+increased susceptibility toward,PATO:0001669,increased susceptibility toward,preferred
+high susceptibility toward,PATO:0001669,increased susceptibility toward,exact
+increased susceptibility,PATO:0001669,increased susceptibility toward,exact
+decreased susceptibility toward,PATO:0001670,decreased susceptibility toward,preferred
+decreased susceptibility,PATO:0001670,decreased susceptibility toward,exact
+low susceptibility toward,PATO:0001670,decreased susceptibility toward,exact
+increased distribution,PATO:0001671,increased distribution,preferred
+high distribution,PATO:0001671,increased distribution,exact
+decreased distribution,PATO:0001672,decreased distribution,preferred
+low distribution,PATO:0001672,decreased distribution,exact
+cystic,PATO:0001673,cystic,preferred
+cysts,PATO:0001673,cystic,narrow
+catalytic (activity) concentration,PATO:0001674,catalytic (activity) concentration,preferred
+decreased efficiency,PATO:0001675,decreased efficiency,preferred
+low efficiency,PATO:0001675,decreased efficiency,exact
+increased efficiency,PATO:0001676,increased efficiency,preferred
+high efficiency,PATO:0001676,increased efficiency,exact
+inefficient,PATO:0001677,inefficient,preferred
+efficient,PATO:0001678,efficient,preferred
+specific volume,PATO:0001679,specific volume,preferred
+molar volume,PATO:0001680,molar volume,preferred
+molar mass,PATO:0001681,molar mass,preferred
+magnetism,PATO:0001682,magnetism,preferred
+increased magnetism,PATO:0001683,increased magnetism,preferred
+high magnetism,PATO:0001683,increased magnetism,exact
+decreased magnetism,PATO:0001684,decreased magnetism,preferred
+low magnetism,PATO:0001684,decreased magnetism,exact
+magnetic,PATO:0001685,magnetic,preferred
+non-magnetic,PATO:0001686,non-magnetic,preferred
+elevation,PATO:0001687,elevation,preferred
+increased elevation,PATO:0001688,increased elevation,preferred
+elevated,PATO:0001688,increased elevation,related
+high elevation,PATO:0001688,increased elevation,exact
+decreased elevation,PATO:0001689,decreased elevation,preferred
+low elevation,PATO:0001689,decreased elevation,exact
+contractile,PATO:0001690,contractile,preferred
+non-contractile,PATO:0001691,non-contractile,preferred
+increased viscosity,PATO:0001693,increased viscosity,preferred
+high viscosity,PATO:0001693,increased viscosity,exact
+decreased viscosity,PATO:0001694,decreased viscosity,preferred
+low viscosity,PATO:0001694,decreased viscosity,exact
+increased fecundity,PATO:0001695,increased fecundity,preferred
+high fecundity,PATO:0001695,increased fecundity,exact
+decreased fecundity,PATO:0001696,decreased fecundity,preferred
+low fecundity,PATO:0001696,decreased fecundity,exact
+decreased photosensitivity,PATO:0001697,decreased photosensitivity,preferred
+low photosensitivity,PATO:0001697,decreased photosensitivity,exact
+increased photosensitivity,PATO:0001698,increased photosensitivity,preferred
+high photosensitivity,PATO:0001698,increased photosensitivity,exact
+regular sleep pattern,PATO:0001699,regular sleep pattern,preferred
+irregular sleep pattern,PATO:0001700,irregular sleep pattern,preferred
+mature,PATO:0001701,mature,preferred
+saturated violet,PATO:0001702,saturated violet,preferred
+bright violet,PATO:0001702,saturated violet,related
+desaturated violet,PATO:0001703,desaturated violet,preferred
+pale violet,PATO:0001703,desaturated violet,exact
+light violet,PATO:0001704,light violet,preferred
+dark violet,PATO:0001705,dark violet,preferred
+behavioural inactive,PATO:0001706,behavioural inactive,preferred
+behavioural active,PATO:0001707,behavioural active,preferred
+1-D extent,PATO:0001708,1-D extent,preferred
+1-D size,PATO:0001708,1-D extent,exact
+2-D extent,PATO:0001709,2-D extent,preferred
+2-D size,PATO:0001709,2-D extent,exact
+3-D extent,PATO:0001710,3-D extent,preferred
+3D size,PATO:0001710,3-D extent,exact
+perimeter,PATO:0001711,perimeter,preferred
+increased perimeter,PATO:0001712,increased perimeter,preferred
+decreased perimeter,PATO:0001713,decreased perimeter,preferred
+increased diameter,PATO:0001714,increased diameter,preferred
+decreased diameter,PATO:0001715,decreased diameter,preferred
+non-fragile,PATO:0001716,non-fragile,preferred
+strong,PATO:0001716,non-fragile,related
+tough,PATO:0001716,non-fragile,related
+resilient,PATO:0001716,non-fragile,related
+radiation emitting intensity quality,PATO:0001717,radiation emitting intensity quality,preferred
+luminance,PATO:0001718,luminance,preferred
+receptivity,PATO:0001719,receptivity,preferred
+female receptivity,PATO:0001720,female receptivity,preferred
+male receptivity,PATO:0001721,male receptivity,preferred
+increased female receptivity,PATO:0001723,increased female receptivity,preferred
+high female receptivity,PATO:0001723,increased female receptivity,exact
+decreased female receptivity,PATO:0001724,decreased female receptivity,preferred
+low female receptivity,PATO:0001724,decreased female receptivity,exact
+increased male receptivity,PATO:0001725,increased male receptivity,preferred
+high male receptivity,PATO:0001725,increased male receptivity,exact
+decreased male receptivity,PATO:0001726,decreased male receptivity,preferred
+low male receptivity,PATO:0001726,decreased male receptivity,exact
+disposition,PATO:0001727,disposition,preferred
+tendency,PATO:0001727,disposition,related
+multi-cellular organismal disposition,PATO:0001728,multi-cellular organismal disposition,preferred
+shedability,PATO:0001729,shedability,preferred
+deciduous (generic),PATO:0001730,deciduous (generic),preferred
+deciduous (plant),PATO:0001731,deciduous (plant),preferred
+non-deciduous (any body part),PATO:0001732,non-deciduous (any body part),preferred
+evergreen (plant),PATO:0001733,evergreen (plant),preferred
+semi-deciduous(plant),PATO:0001734,semi-deciduous(plant),preferred
+liquid configuration,PATO:0001735,liquid configuration,preferred
+liquid,PATO:0001735,liquid configuration,exact
+solid configuration,PATO:0001736,solid configuration,preferred
+solid,PATO:0001736,solid configuration,exact
+gaseus configuration,PATO:0001737,gaseus configuration,preferred
+gas,PATO:0001737,gaseus configuration,exact
+dissociated from,PATO:0001738,dissociated from,preferred
+dissociated,PATO:0001738,dissociated from,exact
+radiation quality,PATO:0001739,radiation quality,preferred
+activity (of a radionuclide),PATO:0001740,activity (of a radionuclide),preferred
+radioactivity,PATO:0001740,activity (of a radionuclide),exact
+radioactive,PATO:0001741,radioactive,preferred
+increased radioactivity,PATO:0001742,increased radioactivity,preferred
+high radioactivity,PATO:0001742,increased radioactivity,exact
+decreased radioactivity,PATO:0001743,decreased radioactivity,preferred
+low radioactivity,PATO:0001743,decreased radioactivity,exact
+irradiated,PATO:0001744,irradiated,preferred
+radiation exposed,PATO:0001744,irradiated,exact
+invaginated,PATO:0001748,invaginated,preferred
+paedomorphic growth,PATO:0001749,paedomorphic growth,preferred
+pedomorphic growth,PATO:0001749,paedomorphic growth,exact
+hypoplastic growth,PATO:0001749,paedomorphic growth,exact
+postdisplaced growth,PATO:0001750,postdisplaced growth,preferred
+progenetic growth,PATO:0001751,progenetic growth,preferred
+peramorphic growth,PATO:0001752,peramorphic growth,preferred
+hyperplastic growth,PATO:0001752,peramorphic growth,exact
+accelerated growth,PATO:0001753,accelerated growth,preferred
+predisplaced growth,PATO:0001754,predisplaced growth,preferred
+precocious growth,PATO:0001754,predisplaced growth,exact
+hypermorphic growth,PATO:0001755,hypermorphic growth,preferred
+heat conductivity,PATO:0001756,heat conductivity,preferred
+thermal conduction,PATO:0001756,heat conductivity,exact
+electrical conductivity,PATO:0001757,electrical conductivity,preferred
+nerve conductivity,PATO:0001758,nerve conductivity,preferred
+granular,PATO:0001759,granular,preferred
+female semi-fertile,PATO:0001760,female semi-fertile,preferred
+male semi-fertile,PATO:0001761,male semi-fertile,preferred
+male semi-sterile,PATO:0001762,male semi-sterile,preferred
+female semi-sterile,PATO:0001763,female semi-sterile,preferred
+increased age,PATO:0001764,increased age,preferred
+high age,PATO:0001764,increased age,exact
+decreased age,PATO:0001765,decreased age,preferred
+low age,PATO:0001765,decreased age,exact
+semi-fertile,PATO:0001767,semi-fertile,preferred
+semi-lethal (sensu genetics),PATO:0001768,semi-lethal (sensu genetics),preferred
+positional polarity,PATO:0001769,positional polarity,preferred
+cellular polarity,PATO:0001769,positional polarity,related
+semi-viable,PATO:0001770,semi-viable,preferred
+surrounding,PATO:0001772,surrounding,preferred
+encircling,PATO:0001772,surrounding,exact
+wrapping,PATO:0001772,surrounding,exact
+enclosing,PATO:0001772,surrounding,exact
+monophasic,PATO:0001773,monophasic,preferred
+polyphasic,PATO:0001774,polyphasic,preferred
+dorsal-ventral polarity,PATO:0001775,dorsal-ventral polarity,preferred
+increased flexibility,PATO:0001776,increased flexibility,preferred
+high flexibility,PATO:0001776,increased flexibility,exact
+decreased flexibility,PATO:0001777,decreased flexibility,preferred
+low flexibility,PATO:0001777,decreased flexibility,exact
+increased strength,PATO:0001778,increased strength,preferred
+high strength,PATO:0001778,increased strength,exact
+decreased strength,PATO:0001779,decreased strength,preferred
+weak,PATO:0001779,decreased strength,exact
+dystrophic,PATO:0001780,dystrophic,preferred
+dystrophied,PATO:0001780,dystrophic,exact
+dystrophy,PATO:0001780,dystrophic,related
+irregular thickness,PATO:0001781,irregular thickness,preferred
+increased intensity,PATO:0001782,increased intensity,preferred
+high intensity,PATO:0001782,increased intensity,exact
+decreased intensity,PATO:0001783,decreased intensity,preferred
+low intensity,PATO:0001783,decreased intensity,exact
+bifurcated,PATO:0001784,bifurcated,preferred
+bifid,PATO:0001784,bifurcated,exact
+forked,PATO:0001784,bifurcated,related
+splayed,PATO:0001785,splayed,preferred
+split,PATO:0001786,split,preferred
+divided,PATO:0001786,split,related
+subdivided,PATO:0001786,split,related
+septate,PATO:0001786,split,narrow
+forked,PATO:0001786,split,related
+clefted,PATO:0001786,split,exact
+rotational curvature,PATO:0001787,rotational curvature,preferred
+increased mass density,PATO:0001788,increased mass density,preferred
+high density,PATO:0001788,increased mass density,exact
+domed,PATO:0001789,domed,preferred
+decreased mass density,PATO:0001790,decreased mass density,preferred
+low density,PATO:0001790,decreased mass density,exact
+multi-localised,PATO:0001791,multi-localised,preferred
+multi-focal,PATO:0001791,multi-localised,exact
+left side of,PATO:0001792,left side of,preferred
+right side of,PATO:0001793,right side of,preferred
+coiling,PATO:0001794,coiling,preferred
+increased coiling,PATO:0001795,increased coiling,preferred
+high coiling,PATO:0001795,increased coiling,exact
+decreased coiling,PATO:0001796,decreased coiling,preferred
+low coiling,PATO:0001796,decreased coiling,exact
+kinked,PATO:0001798,kinked,preferred
+tightly curled,PATO:0001798,kinked,related
+twisted,PATO:0001798,kinked,related
+ruffled,PATO:0001799,ruffled,preferred
+water composition,PATO:0001800,water composition,preferred
+decreased water composition,PATO:0001801,decreased water composition,preferred
+dehydrated,PATO:0001801,decreased water composition,exact
+dry,PATO:0001801,decreased water composition,related
+loose,PATO:0001802,loose,preferred
+phototoxic,PATO:0001803,phototoxic,preferred
+scaly,PATO:0001804,scaly,preferred
+squamous,PATO:0001804,scaly,related
+flaky,PATO:0001805,flaky,preferred
+sensitivity to irradiation,PATO:0001806,sensitivity to irradiation,preferred
+decreased sensitivity to irradiation,PATO:0001807,decreased sensitivity to irradiation,preferred
+low sensitivity to irradiation,PATO:0001807,decreased sensitivity to irradiation,exact
+increased sensitivity to irradiation,PATO:0001808,increased sensitivity to irradiation,preferred
+high sensitivity to irradiation,PATO:0001808,increased sensitivity to irradiation,exact
+tight,PATO:0001809,tight,preferred
+wrinkled,PATO:0001810,wrinkled,preferred
+atonicity,PATO:0001813,atonicity,preferred
+dystonicity,PATO:0001814,dystonicity,preferred
+fatigability,PATO:0001815,fatigability,preferred
+increased fatigability,PATO:0001816,increased fatigability,preferred
+high fatigability,PATO:0001816,increased fatigability,exact
+decreased fatigability,PATO:0001817,decreased fatigability,preferred
+low fatigability,PATO:0001817,decreased fatigability,exact
+progressive,PATO:0001818,progressive,preferred
+atretic,PATO:0001819,atretic,preferred
+atresia,PATO:0001819,atretic,exact
+imperforate,PATO:0001821,imperforate,preferred
+unperforated,PATO:0001821,imperforate,exact
+wetness,PATO:0001822,wetness,preferred
+wet,PATO:0001823,wet,preferred
+dry,PATO:0001824,dry,preferred
+increased wetness,PATO:0001825,increased wetness,preferred
+decreased wetness,PATO:0001826,decreased wetness,preferred
+low wetness,PATO:0001826,decreased wetness,exact
+pseudohermaphrodite,PATO:0001827,pseudohermaphrodite,preferred
+male pseudohermaphrodite,PATO:0001828,male pseudohermaphrodite,preferred
+female pseudohermaphrodite,PATO:0001829,female pseudohermaphrodite,preferred
+decreased female fertility,PATO:0001830,decreased female fertility,preferred
+low female fertility,PATO:0001830,decreased female fertility,exact
+increased female fertility,PATO:0001831,increased female fertility,preferred
+high female fertility,PATO:0001831,increased female fertility,exact
+increased male fertility,PATO:0001832,increased male fertility,preferred
+high male fertility,PATO:0001832,increased male fertility,exact
+decreased male fertility,PATO:0001833,decreased male fertility,preferred
+low male fertility,PATO:0001833,decreased male fertility,exact
+decreased fertility,PATO:0001834,decreased fertility,preferred
+low fertility,PATO:0001834,decreased fertility,exact
+increased fertility,PATO:0001835,increased fertility,preferred
+high fertility,PATO:0001835,increased fertility,exact
+congested,PATO:0001836,congested,preferred
+decreased fluid flow,PATO:0001838,decreased fluid flow,preferred
+low flow,PATO:0001838,decreased fluid flow,exact
+increased fluid flow,PATO:0001839,increased fluid flow,preferred
+high flow,PATO:0001839,increased fluid flow,exact
+remittent intensity,PATO:0001841,remittent intensity,preferred
+acidity,PATO:0001842,acidity,preferred
+pH,PATO:0001842,acidity,exact
+decreased acidity,PATO:0001843,decreased acidity,preferred
+low acidity,PATO:0001843,decreased acidity,exact
+increased acidity,PATO:0001844,increased acidity,preferred
+high acidity,PATO:0001844,increased acidity,exact
+irregular rhythm,PATO:0001845,irregular rhythm,preferred
+tangled,PATO:0001846,tangled,preferred
+constricted,PATO:0001847,constricted,preferred
+stenosis,PATO:0001847,constricted,exact
+stenotic,PATO:0001847,constricted,exact
+stricture,PATO:0001847,constricted,exact
+asymmetrically curved,PATO:0001848,asymmetrically curved,preferred
+abrased,PATO:0001849,abrased,preferred
+scarred,PATO:0001850,scarred,preferred
+swollen,PATO:0001851,swollen,preferred
+swelling,PATO:0001851,swollen,narrow
+dislocated,PATO:0001852,dislocated,preferred
+relational dislocated quality,PATO:0001852,dislocated,exact
+luxated,PATO:0001852,dislocated,exact
+dislocation,PATO:0001852,dislocated,exact
+luxation,PATO:0001852,dislocated,exact
+hydrocephalic,PATO:0001853,hydrocephalic,preferred
+vertical,PATO:0001854,vertical,preferred
+horizontal,PATO:0001855,horizontal,preferred
+introverted,PATO:0001856,introverted,preferred
+concave,PATO:0001857,concave,preferred
+partially paralysed,PATO:0001858,partially paralysed,preferred
+increased coordination,PATO:0001859,increased coordination,preferred
+high coordination,PATO:0001859,increased coordination,exact
+decreased coordination,PATO:0001860,decreased coordination,preferred
+low coordination,PATO:0001860,decreased coordination,exact
+fasciculated,PATO:0001861,fasciculated,preferred
+fascicled,PATO:0001861,fasciculated,exact
+lack of fertility in offspring,PATO:0001862,lack of fertility in offspring,preferred
+grandchildless,PATO:0001862,lack of fertility in offspring,related
+chronic,PATO:0001863,chronic,preferred
+spheroid,PATO:0001865,spheroid,preferred
+sphericality,PATO:0001865,spheroid,related
+prolate,PATO:0001866,prolate,preferred
+prolate spheroid,PATO:0001866,prolate,related
+rectangular,PATO:0001867,rectangular,preferred
+autofluorescence,PATO:0001868,autofluorescence,preferred
+pathological,PATO:0001869,pathological,preferred
+crescent-shaped,PATO:0001870,crescent-shaped,preferred
+crescentic,PATO:0001870,crescent-shaped,exact
+lunate,PATO:0001870,crescent-shaped,related
+bow-shaped,PATO:0001870,crescent-shaped,related
+reniform,PATO:0001871,reniform,preferred
+bean shaped,PATO:0001871,reniform,related
+kidney-shaped,PATO:0001871,reniform,exact
+cuboid,PATO:0001872,cuboid,preferred
+block-like,PATO:0001872,cuboid,related
+cuboidal,PATO:0001872,cuboid,exact
+cylindrical,PATO:0001873,cylindrical,preferred
+rod-like,PATO:0001873,cylindrical,exact
+rod-shaped,PATO:0001873,cylindrical,exact
+tubulate,PATO:0001873,cylindrical,narrow
+discoid,PATO:0001874,discoid,preferred
+disc-shaped,PATO:0001874,discoid,exact
+disk-shaped,PATO:0001874,discoid,exact
+triangular,PATO:0001875,triangular,preferred
+triangle-shaped,PATO:0001875,triangular,related
+delta shaped,PATO:0001875,triangular,related
+deltoid,PATO:0001875,triangular,exact
+triangle,PATO:0001875,triangular,related
+dumbbell-shaped,PATO:0001876,dumbbell-shaped,preferred
+lanceolate,PATO:0001877,lanceolate,preferred
+spear-shaped,PATO:0001877,lanceolate,exact
+sigmoid,PATO:0001878,sigmoid,preferred
+S-shaped,PATO:0001878,sigmoid,exact
+sigmoidal,PATO:0001878,sigmoid,exact
+U-shaped,PATO:0001879,U-shaped,preferred
+horseshoe shaped,PATO:0001879,U-shaped,exact
+horseshoe,PATO:0001879,U-shaped,narrow
+caudate,PATO:0001880,caudate,preferred
+tailed,PATO:0001880,caudate,related
+caudal,PATO:0001880,caudate,exact
+arrow-shaped,PATO:0001881,arrow-shaped,preferred
+sagittate,PATO:0001881,arrow-shaped,exact
+limaciform,PATO:0001882,limaciform,preferred
+clavate,PATO:0001883,clavate,preferred
+club-like,PATO:0001883,clavate,exact
+club-shaped,PATO:0001883,clavate,exact
+clubbed,PATO:0001883,clavate,exact
+hydrophobicity,PATO:0001884,hydrophobicity,preferred
+hydrophobic,PATO:0001885,hydrophobic,preferred
+hydrophilicity,PATO:0001886,hydrophilicity,preferred
+hydrophilic,PATO:0001887,hydrophilic,preferred
+miscibility,PATO:0001888,miscibility,preferred
+scalloped,PATO:0001889,scalloped,preferred
+crenate,PATO:0001889,scalloped,exact
+crenulate,PATO:0001889,scalloped,exact
+tripartite,PATO:0001890,tripartite,preferred
+trifurcate,PATO:0001890,tripartite,exact
+ovate,PATO:0001891,ovate,preferred
+oval,PATO:0001891,ovate,exact
+ovoid,PATO:0001891,ovate,exact
+eccentric,PATO:0001891,ovate,related
+egg-shaped,PATO:0001891,ovate,exact
+decreased odor,PATO:0001892,decreased odor,preferred
+increased odor,PATO:0001893,increased odor,preferred
+phenotypic sex,PATO:0001894,phenotypic sex,preferred
+mating type,PATO:0001895,mating type,preferred
+unlumenized,PATO:0001896,unlumenized,preferred
+lumenized,PATO:0001897,lumenized,preferred
+increased circumference,PATO:0001898,increased circumference,preferred
+decreased circumference,PATO:0001899,decreased circumference,preferred
+front,PATO:0001900,front,preferred
+back,PATO:0001901,back,preferred
+unidirectional,PATO:0001902,unidirectional,preferred
+bi-directional,PATO:0001903,bi-directional,preferred
+circling direction,PATO:0001904,circling direction,preferred
+has normal numbers of parts of type,PATO:0001905,has normal numbers of parts of type,preferred
+having physical part,PATO:0001905,has normal numbers of parts of type,exact
+movement quality,PATO:0001906,movement quality,preferred
+botryoidal,PATO:0001907,botryoidal,preferred
+multinucleate,PATO:0001908,multinucleate,preferred
+trinucleate,PATO:0001909,trinucleate,preferred
+folded,PATO:0001910,folded,preferred
+circling,PATO:0001911,circling,preferred
+physiological state,PATO:0001912,physiological state,preferred
+ictal,PATO:0001913,ictal,preferred
+non-ictal,PATO:0001914,non-ictal,preferred
+anterodorsal to,PATO:0001915,anterodorsal to,preferred
+posterodorsal to,PATO:0001916,posterodorsal to,preferred
+anteroventral to,PATO:0001917,anteroventral to,preferred
+posteroventral to,PATO:0001918,posteroventral to,preferred
+mislocalised dorsally,PATO:0001919,mislocalised dorsally,preferred
+mislocalised ventrally,PATO:0001920,mislocalised ventrally,preferred
+mislocalised anteriorly,PATO:0001921,mislocalised anteriorly,preferred
+mislocalised posteriorly,PATO:0001922,mislocalised posteriorly,preferred
+mislocalised laterally,PATO:0001923,mislocalised laterally,preferred
+mislocalised medially,PATO:0001924,mislocalised medially,preferred
+surface feature shape,PATO:0001925,surface feature shape,preferred
+increased fluorescence,PATO:0001926,increased fluorescence,preferred
+high fluorescence,PATO:0001926,increased fluorescence,exact
+decreased fluorescence,PATO:0001927,decreased fluorescence,preferred
+low fluorescence,PATO:0001927,decreased fluorescence,exact
+blistered,PATO:0001928,blistered,preferred
+blistering,PATO:0001928,blistered,narrow
+variability of shape,PATO:0001929,variability of shape,preferred
+variant shape,PATO:0001930,variant shape,preferred
+invariant shape,PATO:0001931,invariant shape,preferred
+alternate placement,PATO:0001932,alternate placement,preferred
+opposite,PATO:0001933,opposite,preferred
+orbicular,PATO:0001934,orbicular,preferred
+obtuse,PATO:0001935,obtuse,preferred
+roundish,PATO:0001935,obtuse,exact
+obovate,PATO:0001936,obovate,preferred
+obovoid,PATO:0001936,obovate,related
+spatulate,PATO:0001937,spatulate,preferred
+spathulate,PATO:0001937,spatulate,exact
+rhomboid,PATO:0001938,rhomboid,preferred
+gigantic,PATO:0001940,gigantic,preferred
+giant,PATO:0001940,gigantic,exact
+yellow green,PATO:0001941,yellow green,preferred
+brown green,PATO:0001942,brown green,preferred
+olive green,PATO:0001942,brown green,exact
+lilac,PATO:0001943,lilac,preferred
+yellow orange,PATO:0001944,yellow orange,preferred
+ochre,PATO:0001945,ochre,preferred
+banded,PATO:0001946,banded,preferred
+striped,PATO:0001946,banded,exact
+netted,PATO:0001947,netted,preferred
+reticulated,PATO:0001947,netted,exact
+net-like,PATO:0001947,netted,exact
+furrowed,PATO:0001948,furrowed,preferred
+fluted,PATO:0001948,furrowed,related
+pointleted,PATO:0001949,pointleted,preferred
+blunt,PATO:0001950,blunt,preferred
+whorled,PATO:0001951,whorled,preferred
+distichous,PATO:0001952,distichous,preferred
+decussate,PATO:0001953,decussate,preferred
+intersecting,PATO:0001953,decussate,exact
+crosscutting,PATO:0001953,decussate,exact
+intercrossing,PATO:0001953,decussate,exact
+subulate,PATO:0001954,subulate,preferred
+awl-shaped,PATO:0001954,subulate,exact
+needle-like,PATO:0001954,subulate,exact
+cuneate,PATO:0001955,cuneate,preferred
+wedge-shaped,PATO:0001955,cuneate,exact
+variability of size,PATO:0001956,variability of size,preferred
+decreased variability of size,PATO:0001957,decreased variability of size,preferred
+low variability of size,PATO:0001957,decreased variability of size,exact
+increased variability of size,PATO:0001958,increased variability of size,preferred
+high variability of size,PATO:0001958,increased variability of size,exact
+defasciculated,PATO:0001959,defasciculated,preferred
+interdigitated,PATO:0001960,interdigitated,preferred
+in contact with,PATO:0001961,in contact with,preferred
+contiguous,PATO:0001961,in contact with,related
+involute,PATO:0001962,involute,preferred
+revolute,PATO:0001963,revolute,preferred
+circinate,PATO:0001964,circinate,preferred
+reclinate,PATO:0001965,reclinate,preferred
+convolute,PATO:0001966,convolute,preferred
+actinodromous,PATO:0001967,actinodromous,preferred
+parallelodromous,PATO:0001968,parallelodromous,preferred
+craspedodromous,PATO:0001969,craspedodromous,preferred
+brochidodromous,PATO:0001970,brochidodromous,preferred
+cladodromous,PATO:0001971,cladodromous,preferred
+reticulodromous,PATO:0001972,reticulodromous,preferred
+cuspidate,PATO:0001973,cuspidate,preferred
+retuse,PATO:0001974,retuse,preferred
+unserrated,PATO:0001975,unserrated,preferred
+smooth,PATO:0001975,unserrated,related
+serration,PATO:0001976,serration,preferred
+angular,PATO:0001977,angular,preferred
+angulate,PATO:0001977,angular,exact
+cut,PATO:0001978,cut,preferred
+incised,PATO:0001978,cut,exact
+lobed,PATO:0001979,lobed,preferred
+digitate,PATO:0001980,digitate,preferred
+auriculate,PATO:0001981,auriculate,preferred
+attenuate,PATO:0001982,attenuate,preferred
+perfoliate,PATO:0001983,perfoliate,preferred
+decurrent,PATO:0001984,decurrent,preferred
+frozen,PATO:0001985,frozen,preferred
+dissolved,PATO:0001986,dissolved,preferred
+saccular,PATO:0001987,saccular,preferred
+sacular,PATO:0001987,saccular,exact
+quadrangular,PATO:0001988,quadrangular,preferred
+sinuous,PATO:0001989,sinuous,preferred
+twisted,PATO:0001989,sinuous,related
+duration of disease,PATO:0001990,duration of disease,preferred
+immortal,PATO:0001991,immortal,preferred
+cellularity,PATO:0001992,cellularity,preferred
+multicellular,PATO:0001993,multicellular,preferred
+unicellular,PATO:0001994,unicellular,preferred
+organismal quality,PATO:0001995,organismal quality,preferred
+decreased amount,PATO:0001997,decreased amount,preferred
+present in fewer numbers in organism,PATO:0001997,decreased amount,exact
+subnumerary,PATO:0001997,decreased amount,related
+decreased,PATO:0001997,decreased amount,related
+reduced,PATO:0001997,decreased amount,related
+decreased number,PATO:0001997,decreased amount,exact
+conspicuousness,PATO:0001998,conspicuousness,preferred
+lacks parts or has fewer parts of type,PATO:0001999,lacks parts or has fewer parts of type,preferred
+loss of,PATO:0001999,lacks parts or has fewer parts of type,exact
+lacks all parts of type,PATO:0002000,lacks all parts of type,preferred
+lacks all physical parts of type,PATO:0002000,lacks all parts of type,exact
+has fewer parts of type,PATO:0002001,has fewer parts of type,preferred
+decreased number of,PATO:0002001,has fewer parts of type,exact
+has decreased number of,PATO:0002001,has fewer parts of type,exact
+has fewer physical parts of type,PATO:0002001,has fewer parts of type,exact
+has extra parts of type,PATO:0002002,has extra parts of type,preferred
+has increased number of,PATO:0002002,has extra parts of type,exact
+having extra physical parts,PATO:0002002,has extra parts of type,exact
+increased number of,PATO:0002002,has extra parts of type,exact
+has extra parts of,PATO:0002002,has extra parts of type,exact
+having supernumerary physical parts,PATO:0002002,has extra parts of type,exact
+population quality,PATO:0002003,population quality,preferred
+concavity,PATO:0002005,concavity,preferred
+2-D shape,PATO:0002006,2-D shape,preferred
+cross-sectional,PATO:0002006,2-D shape,related
+2-D projection,PATO:0002006,2-D shape,related
+convex 3-D shape,PATO:0002007,convex 3-D shape,preferred
+concave 3-D shape,PATO:0002008,concave 3-D shape,preferred
+branchiness,PATO:0002009,branchiness,preferred
+looseness,PATO:0002010,looseness,preferred
+neoplastic,PATO:0002011,neoplastic,preferred
+tumorous,PATO:0002011,neoplastic,exact
+coating,PATO:0002012,coating,preferred
+fasciculation,PATO:0002013,fasciculation,preferred
+"structure, cavities",PATO:0002014,"structure, cavities",preferred
+magnitude,PATO:0002016,magnitude,preferred
+increased magnitude,PATO:0002017,increased magnitude,preferred
+high magnitude,PATO:0002017,increased magnitude,exact
+decreased magnitude,PATO:0002018,decreased magnitude,preferred
+low magnitude,PATO:0002018,decreased magnitude,exact
+aplastic growth,PATO:0002019,aplastic growth,preferred
+agenesis,PATO:0002019,aplastic growth,narrow
+pale pink,PATO:0002020,pale pink,preferred
+conical,PATO:0002021,conical,preferred
+cone-shaped,PATO:0002021,conical,exact
+villiform,PATO:0002022,villiform,preferred
+apical-basal polarity,PATO:0002023,apical-basal polarity,preferred
+anterior-posterior polarity,PATO:0002024,anterior-posterior polarity,preferred
+superior-caudal polarity (human torso),PATO:0002024,anterior-posterior polarity,exact
+rostral-caudal polarity,PATO:0002024,anterior-posterior polarity,exact
+external angle,PATO:0002025,external angle,preferred
+non-progressive,PATO:0002026,non-progressive,preferred
+osmolality,PATO:0002027,osmolality,preferred
+decreased osmolality,PATO:0002028,decreased osmolality,preferred
+low osmolality,PATO:0002028,decreased osmolality,exact
+increased osmolality,PATO:0002029,increased osmolality,preferred
+high osmolality,PATO:0002029,increased osmolality,exact
+specificity to,PATO:0002030,specificity to,preferred
+upturned,PATO:0002031,upturned,preferred
+forward scatter,PATO:0002032,forward scatter,preferred
+side scatter,PATO:0002033,side scatter,preferred
+undivided,PATO:0002034,undivided,preferred
+unseparated,PATO:0002034,undivided,related
+ipsilateral to,PATO:0002035,ipsilateral to,preferred
+ipsilateral,PATO:0002035,ipsilateral to,exact
+axial to,PATO:0002036,axial to,preferred
+degeneration,PATO:0002037,degeneration,preferred
+non-degenerate,PATO:0002038,non-degenerate,preferred
+not degenerate,PATO:0002038,non-degenerate,exact
+biconcave,PATO:0002039,biconcave,preferred
+biconvex,PATO:0002040,biconvex,preferred
+anterior-posterior diameter,PATO:0002041,anterior-posterior diameter,preferred
+decreased anterior-posterior diameter,PATO:0002042,decreased anterior-posterior diameter,preferred
+low anterior-posterior diameter,PATO:0002042,decreased anterior-posterior diameter,exact
+increased anterior-posterior diameter,PATO:0002043,increased anterior-posterior diameter,preferred
+high anterior-posterior diameter,PATO:0002043,increased anterior-posterior diameter,exact
+trapezoid,PATO:0002044,trapezoid,preferred
+trapezoidal,PATO:0002044,trapezoid,exact
+dendritic,PATO:0002045,dendritic,preferred
+dendroid,PATO:0002045,dendritic,exact
+dendroidal,PATO:0002045,dendritic,exact
+dendriform,PATO:0002045,dendritic,exact
+abaxial to,PATO:0002046,abaxial to,preferred
+adaxial to,PATO:0002047,adaxial to,preferred
+mosaicism,PATO:0002048,mosaicism,preferred
+heterogeneity,PATO:0002048,mosaicism,related
+lateral and rotional curvature,PATO:0002049,lateral and rotional curvature,preferred
+normal amount,PATO:0002050,normal amount,preferred
+present in normal numbers in organism,PATO:0002050,normal amount,exact
+increased occurrence,PATO:0002051,increased occurrence,preferred
+increased incidence,PATO:0002051,increased occurrence,exact
+decreased occurrence,PATO:0002052,decreased occurrence,preferred
+decreased incidence,PATO:0002052,decreased occurrence,exact
+dorso-ventrally flattened,PATO:0002053,dorso-ventrally flattened,preferred
+laterally compressed,PATO:0002054,laterally compressed,preferred
+transversely flattened,PATO:0002054,laterally compressed,related
+laterally flattened,PATO:0002054,laterally compressed,exact
+increased fragility,PATO:0002055,increased fragility,preferred
+decreased fragility,PATO:0002056,decreased fragility,preferred
+increased area,PATO:0002057,increased area,preferred
+decreased area,PATO:0002058,decreased area,preferred
+emmision wavelength,PATO:0002059,emmision wavelength,preferred
+absorption wavelength,PATO:0002060,absorption wavelength,preferred
+physical quality of a process,PATO:0002062,physical quality of a process,preferred
+columnar,PATO:0002063,columnar,preferred
+fenestrated,PATO:0002064,fenestrated,preferred
+star shaped,PATO:0002065,star shaped,preferred
+stellate,PATO:0002065,star shaped,exact
+crystal configuration,PATO:0002066,crystal configuration,preferred
+stratification,PATO:0002067,stratification,preferred
+stratified,PATO:0002068,stratified,preferred
+unstratified,PATO:0002069,unstratified,preferred
+affinity,PATO:0002070,affinity,preferred
+increased affinity,PATO:0002071,increased affinity,preferred
+decreased affinity,PATO:0002072,decreased affinity,preferred
+avidity,PATO:0002073,avidity,preferred
+increased avidity,PATO:0002074,increased avidity,preferred
+decreased avidity,PATO:0002075,decreased avidity,preferred
+movement behavioral quality,PATO:0002076,movement behavioral quality,preferred
+movement behavioural quality,PATO:0002076,movement behavioral quality,exact
+stacked,PATO:0002077,stacked,preferred
+hollow,PATO:0002078,hollow,preferred
+broken into two pieces,PATO:0002080,broken into two pieces,preferred
+shattered,PATO:0002081,shattered,preferred
+partially broken,PATO:0002082,partially broken,preferred
+altered number of,PATO:0002083,altered number of,preferred
+bullet-shaped,PATO:0002087,bullet-shaped,preferred
+monocystic,PATO:0002088,monocystic,preferred
+polycystic,PATO:0002089,polycystic,preferred
+multicystic,PATO:0002089,polycystic,exact
+adenomatous,PATO:0002090,adenomatous,preferred
+subacute,PATO:0002091,subacute,preferred
+anaplastic,PATO:0002092,anaplastic,preferred
+ballooning,PATO:0002093,ballooning,preferred
+basophilic,PATO:0002094,basophilic,preferred
+"neoplastic, non-malignant",PATO:0002096,"neoplastic, non-malignant",preferred
+benign,PATO:0002096,"neoplastic, non-malignant",related
+"neoplastic, malignant",PATO:0002097,"neoplastic, malignant",preferred
+"neoplastic, metastatic",PATO:0002098,"neoplastic, metastatic",preferred
+differentiated,PATO:0002099,differentiated,preferred
+undifferentiated,PATO:0002100,undifferentiated,preferred
+metaplastic,PATO:0002101,metaplastic,preferred
+trans-differentiated,PATO:0002101,metaplastic,related
+proliferative,PATO:0002102,proliferative,preferred
+infiltrative,PATO:0002103,infiltrative,preferred
+infiltrating,PATO:0002103,infiltrative,exact
+inflamed,PATO:0002104,inflamed,preferred
+hemorrhagic,PATO:0002105,hemorrhagic,preferred
+poorly differentiated,PATO:0002106,poorly differentiated,preferred
+peripheral,PATO:0002107,peripheral,preferred
+papillary,PATO:0002108,papillary,preferred
+caseous,PATO:0002109,caseous,preferred
+cheese-like,PATO:0002109,caseous,exact
+well differentiated,PATO:0002110,well differentiated,preferred
+moderately well differentiated,PATO:0002111,moderately well differentiated,preferred
+perforate,PATO:0002112,perforate,preferred
+permeable,PATO:0002112,perforate,related
+pierced,PATO:0002112,perforate,related
+cribriform,PATO:0002113,cribriform,preferred
+fatty,PATO:0002114,fatty,preferred
+fibrinoid,PATO:0002115,fibrinoid,preferred
+fibrinopurulent,PATO:0002116,fibrinopurulent,preferred
+glandular,PATO:0002117,glandular,preferred
+multiple,PATO:0002118,multiple,preferred
+hydropic,PATO:0002119,hydropic,preferred
+suppurative,PATO:0002120,suppurative,preferred
+purulent,PATO:0002120,suppurative,related
+trabecular,PATO:0002121,trabecular,preferred
+mixed,PATO:0002122,mixed,preferred
+minimal,PATO:0002123,minimal,preferred
+laminar,PATO:0002124,laminar,preferred
+nodular,PATO:0002125,nodular,preferred
+osseous,PATO:0002126,osseous,preferred
+bony,PATO:0002126,osseous,exact
+scirrhous,PATO:0002127,scirrhous,preferred
+serous,PATO:0002128,serous,preferred
+"neoplastic, invasive",PATO:0002129,"neoplastic, invasive",preferred
+"neoplastic, deeply invasive",PATO:0002130,"neoplastic, deeply invasive",preferred
+abduction,PATO:0002131,abduction,preferred
+"neoplastic, non-invasive",PATO:0002132,"neoplastic, non-invasive",preferred
+adduction,PATO:0002133,adduction,preferred
+fibrillary,PATO:0002134,fibrillary,preferred
+fibrillate,PATO:0002134,fibrillary,exact
+delayed closure,PATO:0002135,delayed closure,preferred
+radiopacity,PATO:0002136,radiopacity,preferred
+radiopaque,PATO:0002137,radiopaque,preferred
+edibility,PATO:0002138,edibility,preferred
+edibleness,PATO:0002138,edibility,exact
+edible,PATO:0002139,edible,preferred
+inedible,PATO:0002140,inedible,preferred
+irregular density,PATO:0002141,irregular density,preferred
+bracket,PATO:0002142,bracket,preferred
+sloped downward,PATO:0002143,sloped downward,preferred
+increased radiopacity,PATO:0002144,increased radiopacity,preferred
+decreased radiopacity,PATO:0002145,decreased radiopacity,preferred
+virulence,PATO:0002146,virulence,preferred
+reduced virulence,PATO:0002147,reduced virulence,preferred
+attenuated,PATO:0002147,reduced virulence,exact
+increased virulence,PATO:0002148,increased virulence,preferred
+ivory,PATO:0002149,ivory,preferred
+splayed caudal,PATO:0002150,splayed caudal,preferred
+splayed posterior,PATO:0002150,splayed caudal,exact
+splayed inferior (human torso),PATO:0002150,splayed caudal,exact
+splayed dorsal,PATO:0002151,splayed dorsal,preferred
+splayed posterior (human torso),PATO:0002151,splayed dorsal,related
+splayed lateral,PATO:0002152,splayed lateral,preferred
+splayed rostral,PATO:0002153,splayed rostral,preferred
+splayed anterior,PATO:0002153,splayed rostral,exact
+splayed superior (human torso),PATO:0002153,splayed rostral,exact
+splayed ventral,PATO:0002154,splayed ventral,preferred
+splayed anterior (human torso),PATO:0002154,splayed ventral,exact
+splayed inferior (human head),PATO:0002154,splayed ventral,exact
+medially rotated,PATO:0002155,medially rotated,preferred
+internally rotated,PATO:0002155,medially rotated,exact
+laterally rotated,PATO:0002156,laterally rotated,preferred
+externally rotated,PATO:0002156,laterally rotated,exact
+partially dislocated,PATO:0002157,partially dislocated,preferred
+subluxation,PATO:0002157,partially dislocated,exact
+partial dislocated towards,PATO:0002157,partially dislocated,exact
+suluxated towards,PATO:0002157,partially dislocated,exact
+bicornuate,PATO:0002161,bicornuate,preferred
+high-arched,PATO:0002162,high-arched,preferred
+herniated into,PATO:0002163,herniated into,preferred
+curved medial,PATO:0002164,curved medial,preferred
+drooping,PATO:0002165,drooping,preferred
+sagging,PATO:0002165,drooping,exact
+premature closure,PATO:0002166,premature closure,preferred
+herniated out of,PATO:0002167,herniated out of,preferred
+displaced to,PATO:0002168,displaced to,preferred
+mislocalised to,PATO:0002168,displaced to,related
+split medially,PATO:0002169,split medially,preferred
+split laterally,PATO:0002170,split laterally,preferred
+split bilaterally,PATO:0002171,split bilaterally,preferred
+split radially,PATO:0002172,split radially,preferred
+misaligned towards,PATO:0002173,misaligned towards,preferred
+misaligned away from,PATO:0002174,misaligned away from,preferred
+spatial deviation,PATO:0002175,spatial deviation,preferred
+deviation towards the lateral side,PATO:0002176,deviation towards the lateral side,preferred
+deviation towards the medial side,PATO:0002177,deviation towards the medial side,preferred
+mislocalised radially,PATO:0002178,mislocalised radially,preferred
+mislocalised proximally,PATO:0002179,mislocalised proximally,preferred
+straight,PATO:0002180,straight,preferred
+displaced,PATO:0002181,displaced,preferred
+molecular quality,PATO:0002182,molecular quality,preferred
+relational molecular quality,PATO:0002182,molecular quality,exact
+cyclicity,PATO:0002183,cyclicity,preferred
+cyclic cyclicity,PATO:0002184,cyclic cyclicity,preferred
+acyclic cyclicity,PATO:0002185,acyclic cyclicity,preferred
+polarity,PATO:0002186,polarity,preferred
+polar polarity,PATO:0002187,polar polarity,preferred
+nonpolar polarity,PATO:0002188,nonpolar polarity,preferred
+electric polarizability,PATO:0002189,electric polarizability,preferred
+aromaticity,PATO:0002190,aromaticity,preferred
+aromatic,PATO:0002191,aromatic,preferred
+non-aromatic,PATO:0002192,non-aromatic,preferred
+electric charge,PATO:0002193,electric charge,preferred
+neutral charge,PATO:0002194,neutral charge,preferred
+positive charge,PATO:0002195,positive charge,preferred
+negative charge,PATO:0002196,negative charge,preferred
+electronegativity,PATO:0002197,electronegativity,preferred
+quality of a substance,PATO:0002198,quality of a substance,preferred
+meltability,PATO:0002199,meltability,preferred
+vaporizability,PATO:0002200,vaporizability,preferred
+handedness,PATO:0002201,handedness,preferred
+left handedness,PATO:0002202,left handedness,preferred
+right handedness,PATO:0002203,right handedness,preferred
+ambidextrous handedness,PATO:0002204,ambidextrous handedness,preferred
+capacitance,PATO:0002205,capacitance,preferred
+neonatal,PATO:0002206,neonatal,preferred
+insertion depth,PATO:0002207,insertion depth,preferred
+spoon-shaped,PATO:0002208,spoon-shaped,preferred
+incisiform,PATO:0002209,incisiform,preferred
+bulbous,PATO:0002210,bulbous,preferred
+bulb-shaped,PATO:0002210,bulbous,exact
+bulblike,PATO:0002210,bulbous,exact
+swollen,PATO:0002210,bulbous,related
+recurved,PATO:0002211,recurved,preferred
+slender,PATO:0002212,slender,preferred
+gracile,PATO:0002212,slender,related
+obclavate,PATO:0002213,obclavate,preferred
+bilobed,PATO:0002214,bilobed,preferred
+falciform,PATO:0002215,falciform,preferred
+sickle-shaped,PATO:0002215,falciform,exact
+falcate,PATO:0002215,falciform,exact
+hooked,PATO:0002215,falciform,exact
+uncinate,PATO:0002215,falciform,exact
+scythe-shaped,PATO:0002215,falciform,exact
+unciform,PATO:0002215,falciform,exact
+ubiquinated,PATO:0002216,ubiquinated,preferred
+Ubiquitylation,PATO:0002216,ubiquinated,related
+nitrated,PATO:0002217,nitrated,preferred
+demyelinated,PATO:0002218,demyelinated,preferred
+fan-shaped,PATO:0002219,fan-shaped,preferred
+fan-like,PATO:0002219,fan-shaped,exact
+phosphorylated,PATO:0002220,phosphorylated,preferred
+increased phosphorylation,PATO:0002221,increased phosphorylation,preferred
+hyperphosphorylated,PATO:0002221,increased phosphorylation,exact
+decreased phosphorylation,PATO:0002222,decreased phosphorylation,preferred
+hypophosporylated,PATO:0002222,decreased phosphorylation,exact
+oxidized,PATO:0002223,oxidized,preferred
+V-shaped,PATO:0002224,V-shaped,preferred
+L-shaped,PATO:0002225,L-shaped,preferred
+subcylindrical,PATO:0002226,subcylindrical,preferred
+cup-shaped,PATO:0002227,cup-shaped,preferred
+cup-like,PATO:0002227,cup-shaped,exact
+acuminate,PATO:0002228,acuminate,preferred
+subrectangular,PATO:0002229,subrectangular,preferred
+subtriangular,PATO:0002230,subtriangular,preferred
+multifid,PATO:0002231,multifid,preferred
+semicircular,PATO:0002232,semicircular,preferred
+semicircle,PATO:0002232,semicircular,exact
+half circle,PATO:0002232,semicircular,exact
+far from,PATO:0002233,far from,preferred
+distant from,PATO:0002233,far from,exact
+remote from,PATO:0002233,far from,exact
+emarginate,PATO:0002234,emarginate,preferred
+blade-like,PATO:0002235,blade-like,preferred
+blade-shaped,PATO:0002235,blade-like,exact
+sword-like,PATO:0002235,blade-like,exact
+ensiform,PATO:0002235,blade-like,exact
+sword-shaped,PATO:0002235,blade-like,exact
+aliform,PATO:0002236,aliform,preferred
+wing-shaped,PATO:0002236,aliform,exact
+retrorse,PATO:0002237,retrorse,preferred
+antrorse,PATO:0002238,antrorse,preferred
+hourglass-shaped,PATO:0002239,hourglass-shaped,preferred
+figure 8 shaped,PATO:0002239,hourglass-shaped,exact
+teardrop-shaped,PATO:0002240,teardrop-shaped,preferred
+drop shaped,PATO:0002240,teardrop-shaped,exact
+trilobed,PATO:0002241,trilobed,preferred
+velocity,PATO:0002242,velocity,preferred
+fluid flow rate,PATO:0002243,fluid flow rate,preferred
+volumetric flow rate,PATO:0002243,fluid flow rate,exact
+volume flow rate,PATO:0002243,fluid flow rate,exact
+mass flow rate,PATO:0002244,mass flow rate,preferred
+increased force,PATO:0002245,increased force,preferred
+increased force amplitude,PATO:0002245,increased force,exact
+decreased force,PATO:0002246,decreased force,preferred
+decreased force amplitude,PATO:0002246,decreased force,exact
+degree of pigmentation,PATO:0002247,degree of pigmentation,preferred
+pigmented,PATO:0002248,pigmented,preferred
+unpigmented,PATO:0002249,unpigmented,preferred
+depigmented,PATO:0002249,unpigmented,exact
+increased pigmentation,PATO:0002250,increased pigmentation,preferred
+hyperpigmented,PATO:0002250,increased pigmentation,exact
+decreased pigmentation,PATO:0002251,decreased pigmentation,preferred
+hypopigmented,PATO:0002251,decreased pigmentation,exact
+antero-posteriorly flattened,PATO:0002252,antero-posteriorly flattened,preferred
+antero-posteriorly compressed,PATO:0002252,antero-posteriorly flattened,exact
+platelike,PATO:0002253,platelike,preferred
+plate-like,PATO:0002253,platelike,exact
+flattened,PATO:0002254,flattened,preferred
+compressed,PATO:0002254,flattened,related
+grooved,PATO:0002255,grooved,preferred
+creased,PATO:0002255,grooved,related
+channeled,PATO:0002255,grooved,related
+tricuspidate,PATO:0002256,tricuspidate,preferred
+tricuspid,PATO:0002256,tricuspidate,exact
+multicuspidate,PATO:0002257,multicuspidate,preferred
+pointed,PATO:0002258,pointed,preferred
+adjacent to,PATO:0002259,adjacent to,preferred
+vicinity of,PATO:0002259,adjacent to,exact
+near to,PATO:0002259,adjacent to,exact
+close to,PATO:0002259,adjacent to,exact
+approaches,PATO:0002259,adjacent to,exact
+semi erect,PATO:0002260,semi erect,preferred
+semi upright,PATO:0002260,semi erect,exact
+located in,PATO:0002261,located in,preferred
+phosphorylation,PATO:0002262,phosphorylation,preferred
+dephosphorylated,PATO:0002263,dephosphorylated,preferred
+organization quality,PATO:0002264,organization quality,preferred
+behavioural activity,PATO:0002265,behavioural activity,preferred
+3-D shape,PATO:0002266,3-D shape,preferred
+edge shape,PATO:0002267,edge shape,preferred
+centered,PATO:0002268,centered,preferred
+accumulation,PATO:0002269,accumulation,preferred
+pooled,PATO:0002269,accumulation,related
+increased accumulation,PATO:0002270,increased accumulation,preferred
+accumulated,PATO:0002270,increased accumulation,exact
+decreased accumulation,PATO:0002271,decreased accumulation,preferred
+parallel to,PATO:0002272,parallel to,preferred
+marbled,PATO:0002273,marbled,preferred
+mottled,PATO:0002274,mottled,preferred
+high contrast color pattern,PATO:0002275,high contrast color pattern,preferred
+barred,PATO:0002276,barred,preferred
+iridescent,PATO:0002277,iridescent,preferred
+articulated with,PATO:0002278,articulated with,preferred
+tightly articulated with,PATO:0002279,tightly articulated with,preferred
+broadly articulated with,PATO:0002280,broadly articulated with,preferred
+biscupidate,PATO:0002281,biscupidate,preferred
+bicuspid,PATO:0002281,biscupidate,exact
+increased mobility,PATO:0002282,increased mobility,preferred
+decreased mobility,PATO:0002283,decreased mobility,preferred
+tension,PATO:0002284,tension,preferred
+increased branchiness,PATO:0002285,increased branchiness,preferred
+decreased branchiness,PATO:0002286,decreased branchiness,preferred
+increased elasticity,PATO:0002287,increased elasticity,preferred
+decreased elasticity,PATO:0002288,decreased elasticity,preferred
+setose,PATO:0002289,setose,preferred
+aplastic/hypoplastic,PATO:0002290,aplastic/hypoplastic,preferred
+aplasia/hypoplasia,PATO:0002290,aplastic/hypoplastic,exact
+agenesis,PATO:0002291,agenesis,preferred
+transient,PATO:0002292,transient,preferred
+transient structure,PATO:0002292,transient,exact
+permanent,PATO:0002293,permanent,preferred
+permanent structure,PATO:0002293,permanent,exact
+scrobiculate,PATO:0002294,scrobiculate,preferred
+areolate,PATO:0002295,areolate,preferred
+foveate,PATO:0002296,foveate,preferred
+pitted,PATO:0002296,foveate,related
+foveolate,PATO:0002296,foveate,related
+decreased cellular motility,PATO:0002297,decreased cellular motility,preferred
+increased cellular motility,PATO:0002298,increased cellular motility,preferred
+tubular,PATO:0002299,tubular,preferred
+tube-shaped,PATO:0002299,tubular,exact
+tubulate,PATO:0002299,tubular,exact
+tube like,PATO:0002299,tubular,exact
+increased quality,PATO:0002300,increased quality,preferred
+decreased quality,PATO:0002301,decreased quality,preferred
+decreased process quality,PATO:0002302,decreased process quality,preferred
+decreased object quality,PATO:0002303,decreased object quality,preferred
+increased process quality,PATO:0002304,increased process quality,preferred
+increased object quality,PATO:0002305,increased object quality,preferred
+equilateral triangular,PATO:0002306,equilateral triangular,preferred
+isosceles triangular,PATO:0002307,isosceles triangular,preferred
+scalene triangular,PATO:0002308,scalene triangular,preferred
+fiber shaped,PATO:0002309,fiber shaped,preferred
+robust,PATO:0002310,robust,preferred
+fimbriated,PATO:0002311,fimbriated,preferred
+segmented,PATO:0002312,segmented,preferred
+telescopic,PATO:0002313,telescopic,preferred
+ligamentous,PATO:0002314,ligamentous,preferred
+brush-like shape,PATO:0002315,brush-like shape,preferred
+autogenous,PATO:0002316,autogenous,preferred
+free,PATO:0002316,autogenous,related
+parallelogram,PATO:0002317,parallelogram,preferred
+superelliptic,PATO:0002318,superelliptic,preferred
+Lamé curve,PATO:0002318,superelliptic,exact
+squircle,PATO:0002319,squircle,preferred
+diamond shaped,PATO:0002320,diamond shaped,preferred
+hypoelliptic,PATO:0002321,hypoelliptic,preferred
+hyperelliptic,PATO:0002322,hyperelliptic,preferred
+temporal distribution quality,PATO:0002323,temporal distribution quality,preferred
+offset quality,PATO:0002324,offset quality,preferred
+completeness,PATO:0002324,offset quality,related
+extent,PATO:0002324,offset quality,related
+onset quality,PATO:0002325,onset quality,preferred
+initiation,PATO:0002325,onset quality,related
+angle,PATO:0002326,angle,preferred
+increased angle to,PATO:0002327,increased angle to,preferred
+decreased angle to,PATO:0002328,decreased angle to,preferred
+hyponastic,PATO:0002329,hyponastic,preferred
+oblanceolate,PATO:0002330,oblanceolate,preferred
+adhesive,PATO:0002331,adhesive,preferred
+resinous,PATO:0002331,adhesive,related
+non-adhesive,PATO:0002332,non-adhesive,preferred
+non-resinous,PATO:0002332,non-adhesive,related
+increased adhesivity,PATO:0002333,increased adhesivity,preferred
+decreased adhesivity,PATO:0002334,decreased adhesivity,preferred
+tholiform,PATO:0002335,tholiform,preferred
+pyramidal,PATO:0002336,pyramidal,preferred
+lance-ovate,PATO:0002337,lance-ovate,preferred
+lanceolate-triangular,PATO:0002338,lanceolate-triangular,preferred
+hispid,PATO:0002339,hispid,preferred
+hispidulous,PATO:0002340,hispidulous,preferred
+tomentose,PATO:0002341,tomentose,preferred
+cupulate,PATO:0002342,cupulate,preferred
+decumbent,PATO:0002343,decumbent,preferred
+arachnose,PATO:0002344,arachnose,preferred
+lemon-shaped,PATO:0002345,lemon-shaped,preferred
+snowman-shaped,PATO:0002346,snowman-shaped,preferred
+obconical,PATO:0002347,obconical,preferred
+ligneous,PATO:0002348,ligneous,preferred
+basal to,PATO:0002349,basal to,preferred
+cauline to,PATO:0002350,cauline to,preferred
+fleshy,PATO:0002351,fleshy,preferred
+herbaceous,PATO:0002352,herbaceous,preferred
+activation quality,PATO:0002353,activation quality,preferred
+active,PATO:0002354,active,preferred
+inactive,PATO:0002355,inactive,preferred
+constitutively active,PATO:0002356,constitutively active,preferred
+D-shaped,PATO:0002357,D-shaped,preferred
+ridged,PATO:0002358,ridged,preferred
+ridge-like,PATO:0002358,ridged,exact
+broad,PATO:0002359,broad,preferred
+tendency,PATO:0002360,tendency,preferred
+increased tendency,PATO:0002361,increased tendency,preferred
+decreased tendency,PATO:0002362,decreased tendency,preferred
+bronze,PATO:0002363,bronze,preferred
+shortened,PATO:0002364,shortened,preferred
+intact female,PATO:0002365,intact female,preferred
+intact male,PATO:0002366,intact male,preferred
+castrated male,PATO:0002367,castrated male,preferred
+nulliparous,PATO:0002368,nulliparous,preferred
+multiparous,PATO:0002369,multiparous,preferred
+parity,PATO:0002370,parity,preferred
+primiparous,PATO:0002371,primiparous,preferred
+grand multiparous,PATO:0002372,grand multiparous,preferred
+mediolateral polarity,PATO:0002373,mediolateral polarity,preferred
+fluctuating,PATO:0002374,fluctuating,preferred
+trumpet-shaped,PATO:0002375,trumpet-shaped,preferred
+inflated,PATO:0002376,inflated,preferred
+air-filled,PATO:0002376,inflated,exact
+uninflated,PATO:0002377,uninflated,preferred
+acinus,PATO:0002378,acinus,preferred
+ovariohysterectomized female,PATO:0002379,ovariohysterectomized female,preferred
+ovariectomized female,PATO:0002380,ovariectomized female,preferred
+waxiness,PATO:0002381,waxiness,preferred
+increased waxiness,PATO:0002382,increased waxiness,preferred
+decreased waxiness,PATO:0002383,decreased waxiness,preferred
+waxy,PATO:0002384,waxy,preferred
+striate-angular,PATO:0002385,striate-angular,preferred
+anvil,PATO:0002386,anvil,preferred
+anvil shaped,PATO:0002386,anvil,exact
+peracute,PATO:0002387,peracute,preferred
+per-acute,PATO:0002387,peracute,exact
+pedunculate,PATO:0002388,pedunculate,preferred
+procumbent,PATO:0002389,procumbent,preferred
+radius,PATO:0002390,radius,preferred
+triradiate,PATO:0002391,triradiate,preferred
+diagonal to,PATO:0002392,diagonal to,preferred
+increased tolerance to,PATO:0002393,increased tolerance to,preferred
+decreased tolerance to,PATO:0002394,decreased tolerance to,preferred
+mislocalized abaxially,PATO:0002395,mislocalized abaxially,preferred
+mislocalized adaxially,PATO:0002396,mislocalized adaxially,preferred
+subcircular,PATO:0002397,subcircular,preferred
+round,PATO:0002397,subcircular,related
+rounded,PATO:0002397,subcircular,related
+anteromedially rotated,PATO:0002399,anteromedially rotated,preferred
+fusiform,PATO:0002400,fusiform,preferred
+random pattern,PATO:0002401,random pattern,preferred
+multifocal to coalescing,PATO:0002402,multifocal to coalescing,preferred
+generalized,PATO:0002403,generalized,preferred
+generalised,PATO:0002403,generalized,exact
+segmental,PATO:0002404,segmental,preferred
+friability,PATO:0002405,friability,preferred
+friable,PATO:0002406,friable,preferred
+indurated,PATO:0002407,indurated,preferred
+watery,PATO:0002408,watery,preferred
+fluid-filled,PATO:0002409,fluid-filled,preferred
+beige,PATO:0002410,beige,preferred
+yellow brown,PATO:0002411,yellow brown,preferred
+dark yellow brown,PATO:0002412,dark yellow brown,preferred
+light yellow brown,PATO:0002413,light yellow brown,preferred
+chronic-active,PATO:0002414,chronic-active,preferred
+focally extensive,PATO:0002415,focally extensive,preferred
+sunken,PATO:0002416,sunken,preferred
+transmural,PATO:0002417,transmural,preferred
+acidophilic,PATO:0002418,acidophilic,preferred
+eosinophilic,PATO:0002418,acidophilic,exact
+amphiphilic,PATO:0002420,amphiphilic,preferred
+cicatricial,PATO:0002421,cicatricial,preferred
+acinar,PATO:0002422,acinar,preferred
+papillomatous,PATO:0002423,papillomatous,preferred
+divergent from,PATO:0002424,divergent from,preferred
+exposed,PATO:0002425,exposed,preferred
+scaphoid,PATO:0002426,scaphoid,preferred
+knobbled,PATO:0002427,knobbled,preferred
+tripodal,PATO:0002428,tripodal,preferred
+x-shaped,PATO:0002429,x-shaped,preferred
+strap-shaped,PATO:0002430,strap-shaped,preferred
+waisted,PATO:0002431,waisted,preferred
+spade-shaped,PATO:0002432,spade-shaped,preferred
+sculpted surface,PATO:0002433,sculpted surface,preferred
+perpendicular to,PATO:0002434,perpendicular to,preferred
+abutting,PATO:0002435,abutting,preferred
+abut,PATO:0002435,abutting,exact
+offset,PATO:0002436,offset,preferred
+interlocked with,PATO:0002437,interlocked with,preferred
+subdermal,PATO:0002438,subdermal,preferred
+subcutaneous,PATO:0002438,subdermal,exact
+w-shaped,PATO:0002439,w-shaped,preferred
+ornamentation,PATO:0002440,ornamentation,preferred
+ornamented,PATO:0002441,ornamented,preferred
+unornamented,PATO:0002442,unornamented,preferred
+level with,PATO:0002443,level with,preferred
+mineralized,PATO:0002444,mineralized,preferred
+torsioned,PATO:0002445,torsioned,preferred
+twisted,PATO:0002445,torsioned,exact
+anchor-shaped,PATO:0002446,anchor-shaped,preferred
+quadripartite,PATO:0002447,quadripartite,preferred
+oriented towards,PATO:0002448,oriented towards,preferred
+posteromedial to,PATO:0002449,posteromedial to,preferred
+firm,PATO:0002450,firm,preferred
+sexually dimorphic,PATO:0002451,sexually dimorphic,preferred
+decondensed,PATO:0002452,decondensed,preferred
+eroding,PATO:0002453,eroding,preferred
+carpel-like,PATO:0002454,carpel-like,preferred
+corymb-like,PATO:0002455,corymb-like,preferred
+inflorescence-like,PATO:0002456,inflorescence-like,preferred
+leaf-like,PATO:0002457,leaf-like,preferred
+pin-like,PATO:0002458,pin-like,preferred
+sepal-like,PATO:0002459,sepal-like,preferred
+shriveled,PATO:0002460,shriveled,preferred
+wilty,PATO:0002461,wilty,preferred
+collagenous,PATO:0002462,collagenous,preferred
+extends to,PATO:0002463,extends to,preferred
+extends beyond,PATO:0002464,extends beyond,preferred
+prism shaped,PATO:0002465,prism shaped,preferred
+tent shaped,PATO:0002465,prism shaped,related
+keyhole shaped,PATO:0002466,keyhole shaped,preferred
+lathlike,PATO:0002467,lathlike,preferred
+distensible,PATO:0002468,distensible,preferred
+sutured to,PATO:0002469,sutured to,preferred
+transformed to,PATO:0002470,transformed to,preferred
+increased velocity,PATO:0002471,increased velocity,preferred
+decreased velocity,PATO:0002472,decreased velocity,preferred
+"neoplastic, spontaneous",PATO:0002473,"neoplastic, spontaneous",preferred
+bitter,PATO:0002474,bitter,preferred
+subterminal,PATO:0002475,subterminal,preferred
+terminal,PATO:0002476,terminal,preferred
+brittle,PATO:0002477,brittle,preferred
+transversely striated,PATO:0002478,transversely striated,preferred
+obliquely striated,PATO:0002479,obliquely striated,preferred
+poorly ossified,PATO:0002480,poorly ossified,preferred
+oblique orientation,PATO:0002481,oblique orientation,preferred
+slit-like,PATO:0002482,slit-like,preferred
+external to,PATO:0002483,external to,preferred
+inverted-V shaped,PATO:0002484,inverted-V shaped,preferred
+chevron shaped,PATO:0002484,inverted-V shaped,broad
+parallel-sided,PATO:0002485,parallel-sided,preferred
+multi-organismal process quality,PATO:0002486,multi-organismal process quality,preferred
+single organismal process quality,PATO:0002487,single organismal process quality,preferred
+overlapping,PATO:0002488,overlapping,preferred
+overlapped by,PATO:0002489,overlapped by,preferred
+anterior orientation,PATO:0002490,anterior orientation,preferred
+anteriorly directly,PATO:0002490,anterior orientation,exact
+anterodorsal orientation,PATO:0002491,anterodorsal orientation,preferred
+anterodorsally directed,PATO:0002491,anterodorsal orientation,exact
+anterolateral orientation,PATO:0002492,anterolateral orientation,preferred
+anterolaterally directed,PATO:0002492,anterolateral orientation,exact
+anteroventral orientation,PATO:0002493,anteroventral orientation,preferred
+anteroventrally directed,PATO:0002493,anteroventral orientation,exact
+distal orientation,PATO:0002494,distal orientation,preferred
+distally directed,PATO:0002494,distal orientation,exact
+dorsal orientation,PATO:0002495,dorsal orientation,preferred
+dorsally directed,PATO:0002495,dorsal orientation,exact
+dorsolateral orientation,PATO:0002496,dorsolateral orientation,preferred
+dorsolaterally directed,PATO:0002496,dorsolateral orientation,exact
+lateral orientation,PATO:0002497,lateral orientation,preferred
+laterally directed,PATO:0002497,lateral orientation,exact
+medial orientation,PATO:0002498,medial orientation,preferred
+medially directed,PATO:0002498,medial orientation,exact
+posterior orientation,PATO:0002499,posterior orientation,preferred
+posteriorly directed,PATO:0002499,posterior orientation,exact
+ventrolaterally orientation,PATO:0002500,ventrolaterally orientation,preferred
+ventrolaterally directed,PATO:0002500,ventrolaterally orientation,exact
+ventral orientation,PATO:0002501,ventral orientation,preferred
+ventrally directed,PATO:0002501,ventral orientation,exact
+transverse orientation,PATO:0002502,transverse orientation,preferred
+transversely oriented,PATO:0002502,transverse orientation,exact
+posterolateral orientation,PATO:0002503,posterolateral orientation,preferred
+posterolaterally directed,PATO:0002503,posterolateral orientation,exact
+posterodorsal orientation,PATO:0002504,posterodorsal orientation,preferred
+posterodorsally directed,PATO:0002504,posterodorsal orientation,exact
+nucleated,PATO:0002505,nucleated,preferred
+alobate,PATO:0002506,alobate,preferred
+keratinous,PATO:0002507,keratinous,preferred
+concealed,PATO:0002508,concealed,preferred
+hexagonal,PATO:0002509,hexagonal,preferred
+multipartite,PATO:0002510,multipartite,preferred
+cane-like,PATO:0002511,cane-like,preferred
+cane-shaped,PATO:0002511,cane-like,related
+confluent with,PATO:0002512,confluent with,preferred
+oblique to,PATO:0002513,oblique to,preferred
+anteromedial orientation,PATO:0002514,anteromedial orientation,preferred
+medioanterior orientation,PATO:0002514,anteromedial orientation,exact
+increased elevation relative to,PATO:0002515,increased elevation relative to,preferred
+concealed by,PATO:0002516,concealed by,preferred
+saddle-shaped,PATO:0002517,saddle-shaped,preferred
+flush,PATO:0002518,flush,preferred
+cancellous,PATO:0002519,cancellous,preferred
+scute-like,PATO:0002520,scute-like,preferred
+funnel-shaped,PATO:0002521,funnel-shaped,preferred
+keel-shaped,PATO:0002522,keel-shaped,preferred
+vertical to,PATO:0002523,vertical to,preferred
+mesiolateral orientation,PATO:0002524,mesiolateral orientation,preferred
+separating,PATO:0002525,separating,preferred
+anterodistal orientation,PATO:0002526,anterodistal orientation,preferred
+antero-distal orientation,PATO:0002526,anterodistal orientation,exact
+posterodistal orientation,PATO:0002527,posterodistal orientation,preferred
+postero-distal orientation,PATO:0002527,posterodistal orientation,exact
+bipartite,PATO:0002533,bipartite,preferred
+plowshare shaped,PATO:0002534,plowshare shaped,preferred
+plow-share shaped,PATO:0002534,plowshare shaped,exact
+peg-like,PATO:0002535,peg-like,preferred
+boomerang shaped,PATO:0002536,boomerang shaped,preferred
+subovoid,PATO:0002537,subovoid,preferred
+concavo-convex,PATO:0002538,concavo-convex,preferred
+concavoconvex,PATO:0002538,concavo-convex,exact
+ring shaped,PATO:0002539,ring shaped,preferred
+ring-shaped,PATO:0002539,ring shaped,exact
+annular,PATO:0002539,ring shaped,exact
+spur shaped,PATO:0002540,spur shaped,preferred
+homeostatic,PATO:0002541,homeostatic,preferred
+borderline intensity,PATO:0002628,borderline intensity,preferred
+profound intensity,PATO:0002629,profound intensity,preferred
+episodic,PATO:0002630,episodic,preferred
+refractory,PATO:0002631,refractory,preferred
+secondary,PATO:0002632,secondary,preferred
+hemispheroid,PATO:0005000,hemispheroid,preferred
+variability of count,PATO:0005001,variability of count,preferred
+variable number,PATO:0005001,variability of count,related
+pear shaped,PATO:0005002,pear shaped,preferred
+paddle shaped,PATO:0005003,paddle shaped,preferred
+subelliptical,PATO:0005004,subelliptical,preferred
+radiating,PATO:0005005,radiating,preferred
+differentiated from,PATO:0005006,differentiated from,preferred
+distinct from,PATO:0005006,differentiated from,exact
+hypsodont,PATO:0005007,hypsodont,preferred
+brachydont,PATO:0005008,brachydont,preferred
+molariform,PATO:0005009,molariform,preferred
+plumose,PATO:0005010,plumose,preferred
+continuous with,PATO:0005011,continuous with,preferred
+complete structure,PATO:0005012,complete structure,preferred
+incomplete structure,PATO:0005013,incomplete structure,preferred
+subspherical,PATO:0005014,subspherical,preferred
+tapered size,PATO:0005015,tapered size,preferred
+gradient of size,PATO:0005015,tapered size,exact
+surrounded by,PATO:0005016,surrounded by,preferred
+enclosed by,PATO:0005016,surrounded by,exact
+labiolingually compressed,PATO:0005017,labiolingually compressed,preferred
+mesiodistally compressed,PATO:0005018,mesiodistally compressed,preferred
+curved lingually,PATO:0005019,curved lingually,preferred
+irregularly shaped,PATO:0005020,irregularly shaped,preferred
+unicuspidate,PATO:0005021,unicuspidate,preferred
+uniform diameter,PATO:0005022,uniform diameter,preferred
+parasagittal orientation,PATO:0005023,parasagittal orientation,preferred
+longitudinal orientation,PATO:0005024,longitudinal orientation,preferred
+maximally connected,PATO:0010000,maximally connected,preferred
+disconnected,PATO:0010001,disconnected,preferred
+propagation velocity,PATO:0010002,propagation velocity,preferred
+increased propagation velocity,PATO:0010003,increased propagation velocity,preferred
+decreased propagation velocity,PATO:0010004,decreased propagation velocity,preferred
+spatial distribution of a process,PATO:0010005,spatial distribution of a process,preferred
+cell morphology,PATO:0010006,cell morphology,preferred
+multiciliated,PATO:0010007,multiciliated,preferred
+monociliated,PATO:0010008,monociliated,preferred
+absence due to degeneration,PATO:0015001,absence due to degeneration,preferred
+process efficacy,PATO:0015002,process efficacy,preferred
+decreased efficacy,PATO:0015003,decreased efficacy,preferred
+increased efficacy,PATO:0015004,increased efficacy,preferred
+tendrilous,PATO:0015005,tendrilous,preferred
+tendril-shaped,PATO:0015005,tendrilous,related
+tendril-like,PATO:0015005,tendrilous,related
+tendrilled,PATO:0015005,tendrilous,broad
+polymeric,PATO:0015006,polymeric,preferred
+prominence,PATO:0015007,prominence,preferred
+distensibility,PATO:0015008,distensibility,preferred
+humidity,PATO:0015009,humidity,preferred
+increased humidity,PATO:0015010,increased humidity,preferred
+humid,PATO:0015010,increased humidity,related
+decreased humidity,PATO:0015011,decreased humidity,preferred
+quality of a plasma,PATO:0015012,quality of a plasma,preferred
+degree of illumination,PATO:0015013,degree of illumination,preferred
+increased degree of illumination,PATO:0015014,increased degree of illumination,preferred
+illuminated,PATO:0015014,increased degree of illumination,related
+decreased degree of illumination,PATO:0015015,decreased degree of illumination,preferred
+stepped,PATO:0015016,stepped,preferred
+quality of a colloid,PATO:0015017,quality of a colloid,preferred
+quality of an aerosol,PATO:0015018,quality of an aerosol,preferred
+C-shaped,PATO:0015019,C-shaped,preferred
+J-shaped,PATO:0015020,J-shaped,preferred
+combustibility,PATO:0015021,combustibility,preferred
+increased combustibility,PATO:0015022,increased combustibility,preferred
+combustible,PATO:0015022,increased combustibility,exact
+decreased combustibility,PATO:0015023,decreased combustibility,preferred
+noncombustible,PATO:0015023,decreased combustibility,related
+increased porosity,PATO:0015024,increased porosity,preferred
+decreased porosity,PATO:0015025,decreased porosity,preferred
+stability,PATO:0015026,stability,preferred
+increased stability,PATO:0015027,increased stability,preferred
+decreased stability,PATO:0015028,decreased stability,preferred
+quality of a suspension,PATO:0015029,quality of a suspension,preferred
+plume-shaped,PATO:0015030,plume-shaped,preferred
+plumed,PATO:0015030,plume-shaped,exact
+feather-shaped,PATO:0015030,plume-shaped,exact
+contamination,PATO:0015031,contamination,preferred
+degree of contamination,PATO:0015031,contamination,exact
+increased contamination,PATO:0015032,increased contamination,preferred
+contaminated,PATO:0015032,increased contamination,exact
+decreased contamination,PATO:0015033,decreased contamination,preferred
+uncontaminated,PATO:0015033,decreased contamination,exact
+genotypic sex,PATO:0020000,genotypic sex,preferred
+male genotypic sex,PATO:0020001,male genotypic sex,preferred
+female genotypic sex,PATO:0020002,female genotypic sex,preferred
+potability,PATO:0025000,potability,preferred
+drinkability,PATO:0025000,potability,exact
+non-potable,PATO:0025001,non-potable,preferred
+undrinkable,PATO:0025001,non-potable,exact
+potable,PATO:0025002,potable,preferred
+drinkable,PATO:0025002,potable,exact
+anteriorized,PATO:0030000,anteriorized,preferred
+anterioralized,PATO:0030000,anteriorized,exact
+dorsalized,PATO:0030001,dorsalized,preferred
+posteriorized,PATO:0030002,posteriorized,preferred
+posterioralized,PATO:0030002,posteriorized,exact
+ventralized,PATO:0030003,ventralized,preferred
+partially anteriorized,PATO:0030004,partially anteriorized,preferred
+partially anterioralized,PATO:0030004,partially anteriorized,exact
+partially dorsalized,PATO:0030005,partially dorsalized,preferred
+partially posteriorized,PATO:0030006,partially posteriorized,preferred
+partially posterioralized,PATO:0030006,partially posteriorized,exact
+partially ventralized,PATO:0030007,partially ventralized,preferred
+dorso-anteriorized,PATO:0030008,dorso-anteriorized,preferred
+partially dorso-anteriorized,PATO:0030009,partially dorso-anteriorized,preferred
+wholly dorso-anteriorized,PATO:0030010,wholly dorso-anteriorized,preferred
+ventro-posteriorized,PATO:0030011,ventro-posteriorized,preferred
+partially ventro-posteriorized,PATO:0030012,partially ventro-posteriorized,preferred
+wholly ventro-posteriorized,PATO:0030013,wholly ventro-posteriorized,preferred
+heterotaxic,PATO:0040000,heterotaxic,preferred
+position originates from,PATO:0040002,position originates from,preferred
+pathogenicity,PATO:0040003,pathogenicity,preferred
+plush,PATO:0040004,plush,preferred
+posteroventral orientation,PATO:0040005,posteroventral orientation,preferred
+posteroventrally oriented,PATO:0040005,posteroventral orientation,exact
+crown like,PATO:0040006,crown like,preferred
+shell shaped,PATO:0040007,shell shaped,preferred
+fringed,PATO:0040008,fringed,preferred
+bowl shaped,PATO:0040009,bowl shaped,preferred
+mobile relative to,PATO:0040010,mobile relative to,preferred
+immobile relative to,PATO:0040011,immobile relative to,preferred
+plug shaped,PATO:0040012,plug shaped,preferred
+plug like,PATO:0040012,plug shaped,exact
+dorsomedial orientation,PATO:0040013,dorsomedial orientation,preferred
+dorsomedially directed,PATO:0040013,dorsomedial orientation,exact
+band shaped,PATO:0040014,band shaped,preferred
+band like,PATO:0040014,band shaped,exact
+band-like,PATO:0040014,band shaped,exact
+strip-like,PATO:0040014,band shaped,exact
+strip like,PATO:0040014,band shaped,exact
+trough shaped,PATO:0040015,trough shaped,preferred
+trough like,PATO:0040015,trough shaped,exact
+trough-shaped,PATO:0040015,trough shaped,exact
+trough-like,PATO:0040015,trough shaped,exact
+pentagonal,PATO:0040016,pentagonal,preferred
+dysplastic growth,PATO:0040017,dysplastic growth,preferred
+dysgenesis,PATO:0040017,dysplastic growth,narrow
+fibrotic,PATO:0040019,fibrotic,preferred
+spayed female,PATO:0040020,spayed female,preferred
+unpaired,PATO:0040021,unpaired,preferred
+flared,PATO:0040022,flared,preferred
+distomedial orientation,PATO:0040023,distomedial orientation,preferred
+disto-medial orientation,PATO:0040023,distomedial orientation,exact
+distomedial,PATO:0040023,distomedial orientation,exact
+bilaterally paired,PATO:0040024,bilaterally paired,preferred
+paired,PATO:0040024,bilaterally paired,broad
+lesioned,PATO:0040025,lesioned,preferred
+structurally discontinuous,PATO:0040026,structurally discontinuous,preferred
+structurally interrupted,PATO:0040026,structurally discontinuous,exact
+doubled haploid,PATO:0040027,doubled haploid,preferred
+double haploid,PATO:0040027,doubled haploid,exact
+double-haploid,PATO:0040027,doubled haploid,exact
+parous,PATO:0040028,parous,preferred
+shaded,PATO:0040029,shaded,preferred
+decreased width and length,PATO:0040030,decreased width and length,preferred
+increased width and length,PATO:0040031,increased width and length,preferred
+increased linear velocity,PATO:0040032,increased linear velocity,preferred
+decreased linear velocity,PATO:0040033,decreased linear velocity,preferred
+fractured,PATO:0040034,fractured,preferred
+transversely fractured,PATO:0040035,transversely fractured,preferred
+"fractured, transverse",PATO:0040035,transversely fractured,exact
+impact-fractured,PATO:0040036,impact-fractured,preferred
+impact fractured,PATO:0040036,impact-fractured,exact
+"fractured, impacted",PATO:0040036,impact-fractured,exact
+linearly fractured,PATO:0040037,linearly fractured,preferred
+"fractured, linear",PATO:0040037,linearly fractured,exact
+obliquely fractured,PATO:0040038,obliquely fractured,preferred
+"fractured, oblique",PATO:0040038,obliquely fractured,exact
+spirally fractured,PATO:0040039,spirally fractured,preferred
+"fractured, spiral",PATO:0040039,spirally fractured,exact
+"fractured, torsion",PATO:0040039,spirally fractured,exact
+compression-fractured,PATO:0040040,compression-fractured,preferred
+wedge fractured,PATO:0040040,compression-fractured,exact
+compression fractured,PATO:0040040,compression-fractured,exact
+"fractured, wedge",PATO:0040040,compression-fractured,exact
+"fractured, compression",PATO:0040040,compression-fractured,exact
+avulsion fractured,PATO:0040041,avulsion fractured,preferred
+"fractured, avulsion",PATO:0040041,avulsion fractured,exact
+decreased ratio,PATO:0040042,decreased ratio,preferred
+decreased proportionality,PATO:0040042,decreased ratio,exact
+decreased quotient,PATO:0040042,decreased ratio,exact
+decreased proportion,PATO:0040042,decreased ratio,exact
+decreased proportionality to,PATO:0040042,decreased ratio,exact
+increased ratio,PATO:0040043,increased ratio,preferred
+increased proportion,PATO:0040043,increased ratio,exact
+increased proportionality,PATO:0040043,increased ratio,exact
+increased quotient,PATO:0040043,increased ratio,exact
+increased proportionality to,PATO:0040043,increased ratio,exact
+ruptured,PATO:0040044,ruptured,preferred
+burst,PATO:0040044,ruptured,exact
+population growth rate,PATO:0040045,population growth rate,preferred
+single organismal growth rate,PATO:0040046,single organismal growth rate,preferred
+fragmented,PATO:0040047,fragmented,preferred
+erythematous,PATO:0040048,erythematous,preferred
+erythema,PATO:0040048,erythematous,exact
+skin redness,PATO:0040048,erythematous,exact
+male with DSD,PATO:0040049,male with DSD,preferred
+intersex,PATO:0040049,male with DSD,broad
+male with differences of sexual differentiation,PATO:0040049,male with DSD,exact
+"male, DSD",PATO:0040049,male with DSD,exact
+male with disorder of sexual development,PATO:0040049,male with DSD,exact
+diandrous,PATO:0040050,diandrous,preferred
+monandrous,PATO:0040051,monandrous,preferred
+protogynous,PATO:0040052,protogynous,preferred
+protogyny,PATO:0040052,protogynous,exact
+protandrous,PATO:0040053,protandrous,preferred
+protandry,PATO:0040053,protandrous,exact
+protogynous hermaphroditism,PATO:0040054,protogynous hermaphroditism,preferred
+protogynous hermaphrodite,PATO:0040054,protogynous hermaphroditism,exact
+protogynous hermaphroditic,PATO:0040054,protogynous hermaphroditism,exact
+protandrous hermaphroditism,PATO:0040055,protandrous hermaphroditism,preferred
+protandrous hermaphrodite,PATO:0040055,protandrous hermaphroditism,exact
+protandrous hermaphroditic,PATO:0040055,protandrous hermaphroditism,exact
+female with DSD,PATO:0040056,female with DSD,preferred
+female with disorder of sexual development,PATO:0040056,female with DSD,exact
+female with differences of sexual differentiation,PATO:0040056,female with DSD,exact
+intersex,PATO:0040056,female with DSD,broad
+"female, DSD",PATO:0040056,female with DSD,exact
+population process quality,PATO:0040057,population process quality,preferred
+absence of physical object,PATO:0040058,absence of physical object,preferred
+physical absence,PATO:0040058,absence of physical object,exact
+absent process,PATO:0040059,absent process,preferred
+Process absence,PATO:0040059,absent process,exact
+absence of anatomical entity,PATO:0040060,absence of anatomical entity,preferred
+anatomical entity absence,PATO:0040060,absence of anatomical entity,exact
+thermoplastic,PATO:0040070,thermoplastic,preferred
+nuclear/cytoplasmic ratio,PATO:0040071,nuclear/cytoplasmic ratio,preferred
+N:C ratio,PATO:0040071,nuclear/cytoplasmic ratio,exact
+high nuclear/cytoplasmic ratio,PATO:0040072,high nuclear/cytoplasmic ratio,preferred
+high N:C ratio,PATO:0040072,high nuclear/cytoplasmic ratio,exact
+normal rate,PATO:0045000,normal rate,preferred
+normal object quality,PATO:0045001,normal object quality,preferred
+normal acidity,PATO:0045002,normal acidity,preferred
+normal adhesivity,PATO:0045003,normal adhesivity,preferred
+normal affinity,PATO:0045004,normal affinity,preferred
+normal age,PATO:0045005,normal age,preferred
+normal avidity,PATO:0045006,normal avidity,preferred
+normal behavioural activity,PATO:0045007,normal behavioural activity,preferred
+normal cellular motility,PATO:0045008,normal cellular motility,preferred
+normal coiling,PATO:0045009,normal coiling,preferred
+normal concentration,PATO:0045010,normal concentration,preferred
+normal contractility,PATO:0045011,normal contractility,preferred
+normal coordination,PATO:0045012,normal coordination,preferred
+normal curvature,PATO:0045013,normal curvature,preferred
+normal distance,PATO:0045014,normal distance,preferred
+normal efficiency,PATO:0045015,normal efficiency,preferred
+normal elasticity,PATO:0045016,normal elasticity,preferred
+normal fecundity,PATO:0045017,normal fecundity,preferred
+normal female fertility,PATO:0045018,normal female fertility,preferred
+normal female receptivity,PATO:0045019,normal female receptivity,preferred
+normal fertility,PATO:0045020,normal fertility,preferred
+normal flexibility,PATO:0045021,normal flexibility,preferred
+normal fluid flow,PATO:0045022,normal fluid flow,preferred
+normal fluorescence,PATO:0045023,normal fluorescence,preferred
+normal force,PATO:0045024,normal force,preferred
+normal fragility,PATO:0045025,normal fragility,preferred
+normal life span,PATO:0045026,normal life span,preferred
+normal magnetism,PATO:0045027,normal magnetism,preferred
+normal male fertility,PATO:0045028,normal male fertility,preferred
+normal male receptivity,PATO:0045029,normal male receptivity,preferred
+normal mass,PATO:0045030,normal mass,preferred
+normal mass density,PATO:0045031,normal mass density,preferred
+normal mobility,PATO:0045032,normal mobility,preferred
+normal odor,PATO:0045033,normal odor,preferred
+normal osmolality,PATO:0045034,normal osmolality,preferred
+normal osmolarity,PATO:0045035,normal osmolarity,preferred
+normal permeability,PATO:0045036,normal permeability,preferred
+normal phosphorylation,PATO:0045037,normal phosphorylation,preferred
+normal photosensitivity,PATO:0045038,normal photosensitivity,preferred
+normal pigmentation,PATO:0045039,normal pigmentation,preferred
+normal position,PATO:0045040,normal position,preferred
+normal angle to,PATO:0045041,normal angle to,preferred
+normal distribution,PATO:0045042,normal distribution,preferred
+normal elevation,PATO:0045043,normal elevation,preferred
+normal pressure,PATO:0045044,normal pressure,preferred
+normal radioactivity,PATO:0045045,normal radioactivity,preferred
+normal radiopacity,PATO:0045046,normal radiopacity,preferred
+normal resistance to,PATO:0045047,normal resistance to,preferred
+normal sensitivity to irradiation,PATO:0045048,normal sensitivity to irradiation,preferred
+normal sensitivity toward,PATO:0045049,normal sensitivity toward,preferred
+normal size,PATO:0045050,normal size,preferred
+normal area,PATO:0045051,normal area,preferred
+normal depth,PATO:0045052,normal depth,preferred
+normal height,PATO:0045053,normal height,preferred
+normal length,PATO:0045054,normal length,preferred
+normal diameter,PATO:0045055,normal diameter,preferred
+normal anterior-posterior diameter,PATO:0045056,normal anterior-posterior diameter,preferred
+normal perimeter,PATO:0045057,normal perimeter,preferred
+normal circumference,PATO:0045058,normal circumference,preferred
+normal thickness,PATO:0045059,normal thickness,preferred
+normal volume,PATO:0045060,normal volume,preferred
+normal width,PATO:0045061,normal width,preferred
+normal solubility,PATO:0045062,normal solubility,preferred
+normal speed,PATO:0045063,normal speed,preferred
+normal strength,PATO:0045064,normal strength,preferred
+normal fatigability,PATO:0045065,normal fatigability,preferred
+normal susceptibility toward,PATO:0045066,normal susceptibility toward,preferred
+normal temperature,PATO:0045067,normal temperature,preferred
+normal tendency,PATO:0045068,normal tendency,preferred
+normal threshold,PATO:0045069,normal threshold,preferred
+normal tolerance to,PATO:0045070,normal tolerance to,preferred
+normal tonicity,PATO:0045071,normal tonicity,preferred
+normal turgor,PATO:0045072,normal turgor,preferred
+normal process quality,PATO:0045073,normal process quality,preferred
+normal variability,PATO:0045074,normal variability,preferred
+normal variability of color,PATO:0045075,normal variability of color,preferred
+normal variability of rate,PATO:0045076,normal variability of rate,preferred
+normal variability of size,PATO:0045077,normal variability of size,preferred
+normal variability of temperature,PATO:0045078,normal variability of temperature,preferred
+normal velocity,PATO:0045079,normal velocity,preferred
+normal virulence,PATO:0045080,normal virulence,preferred
+normal viscosity,PATO:0045081,normal viscosity,preferred
+normal waxiness,PATO:0045082,normal waxiness,preferred
+normal wetness,PATO:0045083,normal wetness,preferred
+normal duration,PATO:0045084,normal duration,preferred
+normal duration of temperature,PATO:0045085,normal duration of temperature,preferred
+normal occurrence,PATO:0045086,normal occurrence,preferred
+normal frequency,PATO:0045087,normal frequency,preferred
+normal sensitivity of a process,PATO:0045088,normal sensitivity of a process,preferred
+normal sensitivity of a process to oxygen,PATO:0045089,normal sensitivity of a process to oxygen,preferred
+cardinal direction,PATO:0045090,cardinal direction,preferred
+north,PATO:0045091,north,preferred
+east,PATO:0045092,east,preferred
+south,PATO:0045093,south,preferred
+west,PATO:0045094,west,preferred
+rate of occurence,PATO:0050000,rate of occurence,preferred
+rate of continuous process,PATO:0050001,rate of continuous process,preferred
+decreased spatial extent of a process,PATO:0055001,decreased spatial extent of a process,preferred
+increased spatial extent of a process,PATO:0055002,increased spatial extent of a process,preferred
+increased rate of occurrence,PATO:0055003,increased rate of occurrence,preferred
+decreased rate of occurrence,PATO:0055004,decreased rate of occurrence,preferred
+increased rate of continuous process,PATO:0055005,increased rate of continuous process,preferred
+decreased rate of continuous process,PATO:0055006,decreased rate of continuous process,preferred
+sex-specific,PATO:0060001,sex-specific,preferred
+male-specific,PATO:0060002,male-specific,preferred
+female-specific,PATO:0060003,female-specific,preferred
+lysed,PATO:0065001,lysed,preferred
+patchy pigmentation,PATO:0065002,patchy pigmentation,preferred
+sequential hermaphrodite,PATO:0070000,sequential hermaphrodite,preferred
+sequential hermaphroditic,PATO:0070000,sequential hermaphrodite,exact
+neurogliaform morphology,PATO:0070001,neurogliaform morphology,preferred
+basket cell morphology,PATO:0070002,basket cell morphology,preferred
+small basket cell morphology,PATO:0070003,small basket cell morphology,preferred
+large basket cell morphology,PATO:0070004,large basket cell morphology,preferred
+nest basket cell morphology,PATO:0070005,nest basket cell morphology,preferred
+cortical bipolar morphology,PATO:0070006,cortical bipolar morphology,preferred
+Martinotti morphology,PATO:0070007,Martinotti morphology,preferred
+T Martinotti morphology,PATO:0070008,T Martinotti morphology,preferred
+'T-shaped' Martinotti morphology,PATO:0070008,T Martinotti morphology,exact
+fan Martinotti morphology,PATO:0070009,fan Martinotti morphology,preferred
+'fanning-out' Martinotti morphology,PATO:0070009,fan Martinotti morphology,exact
+stellate morphology,PATO:0070010,stellate morphology,preferred
+chandelier cell morphology,PATO:0070011,chandelier cell morphology,preferred
+bitufted cell morphology,PATO:0070012,bitufted cell morphology,preferred
+spiny stellate cell morphology,PATO:0070013,spiny stellate cell morphology,preferred
+pyramidal family morphology,PATO:0070015,pyramidal family morphology,preferred
+horizontal pyramidal morphology,PATO:0070016,horizontal pyramidal morphology,preferred
+standard pyramidal morphology,PATO:0070017,standard pyramidal morphology,preferred
+pyramidal cell morphology,PATO:0070017,standard pyramidal morphology,exact
+vertical pyramidal morphology,PATO:0070017,standard pyramidal morphology,exact
+tufted pyramidal morphology,PATO:0070018,tufted pyramidal morphology,preferred
+untufted pyramidal morphology,PATO:0070019,untufted pyramidal morphology,preferred
+stellate pyramidal morphology,PATO:0070020,stellate pyramidal morphology,preferred
+inverted pyramidal morphology,PATO:0070021,inverted pyramidal morphology,preferred
+unipolar neuron morphology,PATO:0070025,unipolar neuron morphology,preferred
+multipolar neuron morphology,PATO:0070026,multipolar neuron morphology,preferred
+bitufted dendrite cell morphology,PATO:0070027,bitufted dendrite cell morphology,preferred
+extratelencephalic projecting,PATO:0070028,extratelencephalic projecting,preferred
+ET projecting,PATO:0070028,extratelencephalic projecting,exact
+corticothalamic projecting,PATO:0070029,corticothalamic projecting,preferred
+CT projecting,PATO:0070029,corticothalamic projecting,exact
+near projecting,PATO:0070030,near projecting,preferred
+NP,PATO:0070030,near projecting,exact
+corticomedulla projecting,PATO:0070031,corticomedulla projecting,preferred
+MY projecting,PATO:0070031,corticomedulla projecting,exact
+neuron projection quality,PATO:0070033,neuron projection quality,preferred
+intratelencephalic projecting,PATO:0070034,intratelencephalic projecting,preferred
+IT projecting,PATO:0070034,intratelencephalic projecting,exact
+dendrite quality,PATO:0070036,dendrite quality,preferred
+spiny dendrite quality,PATO:0070038,spiny dendrite quality,preferred
+tufted dendrite quality,PATO:0070039,tufted dendrite quality,preferred
+aspiny dendrite quality,PATO:0070040,aspiny dendrite quality,preferred
+varicose dendrite quality,PATO:0070041,varicose dendrite quality,preferred
+retinal bipolar morphology,PATO:0070042,retinal bipolar morphology,preferred
+anatomical structure quality,PATO:0070044,anatomical structure quality,preferred
+anatomical histological quality,PATO:0070045,anatomical histological quality,preferred
+neutrophillic,PATO:0070046,neutrophillic,preferred
+polychromatophilic,PATO:0070047,polychromatophilic,preferred
+rusty,PATO:0070059,rusty,preferred
+quality of interaction of a substance with electromagnetic radiation,PATO:0070060,quality of interaction of a substance with electromagnetic radiation,preferred
+double bouquet morphology,PATO:0070061,double bouquet morphology,preferred
+bistratified dendrite cell morphology,PATO:0070062,bistratified dendrite cell morphology,preferred
+monostratified dendrite cell morphology,PATO:0070063,monostratified dendrite cell morphology,preferred
+dendritic field size,PATO:0070064,dendritic field size,preferred
+quality of a fluid,PATO:0080001,quality of a fluid,preferred
+fluidity,PATO:0080001,quality of a fluid,exact
+salinity,PATO:0085001,salinity,preferred
+organismal area to mass ratio,PATO:0095001,organismal area to mass ratio,preferred
+cursorial,PATO:0095002,cursorial,preferred
+fossorial,PATO:0095003,fossorial,preferred
+arboreal,PATO:0095004,arboreal,preferred
+crepuscular,PATO:0095005,crepuscular,preferred
+nocturnal,PATO:0095006,nocturnal,preferred
+diurnal,PATO:0095007,diurnal,preferred
+migratory,PATO:0095008,migratory,preferred
+anecic,PATO:0095009,anecic,preferred
+quantitative,PATO:0103000,quantitative,preferred
+total mass,PATO:0103001,total mass,preferred
+increased total mass,PATO:0103002,increased total mass,preferred
+decreased total mass,PATO:0103003,decreased total mass,preferred
+total amount,PATO:0103004,total amount,preferred
+decreased total amount,PATO:0103005,decreased total amount,preferred
+increased total amount,PATO:0103006,increased total amount,preferred

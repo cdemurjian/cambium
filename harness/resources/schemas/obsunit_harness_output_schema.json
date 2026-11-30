@@ -1,0 +1,81 @@
+{
+  "experimental_design": {
+    "expeDesignDesc": null,
+    "expeDesignType": null,
+    "obsUnitLevelHierarchy": null,
+    "obsUnitDesc": null,
+    "totalObservationUnits": null,
+    "evidence_text": null,
+    "confidence": null,
+    "notes": null
+  },
+  "experimental_factors": [
+    {
+      "expeFactorType": null,
+      "expeFactorDesc": null,
+      "expeFactorValues": [],
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "observation_units": [
+    {
+      "obsUnitType": null,
+      "obsUnitDescription": null,
+      "identifierPattern": null,
+      "spatialDistribution": [],
+      "obsUnitFactorValue": [],
+      "totalCount": null,
+      "isPhysicalUnit": null,
+      "isAnalyticalUnit": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "samples": [
+    {
+      "sampleType": null,
+      "sampleDesc": null,
+      "anatomicalEntity": null,
+      "anatomicalEntityAccession": null,
+      "developmentStage": null,
+      "developmentStageAccession": null,
+      "collectionDate": null,
+      "collectionMethod": null,
+      "storageMethod": null,
+      "purpose": null,
+      "sourceObservationUnit": null,
+      "sourceBiologicalMaterial": null,
+      "samplesPerUnit": null,
+      "totalSamples": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ],
+  "observed_variables": [
+    {
+      "variableId": null,
+      "variableName": null,
+      "traitName": null,
+      "traitEntity": null,
+      "traitEntityAccessionNumber": null,
+      "traitCharacteristic": null,
+      "traitCharacteristicAccessionNumber": null,
+      "methodName": null,
+      "methodDesc": null,
+      "methodRef": null,
+      "scaleName": null,
+      "scaleType": null,
+      "timeScale": null,
+      "recordedOn": null,
+      "sourceSample": null,
+      "sourceObservationUnit": null,
+      "evidence_text": null,
+      "confidence": null,
+      "notes": null
+    }
+  ]
+}

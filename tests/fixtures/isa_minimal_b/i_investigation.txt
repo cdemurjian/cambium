@@ -1,0 +1,24 @@
+ONTOLOGY SOURCE REFERENCE
+Term Source Name	GeoLocation
+INVESTIGATION
+Investigation Identifier	TESTB001
+Investigation Title	Genetic resources panel evaluation
+Investigation Description	A small genetic-resources study.
+Comment[MIAPPE version]	1.1
+INVESTIGATION PUBLICATIONS
+Investigation Publication DOI	10.1234/genres.2026.001
+Investigation Publication Title	Yellow rust panel
+INVESTIGATION CONTACTS
+Investigation Person Last Name	Schulthess	Reif
+Investigation Person First Name	Albert	Jochen
+Investigation Person Email	schulthess@example.org	reif@example.org
+Investigation Person Affiliation	IPK	IPK
+Comment[Person ID]	https://orcid.org/0000-0002-9365-0939	https://orcid.org/0000-0002-6742-265X
+STUDY
+Study Identifier	YR1
+Study Title	Yellow rust resistance precision experiments
+Comment[Study Country]	Germany
+Comment[Study Latitude]	51.827721
+Comment[Study Longitude]	11.27778
+STUDY DESIGN DESCRIPTORS
+Study Design Type	field trial

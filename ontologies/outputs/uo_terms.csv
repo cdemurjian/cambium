@@ -1,0 +1,574 @@
+Value,ID,Definition,Synonyms
+unit,UO:0000000,A unit of measurement is a standardized quantity of a physical quality.,
+length unit,UO:0000001,A unit which is a standard measure of the distance between two points.,
+mass unit,UO:0000002,A unit which is a standard measure of the amount of matter/energy of a physical object.,
+time unit,UO:0000003,A unit which is a standard measure of the dimension in which events occur in sequence.,time derived unit
+electric current unit,UO:0000004,A unit which is a standard measure of the flow of electric charge.,
+temperature unit,UO:0000005,A unit which is a standard measure of the average kinetic energy of the particles in a sample of matter.,temperature derived unit
+substance unit,UO:0000006,A unit which is a standardised quantity of an element or compound with uniform composition.,
+luminous intensity unit,UO:0000007,A unit which is a standard measure of the wavelength-weighted power emitted by a light source in a particular direction.,
+meter,UO:0000008,A length unit which is equal to the length of the path traveled by light in vacuum during a time interval of 1/299 792 458 of a second.,metre|m
+kilogram,UO:0000009,"A mass unit which is equal to the mass of the International Prototype Kilogram kept by the BIPM at Svres, France.",kg
+second,UO:0000010,A time unit which is equal to the duration of 9 192 631 770 periods of the radiation corresponding to the transition between the two hyperfine levels of the ground state of the caesium 133 atom.,s
+ampere,UO:0000011,"An electric current unit which is equal to the constant current which, if maintained in two straight parallel conductors of infinite length, of negligible circular cross-section, and placed 1 m apart in vacuum, would produce between these conductors a force equal to 2 x 10^[-7] newton per meter of length.",A
+kelvin,UO:0000012,A thermodynamic temperature unit which is equal to the fraction 1/273.16 of the thermodynamic temperature of the triple point of water.,K
+mole,UO:0000013,A substance unit which is equal to the amount of substance of a molecular system which contains as many elementary entities as there are atoms in 0.012 kilogram of carbon 12.,mol
+candela,UO:0000014,"A luminous intensity unit which equal to the luminous intensity, in a given direction, of a source that emits monochromatic radiation of frequency 540 x 1012 hertz and that has a radiant intensity in that direction of 1/683 watt per steradian.",cd
+centimeter,UO:0000015,A length unit which is equal to one hundredth of a meter or 10^[-2] m.,cm|centimetre
+millimeter,UO:0000016,A length unit which is equal to one thousandth of a meter or 10^[-3] m.,millimetre|mm
+micrometer,UO:0000017,A length unit which is equal to one millionth of a meter or 10^[-6] m.,micrometre|um|micron
+nanometer,UO:0000018,A length unit which is equal to one thousandth of one millionth of a meter or 10^[-9] m.,nm|nanometre
+angstrom,UO:0000019,A length unit which is equal to 10 [-10] m.,Å
+picometer,UO:0000020,A length unit which is equal to 10^[-12] m.,pm|picometre
+gram,UO:0000021,A mass unit which is equal to one thousandth of a kilogram or 10^[-3] kg.,g
+milligram,UO:0000022,A mass unit which is equal to one thousandth of a gram or 10^[-3] g.,mg
+microgram,UO:0000023,A mass unit which is equal to one millionth of a gram or 10^[-6] g.,ug
+nanogram,UO:0000024,A mass unit which is equal to one thousandth of one millionth of a gram or 10^[-9] g.,ng
+picogram,UO:0000025,A mass unit which is equal to 10^[-12] g.,pg
+femtogram,UO:0000026,A mass unit which is equal to 10^[-15] g.,fg
+degree Celsius,UO:0000027,"A temperature unit which is equal to one kelvin degree. However, they have their zeros at different points. The centigrade scale has its zero at 273.15 K.",C
+millisecond,UO:0000028,A time unit which is equal to one thousandth of a second or 10^[-3] s.,ms
+microsecond,UO:0000029,A time unit which is equal to one millionth of a second or 10^[-6] s.,us
+picosecond,UO:0000030,A time unit which is equal to 10^[-12] s.,ps
+minute,UO:0000031,A time unit which is equal to 60 seconds.,min
+hour,UO:0000032,A time unit which is equal to 3600 seconds or 60 minutes.,h
+day,UO:0000033,A time unit which is equal to 24 hours.,
+week,UO:0000034,A time unit which is equal to 7 days.,
+month,UO:0000035,A time unit which is approximately equal to the length of time of one of cycle of the moon's phases which in science is taken to be equal to 30 days.,
+year,UO:0000036,A time unit which is equal to 12 months which in science is taken to be equal to 365.25 days.,
+milliampere,UO:0000037,An electric current unit current which is equal to one thousandth of an ampere or 10^[-3] A.,mA
+microampere,UO:0000038,An electric current unit current which is equal to one millionth of an ampere or 10^[-6] A.,uA
+micromole,UO:0000039,A substance unit equal to a millionth of a mol or 10^[-6] mol.,umol
+millimole,UO:0000040,A substance unit equal to a thousandth of a mol or 10^[-3] mol.,mmol
+nanomole,UO:0000041,A substance unit equal to one thousandth of one millionth of a mole or 10^[-9] mol.,nmol
+picomole,UO:0000042,A substance unit equal to 10^[-12] mol.,pmol
+femtomole,UO:0000043,A substance unit equal to 10^[-15] mol.,fmol
+attomole,UO:0000044,A substance unit equal to 10^[-18] mol.,amol
+base unit,UO:0000045,A unit which is one of a particular measure to which all measures of that type can be related.,
+prefix,UO:0000046,,
+area unit,UO:0000047,A unit which is a standard measure of the amount of a 2-dimensional flat surface.,
+acceleration unit,UO:0000048,A unit which is a standard measure of the rate of change of velocity in either speed or direction.,
+angular velocity unit,UO:0000049,A unit which is a standard measure of the rate of angular movement about an axis; the angle rotated in a given time.,
+angular acceleration unit,UO:0000050,A unit which is a standard measure of the rate of change of angular velocity.,
+concentration unit,UO:0000051,A unit which represents a standard measurement of how much of a given substance there is mixed with another substance.,
+mass density unit,UO:0000052,A density unit which is a standard measure of the mass of a substance in a given volume.,mass per unit volume
+luminance unit,UO:0000053,A unit which is a standard measure of the luminous intensity impinging on a given area.,
+area density unit,UO:0000054,A density unit which is a standard measure of the mass exerting an influence on a given area.,mass per unit area unit
+molar mass unit,UO:0000055,A unit which is a standard measure of the mass of a homogeneous substance containing 6.02 x 1023 atoms or molecules.,
+molar volume unit,UO:0000056,A unit which is a standard measure of the volume of a homogeneous substance containing 6.02 x 1023 atoms or molecules.,
+momentum unit,UO:0000057,A unit which is a standard measure of the quantity of motion measured by the product of mass and velocity.,
+rotational frequency unit,UO:0000058,A unit which is a standard measure of the number of rotations in a given time.,
+specific volume unit,UO:0000059,A unit which is a standard measure of the volume of a given mass of substance (the reciprocal of density).,
+speed/velocity unit,UO:0000060,"A unit which is a standard measure of the rate of movement. Speed is measured in the same physical units of measurement as velocity, but does not contain the element of direction that velocity has. Speed is thus the magnitude component of velocity.",
+unit of molarity,UO:0000061,A concentration unit which is a standard measure of the number of moles of a given substance per liter of solution.,
+molar,UO:0000062,A unit of concentration which expresses a concentration of 1 mole of solute per liter of solution (mol/L).,M
+millimolar,UO:0000063,A unit of molarity which is equal to one thousandth of a molar or 10^[-3] M.,mM
+micromolar,UO:0000064,A unit of molarity which is equal to one millionth of a molar or 10^[-6] M.,uM
+nanomolar,UO:0000065,A unit of molarity which is equal to one thousandth of one millionth of a molar or 10^[-9] M.,nM
+picomolar,UO:0000066,A unit of molarity which is equal to 10^[-12] M.,pM
+unit of molality,UO:0000067,A concentration unit which is a standard measure of the number of moles of a given substance per kilogram of solvent.,
+molal,UO:0000068,A unit of concentration which expresses a concentration of a solution of 1 mole per kilogram of solvent (mol/kg).,m
+millimolal,UO:0000069,A molality unit which is equal to one thousandth of a molal or 10^[-3] m.,mm
+micromolal,UO:0000070,A molality unit which is equal to one millionth of a molal or 10^[-6] m.,um
+nanomolal,UO:0000071,A molality unit which is equal to one thousandth of one millionth of a molal or 10^[-9] m.,nm
+picomolal,UO:0000072,A molality unit which is equal to 10^[-12] m.,pm
+femtomolar,UO:0000073,A unit of molarity which is equal to 10^[-15] M.,fM
+unit of normality,UO:0000074,A unit of concentration which highlights the chemical nature of salts.,
+normal,UO:0000075,A unit of concentration which is one gram equivalent of a solute per liter of solution. A gram equivalent weight or equivalent is a measure of the reactive capacity of a given molecule.,N
+mole fraction,UO:0000076,A concentration unit which denotes the number of moles of solute as a proportion of the total number of moles in a solution.,chi|(x)
+meter per second per second,UO:0000077,An acceleration unit which is equal to the acceleration an object changing its velocity by 1meter/s over a time period that equals one second.,m/s^[2]|metre per second per second
+radian per second per second,UO:0000078,An angular unit acceleration which is equal to the angular acceleration of an object changing its angular velocity by 1rad/s over a time period that equals one second.,alpha|rad/s^[2]
+radian per second,UO:0000079,An angular unit velocity which is equal to about 9.54930 rpm (revolutions per minute).,rad/s
+square meter,UO:0000080,An area unit which is equal to an area enclosed by a square with sides each 1 meter long.,m^[2]|square metre
+square centimeter,UO:0000081,An area unit which is equal to one ten thousandth of a square meter or 10^[-4] m^[2].,square centimetre|cm^[2]
+square millimeter,UO:0000082,An area unit which is equal to one millionth of a square meter or 10^[-6] m^[2].,square millimetre|mm^[2]
+kilogram per cubic meter,UO:0000083,A mass unit density which is equal to mass of an object in kilograms divided by the volume in cubic meters.,kg/m^[3]|kilogram per cubic metre
+gram per cubic centimeter,UO:0000084,A mass unit density which is equal to mass of an object in grams divided by the volume in cubic centimeters.,gram per cubic centimetre|g/cm^[3]
+candela per square meter,UO:0000085,A luminance unit which is equal to a luminous intensity of one candela radiating from a surface whose area is one square meter.,candela per square metre|cd/m^[2]
+kilogram per square meter,UO:0000086,An area density unit which is equal to the mass of an object in kilograms divided by the surface area in meters squared.,kilogram per square metre|kg/m^[2]
+kilogram per mole,UO:0000087,A molar mass unit which is equal to one kilogram of mass of one mole of chemical element or chemical compound.,kg/mol
+gram per mole,UO:0000088,A molar mass unit which is equal to one gram of mass of one mole of chemical element or chemical compound.,g/mol
+cubic meter per mole,UO:0000089,"A molar volume unit which is equal to 1 cubic meter occupied by one mole of a substance in the form of a solid, liquid, or gas.",m^[3]/mol|cubic metre per mole
+cubic centimeter per mole,UO:0000090,"A molar volume unit which is equal to 1 cubic centimeter occupied by one mole of a substance in the form of a solid, liquid, or gas.",cubic centimetre per mole|cm^[3]/mol
+kilogram meter per second,UO:0000091,A momentum unit which is equal to the momentum of a one kilogram mass object with a speed of one meter per second.,kilogram metre per second|kg.m/s
+turns per second,UO:0000092,A rotational frequency unit which is equal to the number complete turn in a period of time that equals to 1 second.,one turn per second|1/s
+cubic meter per kilogram,UO:0000093,A specific volume unit which is equal to one cubic meter volume occupied by one kilogram of a particular substance.,m^[3]/kg|cubic metre per kilogram
+meter per second,UO:0000094,A speed/velocity unit which is equal to the speed of an object traveling 1 meter distance in one second.,m/s|metre per second
+volume unit,UO:0000095,"A unit which is a standard measure of the amount of space occupied by any substance, whether solid, liquid, or gas.",
+cubic meter,UO:0000096,A volume unit which is equal to the volume of a cube with edges one meter in length. One cubic meter equals to 1000 liters.,cubic metre|m^[3]
+cubic centimeter,UO:0000097,"A volume unit which is equal to one millionth of a cubic meter or 10^[-9] m^[3], or to 1 ml.",cm^3|cubic centimetre|cc
+milliliter,UO:0000098,"A volume unit which is equal to one thousandth of a liter or 10^[-3] L, or to 1 cubic centimeter.",millilitre|ml
+liter,UO:0000099,"A volume unit which is equal to one thousandth of a cubic meter or 10^[-3] m^[3], or to 1 decimeter.",L|l|litre
+cubic decimeter,UO:0000100,"A volume unit which is equal to one thousand of a cubic meter or 10^[-3] m^[3], or to 1 L.",dm^[3]|cubic decimetre
+microliter,UO:0000101,A volume unit which is equal to one millionth of a liter or 10^[-6] L.,microlitre|ul
+nanoliter,UO:0000102,A volume unit which is equal to one thousandth of one millionth of a liter or 10^[-9] L.,nanolitre|nl
+picoliter,UO:0000103,A volume unit which is equal to 10^[-12] L.,picolitre|pl
+femtoliter,UO:0000104,A volume unit which is equal to 10^[-15] L.,fl|femtolitre
+frequency unit,UO:0000105,A unit which is a standard measure of the number of repetitive actions in a particular time.,
+hertz,UO:0000106,A frequency unit which is equal to 1 complete cycle of a recurring phenomenon in 1 second.,s^1|Hz
+force unit,UO:0000107,A unit which is a standard measure of the force is applied when a mass is accelerated.,
+newton,UO:0000108,A force unit which is equal to the force required to cause an acceleration of 1m/s2 of a mass of 1 Kg in the direction of the force.,N
+pressure unit,UO:0000109,A unit which is a standard measure of the force applied to a given area.,
+pascal,UO:0000110,A pressure unit which is equal to the pressure or stress on a surface caused by a force of 1 newton spread over a surface of 1 m^[2].,Pa
+energy unit,UO:0000111,"A unit which is a standard measure of the work done by a certain force (gravitational, electric, magnetic, force of inertia, etc).",
+joule,UO:0000112,An energy unit which is equal to the energy required when a force of 1 newton moves an object 1 meter in the direction of the force.,J
+power unit,UO:0000113,A unit which is a standard measure power or the rate of doing work.,
+watt,UO:0000114,A power unit which is equal to the power used when work is done at the rate of 1 joule per second.,W
+illuminance unit,UO:0000115,A unit which is a standard measure of the luminous flux incident on a unit area.,
+lux,UO:0000116,An illuminance unit which is equal to the illuminance produced by 1 lumen evenly spread over an area 1 m^[2].,lx
+luminous flux unit,UO:0000117,A unit which is a standard measure of the flow of radiant energy.,
+lumen,UO:0000118,A luminous flux unit which is equal to the luminous flux emitted into 1 steradian by a point source of 1 candela.,lm
+catalytic activity unit,UO:0000119,A unit which is a standard measure of the amount of the action of a catalyst.,
+katal,UO:0000120,"A catalytic unit activity which is equal to the activity of a catalyst in moles per second, such as the amount of an enzyme needed to transform one mole of substrate per second.",kat
+angle unit,UO:0000121,A unit which is a standard measure of the figure or space formed by the junction of two lines or planes.,
+plane angle unit,UO:0000122,A unit which is a standard measure of the angle formed by two straight lines in the same plane.,
+radian,UO:0000123,"A plane angle unit which is equal to the angle subtended at the center of a circle by an arc equal in length to the radius of the circle, approximately 57 degrees 17 minutes and 44.6 seconds.",rad
+solid angle unit,UO:0000124,A unit which is a standard measure of the angle formed by three or more planes intersecting at a common point.,
+steradian,UO:0000125,A solid angle unit which is equal to the solid angle subtended at the center of a sphere by an area on the surface of the sphere that is equal to the radius squared.,sr
+radiation unit,UO:0000127,A unit which is a standard measure of the amount of radiation emitted by a given radiation source as well as the amount of radiation absorbed or deposited in a specific material by a radiation source.,
+activity (of a radionuclide) unit,UO:0000128,A unit which is a standard measure of the transformation (disintegration) rate of a radioactive substance.,
+absorbed dose unit,UO:0000129,A unit which is a standard measure of the energy imparted by ionizing radiation to unit mass of matter such as tissue.,
+dose equivalent unit,UO:0000130,A unit which is a standard measure of the expression of dose in terms of its biological effect.,
+exposure unit,UO:0000131,A unit which is a standard measure of the quantity that expresses the ability of radiation to ionize air and thereby create electric charges which can be collected and measured.,
+becquerel,UO:0000132,An activity (of a radionuclide) unit which is equal to the activity of a quantity of radioactive material in which one nucleus decays per second or there is one atom disintegration per second (dps).,Bq
+curie,UO:0000133,An activity (of a radionuclide) unit which is equal to the activity of a quantity of radioactive material in which there are 3.7 x 10^[10] atom disintegration per second (dps).,Ci
+gray,UO:0000134,An absorbed dose unit which is equal to the absorption of one joule of radiation energy by one kilogram of matter.,Gy
+rad,UO:0000135,An absorbed dose unit which is equal to 0.01 gray (Gy).,
+roentgen,UO:0000136,An exposure unit which is equal to the amount of radiation required to liberate positive and negative charges of one electrostatic unit of charge in 1 cm^[3] of air at standard temperature and pressure (STP). This corresponds to the generation of approximately 2.0810^[9] ion pairs.,R
+sievert,UO:0000137,A dose equivalent unit which is equal to the absorption of one joule of radiation energy by one kilogram of matter.,Sv
+millisievert,UO:0000138,A dose equivalent unit which is equal to one thousandth of a sievert or 10^[-3] Sv.,mSv
+microsievert,UO:0000139,A dose equivalent unit which is equal to one millionth of a sievert or 10^[-6] Sv.,uSv
+Roentgen equivalent man,UO:0000140,A dose equivalent unit which when multiplied by hundred is equal to one sievert or 1 Sv. 1 Sv is equal to 100 rem.,rem
+microgray,UO:0000141,An absorbed dose unit which is equal to one millionth of a gray or 10^[-6] Gy.,uGy
+milligray,UO:0000142,An absorbed dose unit which is equal to one thousandth of a gray or 10^[-3] Gy.,mGy
+nanogray,UO:0000143,An absorbed dose unit which is equal to one thousandth of a millionth of a gray or 10^[-9] Gy.,nGy
+nanosievert,UO:0000144,A dose equivalent unit which is equal to one thousandth of a millionth of a sievert or 10^[-9] Sv.,nSv
+millicurie,UO:0000145,An activity (of a radionuclide) unit which is equal to one thousandth of a curie or 10^[-3] Ci.,mCi
+microcurie,UO:0000146,An activity (of a radionuclide) unit which is equal to one millionth of a curie or 10^[-6] Ci.,uCi
+disintegrations per minute,UO:0000147,An activity (of a radionuclide) unit which is equal to the activity of a quantity of radioactive material in which one nucleus decays per minute or there is one atom disintegration per minute.,dpm
+counts per minute,UO:0000148,An activity (of a radionuclide) unit which is equal to the number of light emissions produced by ionizing radiation in one minute.,cpm
+nanosecond,UO:0000150,A time unit which is equal to one thousandth of one millionth of a second or 10^[-9] s.,ns
+century,UO:0000151,A time unit which is equal to 100 years.,
+half life,UO:0000152,A time unit which represents the period over which the activity or concentration of a specified chemical or element falls to half its original activity or concentration.,
+foot candle,UO:0000153,An illuminance unit which is equal to the illuminance produced by 1 lumen evenly spread over an area 1 foot^[2]. One footcandle is equal to 10.76 lux.,ft-c
+irradiance unit,UO:0000154,"A unit which is a standard measure of the power of electromagnetic radiation at a surface, per unit area.",
+watt per square meter,UO:0000155,An irradiance unit which is equal to 1 watt of radiant power incident per one square meter surface area.,watt per square metre|W/m^[2]
+einstein per square meter per second,UO:0000156,"An irradiance unit which is equal to one einstein per square meter per second. One einstein is one mole of photons, regardless of their frequency. Therefore, the number of photons in an einstein is Avogadro's number.",mole per second and square meter mol/sm^2|einstein/sm^[2]|einstein per square metre per second
+light unit,UO:0000157,A unit which is a standard measure of the intensity of light.,
+watt per steradian per square meter,UO:0000158,"A radiance unit which is equal to one watt of radiant power incident per steradian solid angle per one square meter projected area of the source, as viewed from the given direction.",W/sr m^[2]|watt per steradian per square metre
+radiant intensity unit,UO:0000159,A unit which is a standard measure of the intensity of electromagnetic radiation.,
+microeinstein per square meter per second,UO:0000160,An irradiance unit which is equal to one microeinstein per square meter per second or 10^[-6] microeinstein/sm^[2].,micromole per second and square meter mmol/sm^2|umicroeinstein/sm^[2]|microeinstein per square metre per second
+radiance unit,UO:0000161,A unit which is a standard measure of the power of electromagnetic radiation through space or through a material medium in the form of electromagnetic waves.,
+watt per steradian,UO:0000162,A radiant intensity unit which is equal to one kilogram meter squared per second cubed per steradian.,W/sr
+mass percentage,UO:0000163,A dimensionless concentration unit which denotes the mass of a substance in a mixture as a percentage of the mass of the entire mixture.,weight-weight percentage|w/w
+mass volume percentage,UO:0000164,A dimensionless concentration unit which denotes the mass of the substance in a mixture as a percentage of the volume of the entire mixture.,weight-volume percentage|(w/v)
+volume percentage,UO:0000165,A dimensionless concentration unit which denotes the volume of the solute in mL per 100 mL of the resulting solution.,% (v/v)
+parts per notation unit,UO:0000166,A dimensionless concentration notation which describes the amount of one substance in another. It is the ratio of the amount of the substance of interest to the amount of that substance plus the amount of the substance.,
+parts per hundred,UO:0000167,A dimensionless concentration notation which denotes the amount of a given substance in a total amount of 100 regardless of the units of measure as long as they are the same.,10^[-2]|pph
+parts per thousand,UO:0000168,A dimensionless concentration notation which denotes the amount of a given substance in a total amount of 1000 regardless of the units of measure as long as they are the same.,10^[-3]|ppth
+parts per million,UO:0000169,"A dimensionless concentration notation which denotes the amount of a given substance in a total amount of 1,000,000 regardless of the units of measure used as long as they are the same or 1 part in 10^[6].",10^[-6]|ppm
+parts per billion,UO:0000170,"A dimensionless concentration notation which denotes the amount of a given substance in a total amount of 1,000,000,000 regardless of the units of measure as long as they are the same or 1 part in 10^[9].",10^[-9]|ppb
+parts per trillion,UO:0000171,"A dimensionless concentration notation which denotes the amount of a given substance in a total amount of 1,000,000,000 regardless of the units of measure used as long as they are the same or 1 part in 10^[12].",ppt|10^[-12]
+parts per quadrillion,UO:0000172,"A dimensionless concentration notation which denotes the amount of a given substance in a total amount of 1,000,000,000,000 regardless of the units of measure used as long as they are the same or 1 part in 10^[15].",10^[-15]|ppq
+gram per milliliter,UO:0000173,A mass unit density which is equal to mass of an object in grams divided by the volume in milliliter.,g/ml|gram per millilitre
+kilogram per liter,UO:0000174,A mass unit density which is equal to mass of an object in kilograms divided by the volume in liters.,kilogram per litre|kg/L
+gram per liter,UO:0000175,A mass unit density which is equal to mass of an object in grams divided by the volume in liters.,gram per litre|g/L
+milligram per milliliter,UO:0000176,A mass unit density which is equal to mass of an object in milligrams divided by the volume in milliliters.,mg/ml|milligram per millilitre
+unit per volume unit,UO:0000177,"A concentration unit which is a standard measure of the number of units, as an agreed arbitrary amount, of a given substance per a specific volume of solution.",
+unit per milliliter,UO:0000178,A unit per milliliter unit which is equal to one unit of an agreed arbitrary amount per one milliliter.,unit per millilitre|U/ml
+unit per liter,UO:0000179,A unit per milliliter unit which is equal to one unit of an agreed arbitrary amount per one liter.,unit per litre|U/l
+mass per unit volume,UO:0000180,A concentration unit which is a standard measure of the mass of a substance in a given volume (density).,
+enzyme unit,UO:0000181,A catalytic unit activity which is equal to the amount of the enzyme that catalyzes the conversion of 1 micro mole of substrate per minute.,U
+density unit,UO:0000182,A unit which is a standard measure of the influence exerted by some mass.,
+linear density unit,UO:0000183,A density unit which is a standard measure of the mass exerting an influence on a one-dimensional object.,
+kilogram per meter,UO:0000184,An area density unit which is equal to the mass of an object in kilograms divided by one meter.,kg/m|kilogram per metre
+degree,UO:0000185,A plane angle unit which is equal to 1/360 of a full rotation or 1.7453310^[-2] rad.,
+dimensionless unit,UO:0000186,A unit which is a standard measure of physical quantity consisting of only a numerical number without any units.,
+percent,UO:0000187,A dimensionless ratio unit which denotes numbers as fractions of 100.,%
+pi,UO:0000188,"A dimensionless unit which denoted an irrational real number, approximately equal to 3.14159 which is the ratio of a circle's circumference to its diameter in Euclidean geometry.",
+count unit,UO:0000189,A dimensionless unit which denotes a simple count of things.,count
+ratio unit,UO:0000190,A dimensionless unit which denotes an amount or magnitude of one quantity relative to another.,
+fraction,UO:0000191,A dimensionless ratio unit which relates the part (the numerator) to the whole (the denominator).,
+molecule count,UO:0000192,A dimensionless count unit which denotes the number of molecules.,
+purity percentage,UO:0000193,A dimensionless percent unit which denotes the homogeneity of a biomaterial.,
+confluence percentage,UO:0000194,"A dimensionless percent unit which denotes the density of an attached or monolayer culture (e.g., cell culture).",
+degree Fahrenheit,UO:0000195,A temperature unit which is equal to 5/9ths of a kelvin. Negative 40 degrees Fahrenheit is equal to negative 40 degrees Celsius.,F
+pH,UO:0000196,A dimensionless concentration notation which denotes the acidity of a solution in terms of activity of hydrogen ions (H+).,
+liter per kilogram,UO:0000197,A specific volume unit which is equal to one liter volume occupied by one kilogram of a particular substance.,litre per kilogram|l/kg
+milliliter per kilogram,UO:0000198,A specific volume unit which is equal to a thousandth of a liter per kilogram or 10^[-3] l/kg.,millilitre per kilogram|ml/kg
+microliter per kilogram,UO:0000199,A specific volume unit which is equal to one millionth of a liter per kilogram or 10^[-6] l/kg.,ul/kg|microlitre per kilogram
+cell concentration unit,UO:0000200,A concentration unit which denotes the average cell number in a given volume.,
+cells per milliliter,UO:0000201,A unit of cell concentration which is equal to one cell in a volume of 1 milliliter.,cells per millilitre|cells per ml
+catalytic (activity) concentration unit,UO:0000202,A concentration unit which is a standard measure of the amount of the action of a catalyst in a given volume.,
+katal per cubic meter,UO:0000203,A catalytic (activity) concentration unit which is equal to 1 katal activity of a catalyst in a given volume of one cubic meter.,katal per cubic metre|kat/m^[3]
+katal per liter,UO:0000204,A catalytic (activity) concentration unit which is equal to 1 katal activity of a catalyst in a given volume of one thousandth of a cubic meter.,katal per litre|kat/l
+volume per unit volume,UO:0000205,A dimensionless concentration unit which denotes the given volume of the solute in the total volume of the resulting solution.,
+milliliter per cubic meter,UO:0000206,A volume per unit volume unit which is equal to one millionth of a liter of solute in one cubic meter of solution.,ml/m^[3]|millilitre per cubic metre
+milliliter per liter,UO:0000207,A volume per unit volume unit which is equal to one millionth of a liter of solute in one liter of solution.,millilitre per litre|ml/l
+gram per deciliter,UO:0000208,A mass density unit which is equal to mass of an object in grams divided by the volume in deciliters.,g/dl|gram per decilitre
+deciliter,UO:0000209,A volume unit which is equal to one tenth of a liter or 10^[-1] L.,decilitre|dl
+colony forming unit,UO:0000210,A dimensionless count unit which a measure of viable bacterial numbers.,cfu
+plaque forming unit,UO:0000211,A dimensionless count unit which a measure of plaque forming units in a given volume.,pfu
+colony forming unit per volume,UO:0000212,A concentration unit which a measure of viable bacterial numbers in a given volume.,
+colony forming unit per milliliter,UO:0000213,A colony forming unit which a measure of viable bacterial numbers in one milliliter.,cfu/ml|colony forming unit per millilitre
+plaque forming unit per volume,UO:0000214,A concentration unit which a measure of plaque forming units in a given volume.,
+plaque forming unit per milliliter,UO:0000215,A concentration unit which a measure of plaque forming units in one milliliter.,pfu/ml|plaque forming unit per millilitre
+disintegrations per second,UO:0000216,An activity (of a radionuclide) unit which is equal to the activity of a quantity of radioactive material in which one nucleus decays per second or there is one atom disintegration per second.,dps
+electric potential difference unit,UO:0000217,A unit which is a standard measure of the work done per unit charge as a charge is moved between two points in an electric field.,
+volt,UO:0000218,An electric potential difference unit which is equal to the work per unit charge. One volt is the potential difference required to move one coulomb of charge between two points in a circuit while using one joule of energy.,V
+electric charge,UO:0000219,A unit which is a standard measure of the quantity of unbalanced electricity in a body (either positive or negative) and construed as an excess or deficiency of electrons.,
+coulomb,UO:0000220,An electrical charge unit which is equal to the amount of charge transferred by a current of 1 ampere in 1 second.,C
+dalton,UO:0000221,"An independently to the base SI units defined mass unit which is equal to one twelfth of the mass of an unbound atom of the carbon-12 nuclide, at rest and in its ground state.",amu|u|Da|unified atomic mass unit
+kilodalton,UO:0000222,A mass unit which is equal to one thousand daltons.,kDa
+watt-hour,UO:0000223,An energy unit which is equal to the amount of electrical energy equivalent to a one-watt load drawing power for one hour.,Wh
+kilowatt-hour,UO:0000224,"An energy unit which is equal to 1,000 watt-hours.",
+magnetic flux unit,UO:0000225,"A unit which is a standard measure of quantity of magnetism, taking account of the strength and the extent of a magnetic field.",
+weber,UO:0000226,A magnetic flux unit which is equal to the amount of flux that when linked with a single turn of wire for an interval of one second will induce an electromotive force of one volt.,volt-second|Wb|V s
+magnetic flux density unit,UO:0000227,A unit which is a standard measure of the strength of a magnetic field.,B
+tesla,UO:0000228,A magnetic flux density unit which is equal to one weber per square meter.,Wb/m2|T
+volt-hour,UO:0000229,A magnetic flux unit which is equal to 3600 Wb.,Vh
+kilovolt-hour,UO:0000230,A magnetic flux unit which is equal to one thousand volt-hours.,kVh
+information unit,UO:0000231,A unit which is a standard measure of the amount of information.,
+bit,UO:0000232,"An information unit which refers to a digit in the binary numeral system, which consists of base 2 digits (ie there are only 2 possible values: 0 or 1).",
+byte,UO:0000233,An information unit which is equal to 8 bits.,B
+kilobyte,UO:0000234,An information unit which is equal to 1000 bytes.,kB
+megabyte,UO:0000235,An information unit which is equal to 1000 kB.,MB
+image resolution unit,UO:0000236,An information unit which is a standard measure of the detail an image holds.,
+chroma sampling unit,UO:0000237,An image resolution unit which is a standard measure of the amount of spatial detail in an image.,
+dynamic range unit,UO:0000238,An image resolution unit which is a standard measure of the amount of contrast available in a pixel.,
+spatial resolution unit,UO:0000239,An image resolution unit which is a standard measure of the way luminance and chrominance may be sampled at different levels.,
+dots per inch,UO:0000240,"A spatial resolution unit which is a standard measure of the printing resolution, in particular the number of individual dots of ink a printer or toner can produce within a linear one-inch space.",dpi
+micron pixel,UO:0000241,A spatial resolution unit which is equal to a pixel size of one micrometer.,micrometer pixel
+pixels per inch,UO:0000242,"A spatial resolution unit which is a standard measure of the resolution of a computer display, related to the size of the display in inches and the total number of pixels in the horizontal and vertical directions.",ppi|pixel density
+pixels per millimeter,UO:0000243,A spatial resolution unit which is a standard measure of the number of pixels in one millimeter length or width of a digital image divided by the physical length or width of a printed image.,pixels per millimetre
+base pair,UO:0000244,A count unit which contains one nucleotide.,basepair|bp
+kibibyte,UO:0000245,An information unit which is equal to 1024 B.,KiB
+mebibyte,UO:0000246,An information unit which is equal to 1024 KiB.,MiB
+millivolt,UO:0000247,An electric potential difference unit which is equal to one thousandth of a volt or 10^[-3] V.,mV
+kilovolt,UO:0000248,An electric potential difference unit which is equal to one thousand volts or 10^[3] V.,kV
+microvolt,UO:0000249,An electric potential difference unit which is equal to one millionth of a volt or 10^[-6] V.,uV
+nanovolt,UO:0000250,An electric potential difference unit which is equal to one billionth of a volt or 10^[-12] V.,nV
+picovolt,UO:0000251,An electric potential difference unit which is equal to one trillionth of a volt or 10^[-12] V.,pV
+megavolt,UO:0000252,An electric potential difference unit which is equal to one million volts or 10^[6] V.,MV
+surface tension unit,UO:0000253,A unit which is a standard measure of the ability of a liguid to attraction of molecules at its surface as a result of unbalanced molecular cohesive forces.,
+newton per meter,UO:0000254,A surface tension unit which is equal to one newton per meter.,N/m|newton per metre
+dyne per cm,UO:0000255,A surface tension unit which is equal to one dyne per centimeter.,dyn/cm
+viscosity unit,UO:0000256,A unit which is a standard measure of the internal resistance of fluids to flow.,
+pascal second,UO:0000257,A viscosity unit which is equal to one pascale per second.,Pa  s
+poise,UO:0000258,A viscosity unit which is equal to one dyne second per square centimeter.,P|dyne s/cm^2
+decibel,UO:0000259,A ratio unit which is an indicator of sound power per unit area.,dB
+effective dose unit,UO:0000260,A unit which is a standard measure of the estimate of the stochastic effect that a non-uniform radiation dose has on a human.,
+conduction unit,UO:0000261,A unit which represents a standard measurement of the transmission of an entity through a medium.,
+electrical conduction unit,UO:0000262,A unit which represents a standard measurement of the movement of electrically charged particles through a transmission medium (electrical conductor).,
+heat conduction unit,UO:0000263,"A unit which represents a standard measurement of the spontaneous transfer of thermal energy through matter, from a region of higher temperature to a region of lower temperature.",
+siemens,UO:0000264,An electrical conduction unit which is equal to A/V.,mho |S|A V^-1
+watt per meter kelvin,UO:0000265,An heat conduction unit which is equal to one watt divided by meter kelvin.,W/m K|watt per metre kelvin
+electronvolt,UO:0000266,A non-SI unit of energy (eV) defined as the energy acquired by a single unbound electron when it passes through an electrostatic potential difference of one volt. An electronvolt is equal to 1.602 176 53(14) x 10^-19 J.,eV|electron volt
+electric field strength unit,UO:0000267,The electric field strength is a unit which is a measure of the potential difference between two points some distance apart.,E-field strength 
+volt per meter,UO:0000268,The volt per meter is a unit of electric field strength equal to the a potential difference of 1 volt existing between two points that are 1 meter apart.,V/m|volt per metre
+absorbance unit,UO:0000269,"A dimensionless logarithmic unit assigned to a measure of absorbance of light through a partially absorbing substance, defined as -log10(I/I_0) where I = transmitted light and I_0 = incident light.",AU
+volumetric flow rate unit,UO:0000270,A unit which is a standard measure of the volume of fluid which passes through a given surface per unit time .,
+microliters per minute,UO:0000271,A volumetric flow rate unit which is equal to one microliter volume through a given surface in one minute.,microlitres per minute|uL/min
+millimetres of mercury,UO:0000272,A unit of pressure equal to the amount of fluid pressure one millimeter deep in mercury at zero degrees centigrade on Earth.,mmHg|millimeters of mercury
+milligram per liter,UO:0000273,A mass unit density which is equal to mass of an object in milligrams divided by the volume in liters.,mg/L|milligram per litre
+microgram per milliliter,UO:0000274,A mass unit density which is equal to mass of an object in micrograms divided by the volume in millliters.,microgram per millilitre|ug/ml
+nanogram per milliliter,UO:0000275,A mass unit density which is equal to mass of an object in nanograms divided by the volume in milliliters.,nanogram per millilitre|ng/ml
+amount per container,UO:0000276,A concentration unit which is a standard measure of the amount of a substance in a given container.,
+ug/disk,UO:0000277,"A unit which is equal to one microgram per disk, where a disk is some physical surface/container upon which the substance is deposited.",
+nmole/disk,UO:0000278,"A unit which is equal to one nanomole per disk, where a disk is some physical surface/container upon which the substance is deposited.",
+milliunits per milliliter,UO:0000279,A unit per milliliter unit which is equal to one thousandth of a unit of an agreed arbitrary amount per one milliliter.,mU/ml|milliunits per millilitre
+rate unit,UO:0000280,A unit which represents a standard measurement occurrence of a process per unit time.,
+count per nanomolar second,UO:0000281,A rate unit which is equal to one over one nanomolar second.,nM^-1 s^-1
+count per molar second,UO:0000282,A rate unit which is equal to one over one molar second.,M^-1 s^-1
+kilogram per hectare,UO:0000283,An area density unit which is equal to the mass of an object in kilograms divided by the surface area in hectares.,
+count per nanomolar,UO:0000284,A rate unit which is equal to one over one nanomolar.,1/nM|nM^-1
+count per molar,UO:0000285,A rate unit which is equal to one over one molar.,1/M|M^-1
+yotta,UO:0000286,A prefix in the metric system denoting a factor of ten to the power of 24.,Y|10^[24]
+hecto,UO:0000287,A prefix in the metric system denoting a factor of one hundred.,10^[2]|h
+zetta,UO:0000288,A prefix in the metric system denoting a factor of ten to the power of 21.,10^[21]|Z
+exa,UO:0000289,A prefix in the metric system denoting a factor of ten to the power of 18.,10^[18]|E
+peta,UO:0000290,A prefix in the metric system denoting a factor of ten to the power of 15.,P|10^[15]
+tera,UO:0000291,A prefix in the metric system denoting a factor of ten to the power of 12.,10^[12]|T
+giga,UO:0000292,A prefix in the metric system denoting a factor of ten to the power of 9.,G|10^[9]
+mega,UO:0000293,A prefix in the metric system denoting a factor of million.,10^[6]|M
+kilo,UO:0000294,A prefix in the metric system denoting a factor of one thousand.,10^[3]|k
+deca,UO:0000295,A prefix in the metric system denoting a factor of ten.,da|10^[1]
+deci,UO:0000296,A prefix in the metric system denoting a factor of one tenth.,10^[-1]|d
+milli,UO:0000297,A prefix in the metric system denoting a factor of one thousand.,m|10^[-3]
+centi,UO:0000298,A prefix in the metric system denoting a factor of one hundred.,10^[-2]|c
+micro,UO:0000299,A prefix in the metric system denoting a factor of 10 to the power of -6.,10^[-6]
+nano,UO:0000300,A prefix in the metric system denoting a factor of 10 to the power of -9.,10^[-9]|n
+microgram per liter,UO:0000301,A mass unit density which is equal to mass of an object in micrograms divided by the volume in liters.,microgram per litre|ug/L
+pico,UO:0000302,A prefix in the metric system denoting a factor of 10 to the power of -12.,10^[-12]|n
+femto,UO:0000303,A prefix in the metric system denoting a factor of 10 to the power of -15.,10^[-15]|f
+atto,UO:0000304,A prefix in the metric system denoting a factor of 10 to the power of -18.,a|10^[-18]
+zepto,UO:0000305,A prefix in the metric system denoting a factor of 10 to the power of -21.,10^[-21]|z
+yocto,UO:0000306,A prefix in the metric system denoting a factor of 10 to the power of -24.,y|10^[-24]
+dose unit,UO:0000307,"A concentration unit which is a standard measure of the amount of a toxic or pharmaceutical substance administered to a recipient subject, expressed in terms of the size of the subject.",
+milligram per kilogram,UO:0000308,A dose unit which is equal to 1 milligram of a toxic or pharmaceutical substance per kilogram body weight of the recipient subject.,
+milligram per square meter,UO:0000309,A dose unit which is equal to 1 milligram of a toxic or pharmaceutical substance per square meter of surface area of the recipient subject.,
+dosage unit,UO:0000310,"A concentration unit which is a standard measure of the amount of a toxic or pharmaceutical substance administered over time to a recipient subject, expressed in terms of the size of the subject.",
+milligram per kilogram per day,UO:0000311,A dosage unit which is equal to 1 milligram per day of a toxic or pharmaceutical substance per kilogram body weight of the recipient subject.,
+relative light unit,UO:0000312,"A derived unit which is a measure of relative light intensity, as typically measured by a luminometer, spectrophotometer, or fluorimeter in biological research applications.",
+relative luminescence unit,UO:0000313,A relative light unit which is a measure of relative luminescence intensity.,
+relative fluorescence unit,UO:0000314,A relative light unit which is a measure of relative fluorescence intensity.,
+turbidity unit,UO:0000315,"A unit used to indicate the clarity of water or other solutions or suspensions, as measured by the ability of the solution or suspension to scatter light of a defined wavelength range.",
+cells per microliter,UO:0000316,A unit of cell concentration which is equal to one cell in a volume of 1 microliter.,cells per ul|cells per microlitre
+cells per well,UO:0000317,A unit of cell concentration which is equal to 1 cell in a well or discrete container of arbitrary volume.,
+formazin nephelometric unit,UO:0000318,1000 formazin turbidity units (FNU) on the empirical formazin turbidity scale represents reflectance of insol. reaction products of 0.0725 g hydrazine sulfate with 0.7250 g hexamethylenetetramine diluted to 1 L.,FNU
+radioactivity concentration,UO:0000319,A concentration unit which is a standard measure of the amount of radioactivity in a given volume.,
+curie per liter,UO:0000320,A unit of radioactivity concentration which is equal to one curie in a volume of 1 liter.,curie per litre
+microcurie per milliliter,UO:0000321,A unit of radioactivity concentration which is equal to one micro curie in a volume of 1 liter.,microcurie per millilitre
+fold dilution,UO:0000322,"A unit that is the ratio of concentration of two solutions of interest, typically with one solution derived from the other by the addition of solvent.",
+ton per hectare,UO:0000323,An area density unit which is equal to the mass of an object in tons divided by the surface area in hectares.,
+square angstrom,UO:0000324,An area unit which is equal to an area enclosed by a square with sides each 1 angstrom long.,A^[2]
+megaHertz,UO:0000325,A frequency unit which is equal to one million hertz or 10^[6] V.,megahertz|mH
+centiMorgan,UO:0000326,"A unit used to express distances on a genetic map. In genetic mapping, distances between markers are determined by measuring the rate of meoitic recombination between them, which increases proportionately with the distance separating them. A cM is defined as the length of an interval in which there is a 1% probability of recombination. On the average, 1 cM is roughly equivalent to 1 megabase (Mb) of DNA, although this can vary widely due to hot and cold spots of recombination.",cM
+centiRay,UO:0000327,"A unit of genetic map distance defined corresponding to an interval in which there is a 1% probability of X-irradiation induced breakage. To be completely specified, the unit must be qualified by the radiation in dosage in rads (e.g. cR8000), because this determines the actual breakage probability.",cR
+kilo base pair,UO:0000328,A unit equal to one thousand base pairs.,kbp|kilobasepair
+mega base pair,UO:0000329,A unit equal to one million base pairs,Mb|megabasepair
+giga base pair,UO:0000330,A unit equal to one billion base pairs.,Gb|gigabasepair
+gigabyte,UO:0000331,An information unit which is equal to 1000000000 bytes.,GB
+terabyte,UO:0000332,An information unit which is equal to 1000 gigabytes.,TB
+square micrometer,UO:0010001,An area unit which is equal to an area enclosed by a square with sides each 1 micrometer long.,square micrometre
+millisiemens,UO:0010002,An electrical conduction unit which is equal to one thousandth of a siemen or 10^[-3] siemens.,mS
+micromole per litre,UO:0010003,A specific concentration unit which is equal to 1 micromole in a given volume of one thousandth of a cubic meter.,
+micromole per kilogram,UO:0010004,A specific concentration unit which is equal to 1 micromole of a given substance per kilogram of solvent.,
+millimeters per day,UO:0010005,A speed/velocity unit which is equal to the speed of an object traveling 1 millimeter distance in one day.,mm/day
+ratio,UO:0010006,"A dimensionless ratio unit which, given a pair of quantities a and b, for which b is a multiple of a, denotes b by giving the multiplier (coefficient) c for a to result in b.",
+volt-second per square centimeter,UO:0010007,An electrical mobility unit which is equal to one volt second per square centimeter.,volt-second per square centimetre|Vs/cm^2
+kilometer per hour,UO:0010008,A speed/velocity unit which is equal to the speed of an object traveling 1 kilometer distance in one hour.,kilometre per hour|km/h
+milli,UO:0010009,A mass unit which is equal to 1/12 the mass of 12C,mDa|millidalton|milli unified atomic mass unit|mmu
+hectare,UO:0010010,"An area unit which is equal to an area of 10,000 square meters. Equivalent to 2.471 acres.",HA
+inch,UO:0010011,A length unit which is equal to 0.0254 metres.,in
+thou,UO:0010012,A length unit which is equal to 0.0254 millimetres.,mil|th
+foot,UO:0010013,"A length unit which is equal to 0.3048 metres, or 12 inches.",ft
+yard,UO:0010014,"A length unit which is equal to 0.9144 metres, or 3 feet.",yd
+chain,UO:0010015,"A length unit which is equal to 20.1168 metres, 66 feet, or 22 yards.",ch
+furlong,UO:0010016,"A length unit which is equal to 20,116.8 metres, 660 feet, or 10 chains.",fur
+mile,UO:0010017,"A length unit which is equal to 1,609.344 metres, or 8 furlongs.",mi
+league,UO:0010018,"A length unit which is equal to 3 miles, or 4,828.032 metres",lea
+maritime length unit,UO:0010019,A maritime length unit is one used primarily at sea.,
+fathom,UO:0010020,"A maritime length unit which is equal to 6.08 feet, or 1.853184 metres",ftm
+cable,UO:0010021,"A maritime length unit which is equal to 608 feet, 100 fathoms, or 185.3184 metres",
+nautical mile,UO:0010022,"A maritime length unit which is equal to 6,080 feet, 10 cables, or 1,853.184 metres",
+perch,UO:0010023,"An area unit which is equal to an area of 25.292,852,64 square meters, or 1 square rod.",
+rood,UO:0010024,"An area unit which is equivalent to 1 furlong x 1 rod. This is equal to an area of 1,011.714,1056 square meters, or 40 square rods.",
+acre,UO:0010025,"An area unit which is equivalent to 1 furlong x 1 chain. This is equal to an area of 4,046.856,4224 square meters, or 43,500 square feet.",
+fluid ounce,UO:0010026,"An imperial volume unit which is equivalent to 28.413,0625 millilitres.",fl oz
+gill,UO:0010027,"An imperial volume unit which is equivalent to 142.065,3125 millilitres.",gi
+pint,UO:0010028,"An imperial volume unit which is equivalent to 568.261,25 millilitres.",pt
+quart,UO:0010029,"An imperial volume unit which is equivalent to 1,136.5225 millilitres, or two pints.",qt
+gallon,UO:0010030,"An imperial volume unit which is equivalent to 4,546.09 millilitres, or 8 pints.",gal
+grain,UO:0010031,"An imperial mass unit which is equivalent to 64.798,91 milligrams.",gr
+drachm,UO:0010032,"An imperial mass unit which is equivalent to 1.771,845,195,3125 grams, or 1/256 of 1 pound.",dr
+ounce,UO:0010033,"An imperial mass unit which is equivalent to 28.349,523,125 grams, or 1/16 of 1 pound.",oz
+pound,UO:0010034,"An imperial mass unit which is equivalent to 453.592,37 grams.",lb
+stone,UO:0010035,"An imperial mass unit which is equivalent to 6,350.293,18 grams, or 14 pounds.",st
+quarter,UO:0010036,"An imperial mass unit which is equivalent to 12.700,586,36 kilograms, or 28 pounds.",qtr|qr
+hundredweight,UO:0010037,"An imperial mass unit which is equivalent to 50.802,345,44 kilograms, 112 pounds, or 8 stone.",cwt
+ton,UO:0010038,"An imperial mass unit which is equivalent to 1,016.046,9088 kilograms, or 2,240 pounds.",t
+slug,UO:0010039,An imperial gravitational unit which is equivalent to a mass that accelerates by 1ft/s² when a force of one pound (lbf) is exerted on it.,
+teaspoon,UO:0010040,A metric teaspoon is a unit of measurement of volume widely used in cooking recipes and pharmaceutic prescriptions. It equals a 5mL volume.,metric teaspoon|tsp
+united states customary teaspoon,UO:0010041,A United States customary units teaspoon is a unit of measurement of volume widely used in cooking recipes and pharmaceutic prescriptions in America. It equals a 4.93 mL volume.,us customary teaspoon
+tablespoon,UO:0010042,A metric tablespoon is a unit of measurement of volume widely used in cooking recipes and pharmaceutic prescriptions. It equals a 15mL volume.,metric tablespoon|tbsp
+australian metric tablespoon,UO:0010043,An Australian metric tablespoon is a unit of measurement of volume used in Australia for cooking recipes and pharmaceutic prescriptions. It equals a 20mL volume.,
+united states customary tablespoon,UO:0010044,A United States customary units tablespoon is a unit of measurement of volume widely used in cooking recipes and pharmaceutic prescriptions in America. It equals a 14.79 mL volume.,us customary tablespoon
+metric cup,UO:0010045,A metric cup is a unit of measurement of volume widely used in cooking recipes and pharmaceutic prescriptions. It equals a 250mL volume.,C
+united states customary cup,UO:0010046,A United States customary units cup is a unit of measurement of volume widely used in cooking recipes and pharmaceutic prescriptions in America. It equals a 236.59 mL volume.,us customary cup
+united states fda cup,UO:0010047,A United States FDA cup is a unit of measurement of volume used by the US Federal Department of Agriculture as a nutritional serving measure. It equals a 240 mL volume.,us fda cup
+gram per square meter,UO:0010049,An area density unit which is equal to the mass of an object in grams divided by the surface area in meters squared.,g/m^[2]|gram per square metre
+nanogram per microliter,UO:0010050,A mass unit density which is equal to mass of an object in nanograms divided by the volume in microliters.,nanogram per microlitre|ng/ul
+large calorie,UO:0010051,"A unit of energy widely used in nutrition, equivalent to the amount of heat needed to cause one kilogram of water to rise in temperature by one degree Celsius.",calorie|kilocalorie|food calorie|cal|big calorie|kcal
+pounds per square inch,UO:0010052,A pressure unit which is equal to 6894.757 pascal.,lbf/in^[2]|psi
+micrograms per wheaton bottle,UO:0010053,A unit of mass concentration defined as the number of micrograms of a substance per 250 ml Wheaton bottle.,micrograms per bottle
+picoampere,UO:0010054,An electric current unit current which is equal to one trillionth of an ampere or 10^[-12] A.,pA
+centigray,UO:0010055,An absorbed dose unit which is equal to 0.01 gray (Gy),cGy
+gigaelectronvolt,UO:0010056,A unit of energy that is equal to one thousand million electronvolts.,GeV
+gigaelectronvolt per nucleon,UO:0010057,Derived unit which is equal to the total kinetic energy of an atomic nucleus in GeV divided by the number of nucleons in the nucleus,GeV/nucleon
+megaelectronvolt per nucleon,UO:0010058,Derived unit which is equal to the total kinetic energy of an atomic nucleus in MeV divided by the number of nucleons in the nucleus,MeV/nucleon
+kiloelectronvolt per micron,UO:0010059,A derived unit equal to the energy deposited by ionizing radiation per micron of path length in matter,keV/micron
+gray per minute,UO:0010060,A derived absorbed dose unit which is equal to one gray absorbed per minute.,Gy/min
+centigray per minute,UO:0010061,A derived absorbed dose unit which is equal to one centigray absorbed per minute.,cGy/min
+milligray per minute,UO:0010062,A derived absorbed dose unit which is equal to one milligray absorbed per minute.,mGy/day
+milligray per day,UO:0010063,A derived absorbed dose unit which is equal to one milligray absorbed per day.,mGy/min
+milligray per hour,UO:0010064,A derived absorbed dose unit which is equal to one milligray absorbed per hour.,mGy/h
+milligray per second,UO:0010065,A derived absorbed dose unit which is equal to one milligray absorbed per second.,mGy/s
+kilometer,UO:0010066,A length unit which is equal to one thousand meters.,kilometre|km
+milligram per deciliter,UO:0010067,A mass unit density which is equal to mass of an object in milligrams divided by the volume in deciliters.,milligram per decilitre|mg/dl
+microgram per deciliter,UO:0010068,A mass unit density which is equal to mass of an object in micrograms divided by the volume in deciliters.,ug/dl|microgram per decilitre
+bar,UO:0010069,"A pressure unit which is equal to 100,000 pascal or the pressure or stress on a surface caused by a force of 100,000 newtons spread over a surface of 1 m^[2].",
+picogram per milliliter,UO:0010070,A gram per milliliter unit which is equal to one picogram per one milliliter.,pg/mL
+microgram per square centimeter,UO:0010071,An area density unit which is equal to the mass of an object in micrograms divided by the surface area in square centimeters.,mcg/cm2|µg/cm²
+microgram per microliter,UO:0010072,A mass unit density which is equal to mass of an object in nanograms divided by the volume in microliters.,ug/uL|mcg/mcL|µg/µL
+cell count,UO:0010073,A count unit that denotes a count of cells.,
+heartbeats per minute,UO:0010074,A rate unit which represents a measurement of the number of an organism's heartbeats per one minute.,BPM
+multiplicity of infection,UO:0010075,A ratio unit which denotes the quantity of infectious agents to infection targets.,MOI
+breaths per minute,UO:0010076,A rate unit which represents a measurement of the number of breaths taken by an organism per one minute.,brpm|br/min
+PCR quantification cycle,UO:0010077,A count unit of how many Polymerase Chain Reaction (PCR) cycles it took to detect a real signal from a sample. Equivalent to the PCR cycle number at which a sample's reaction curve intersects the threshold line.,Ct
+titer,UO:0010080,"A concentration unit which denotes the minimum amount of a substance in a solution that still yields a positive reading, as determined by serial dilution.",
+meter based unit,UO:1000008,,
+second based unit,UO:1000010,,
+ampere based unit,UO:1000011,,
+kelvin based unit,UO:1000012,,
+mole based unit,UO:1000013,,
+candela based unit,UO:1000014,,
+angstrom based unit,UO:1000019,,
+gram based unit,UO:1000021,,
+degree Celsius based unit,UO:1000027,,
+minute based unit,UO:1000031,,
+hour based unit,UO:1000032,,
+day based unit,UO:1000033,,
+week based unit,UO:1000034,,
+month based unit,UO:1000035,,
+year based unit,UO:1000036,,
+molar based unit,UO:1000062,,
+molal based unit,UO:1000068,,
+normal based unit,UO:1000075,,
+mole fraction based unit,UO:1000076,,
+meter per second per second based unit,UO:1000077,,
+radian per second per second based unit,UO:1000078,,
+radian per second based unit,UO:1000079,,
+square meter based unit,UO:1000080,,
+square centimeter based unit,UO:1000081,,
+square millimeter based unit,UO:1000082,,
+gram per cubic centimeter based unit,UO:1000084,,
+candela per square meter based unit,UO:1000085,,
+gram per mole based unit,UO:1000088,,
+cubic meter per mole based unit,UO:1000089,,
+cubic centimeter per mole based unit,UO:1000090,,
+turns per second based unit,UO:1000092,,
+cubic meter per kilogram based unit,UO:1000093,,
+meter per second based unit,UO:1000094,,
+cubic meter based unit,UO:1000096,,
+cubic centimeter based unit,UO:1000097,,
+liter based unit,UO:1000099,,
+cubic decimeter based unit,UO:1000100,,
+hertz based unit,UO:1000106,,
+newton based unit,UO:1000108,,
+pascal based unit,UO:1000110,,
+joule based unit,UO:1000112,,
+watt based unit,UO:1000114,,
+lux based unit,UO:1000116,,
+lumen based unit,UO:1000118,,
+katal based unit,UO:1000120,,
+radian based unit,UO:1000123,,
+steradian based unit,UO:1000125,,
+becquerel based unit,UO:1000132,,
+curie based unit,UO:1000133,,
+gray based unit,UO:1000134,,
+rad based unit,UO:1000135,,
+roentgen based unit,UO:1000136,,
+sievert based unit,UO:1000137,,
+Roentgen equivalent man based unit,UO:1000140,,
+disintegrations per minute based unit,UO:1000147,,
+counts per minute based unit,UO:1000148,,
+century based unit,UO:1000151,,
+half life based unit,UO:1000152,,
+foot candle based unit,UO:1000153,,
+watt per square meter based unit,UO:1000155,,
+einstein per square meter per second based unit,UO:1000156,,
+watt per steradian per square meter based unit,UO:1000158,,
+watt per steradian based unit,UO:1000162,,
+mass percentage based unit,UO:1000163,,
+mass volume percentage based unit,UO:1000164,,
+volume percentage based unit,UO:1000165,,
+parts per hundred based unit,UO:1000167,,
+parts per thousand based unit,UO:1000168,,
+parts per million based unit,UO:1000169,,
+parts per billion based unit,UO:1000170,,
+parts per trillion based unit,UO:1000171,,
+parts per quadrillion based unit,UO:1000172,,
+gram per milliliter based unit,UO:1000173,,
+gram per liter based unit,UO:1000175,,
+unit per milliliter based unit,UO:1000178,,
+unit per liter based unit,UO:1000179,,
+mass per unit volume based unit,UO:1000180,,
+enzyme unit based unit,UO:1000181,,
+degree based unit,UO:1000185,,
+pi based unit,UO:1000188,,
+molecule count based unit,UO:1000192,,
+purity percentage based unit,UO:1000193,,
+confluence percentage based unit,UO:1000194,,
+degree Fahrenheit based unit,UO:1000195,,
+pH based unit,UO:1000196,,
+liter per kilogram based unit,UO:1000197,,
+cells per milliliter based unit,UO:1000201,,
+katal per cubic meter based unit,UO:1000203,,
+katal per liter based unit,UO:1000204,,
+gram per deciliter based unit,UO:1000208,,
+colony forming unit based unit,UO:1000210,,
+plaque forming unit based unit,UO:1000211,,
+colony forming unit per milliliter based unit,UO:1000213,,
+plaque forming unit per milliliter based unit,UO:1000215,,
+disintegrations per second based unit,UO:1000216,,
+volt based unit,UO:1000218,,
+coulomb based unit,UO:1000220,,
+dalton based unit,UO:1000221,,
+watt-hour based unit,UO:1000223,,
+weber based unit,UO:1000226,,
+tesla based unit,UO:1000228,,
+volt-hour based unit,UO:1000229,,
+bit based unit,UO:1000232,,
+byte based unit,UO:1000233,,
+chroma sampling unit based unit,UO:1000237,,
+dynamic range unit based unit,UO:1000238,,
+dots per inch based unit,UO:1000240,,
+pixels per inch based unit,UO:1000242,,
+pixels per millimeter based unit,UO:1000243,,
+base pair based unit,UO:1000244,,
+kibibyte based unit,UO:1000245,,
+mebibyte based unit,UO:1000246,,
+newton per meter based unit,UO:1000254,,
+dyne per cm based unit,UO:1000255,,
+pascal second based unit,UO:1000257,,
+poise based unit,UO:1000258,,
+effective dose unit based unit,UO:1000260,,
+siemens based unit,UO:1000264,,
+watt per meter kelvin based unit,UO:1000265,,
+electronvolt based unit,UO:1000266,,
+volt per meter based unit,UO:1000268,,
+absorbance unit based unit,UO:1000269,,
+count per nanomolar second based unit,UO:1000281,,
+count per molar second based unit,UO:1000282,,
+count per nanomolar based unit,UO:1000284,,
+count per molar based unit,UO:1000285,,
+dosage unit based unit,UO:1000310,,
+relative light unit based unit,UO:1000312,,
+relative luminescence unit based unit,UO:1000313,,
+relative fluorescence unit based unit,UO:1000314,,
+square micrometer based unit,UO:1010001,,
+hectare based unit,UO:1010010,,
+inch based unit,UO:1010011,,
+thou based unit,UO:1010012,,
+foot based unit,UO:1010013,,
+yard based unit,UO:1010014,,
+chain based unit,UO:1010015,,
+furlong based unit,UO:1010016,,
+mile based unit,UO:1010017,,
+league based unit,UO:1010018,,
+maritime length unit based unit,UO:1010019,,
+fathom based unit,UO:1010020,,
+cable based unit,UO:1010021,,
+nautical mile based unit,UO:1010022,,
+perch based unit,UO:1010023,,
+rood based unit,UO:1010024,,
+acre based unit,UO:1010025,,
+fluid ounce based unit,UO:1010026,,
+gill based unit,UO:1010027,,
+pint based unit,UO:1010028,,
+quart based unit,UO:1010029,,
+gallon based unit,UO:1010030,,
+grain based unit,UO:1010031,,
+drachm based unit,UO:1010032,,
+ounce based unit,UO:1010033,,
+pound based unit,UO:1010034,,
+stone based unit,UO:1010035,,
+quarter based unit,UO:1010036,,
+hundredweight based unit,UO:1010037,,
+ton based unit,UO:1010038,,
+slug based unit,UO:1010039,,
+teaspoon based unit,UO:1010040,,
+gram per square meter based unit,UO:1010049,,
+large calorie based unit,UO:1010051,,
+gray per minute based unit,UO:1010060,,
